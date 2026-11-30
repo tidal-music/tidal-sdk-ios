@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-11-30
+
+### Added
+- `location` relationship on `albums` and `folders`, including on `AlbumsCreateOperation` and `FoldersCreateOperation` payloads, so new albums and folders can be placed in a folder on creation (TidalAPI)
+- Typed 400 error bodies for folder create, update, and delete (TidalAPI)
+
+### Changed
+- Generated API code using spec version 1.10.277 (TidalAPI)
+
 ## [0.16.0] - 2026-11-26
 
 ### Added
