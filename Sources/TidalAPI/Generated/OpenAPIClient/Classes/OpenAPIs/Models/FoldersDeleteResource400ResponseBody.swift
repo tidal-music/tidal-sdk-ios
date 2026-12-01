@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct FoldersDeleteResource400ResponseBody: Codable, Hashable {
 
-    public var errors: [FoldersCreateResource400ResponseBodyErrorsInner]
+    public var errors: [FoldersDeleteResource400ResponseBodyErrorsInner]
 
     public init(
-        errors: [FoldersCreateResource400ResponseBodyErrorsInner]
+        errors: [FoldersDeleteResource400ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

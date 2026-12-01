@@ -14,6 +14,21 @@ public struct FolderItemsCreateResource400ResponseBodyErrorsInner: Codable, Hash
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case folderCycleNotAllowed = "FOLDER_CYCLE_NOT_ALLOWED"
+        case genericRequestError = "GENERIC_REQUEST_ERROR"
+        case invalidArrayLength = "INVALID_ARRAY_LENGTH"
+        case invalidCursor = "INVALID_CURSOR"
+        case invalidEnumValue = "INVALID_ENUM_VALUE"
+        case invalidObjectSize = "INVALID_OBJECT_SIZE"
+        case invalidRequestBody = "INVALID_REQUEST_BODY"
+        case invalidResourceId = "INVALID_RESOURCE_ID"
+        case invalidStringLength = "INVALID_STRING_LENGTH"
+        case invalidValueType = "INVALID_VALUE_TYPE"
+        case missingRequiredParameter = "MISSING_REQUIRED_PARAMETER"
+        case valueEmpty = "VALUE_EMPTY"
+        case valueIsAbsent = "VALUE_IS_ABSENT"
+        case valueRegexMismatch = "VALUE_REGEX_MISMATCH"
+        case valueTooHigh = "VALUE_TOO_HIGH"
+        case valueTooLow = "VALUE_TOO_LOW"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

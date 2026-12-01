@@ -14,6 +14,7 @@ public struct AtomicOperations403ResponseBodyErrorsInner: Codable, Hashable {
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case requiredTermsNotAccepted = "REQUIRED_TERMS_NOT_ACCEPTED"
+        case unauthorized = "UNAUTHORIZED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

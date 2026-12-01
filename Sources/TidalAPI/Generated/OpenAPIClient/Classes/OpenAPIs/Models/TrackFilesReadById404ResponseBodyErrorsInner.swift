@@ -14,6 +14,7 @@ public struct TrackFilesReadById404ResponseBodyErrorsInner: Codable, Hashable {
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case contentNotFound = "CONTENT_NOT_FOUND"
+        case notFound = "NOT_FOUND"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

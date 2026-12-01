@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct SquareSitesItemsAddMultiDataRelationship409ResponseBody: Codable, Hashable {
 
-    public var errors: [SquareSitesItemsAddMultiDataRelationship409ResponseBodyErrorsInner]
+    public var errors: [AtomicOperations409ResponseBodyErrorsInner]
 
     public init(
-        errors: [SquareSitesItemsAddMultiDataRelationship409ResponseBodyErrorsInner]
+        errors: [AtomicOperations409ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

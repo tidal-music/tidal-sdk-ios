@@ -18,6 +18,7 @@ public struct TrackFilesReadById403ResponseBodyErrorsInner: Codable, Hashable {
         case geoRestricted = "GEO_RESTRICTED"
         case prerequisiteMissing = "PREREQUISITE_MISSING"
         case purchaseRequired = "PURCHASE_REQUIRED"
+        case unauthorized = "UNAUTHORIZED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

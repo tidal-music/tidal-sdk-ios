@@ -19,6 +19,7 @@ internal class ScopesAPI {
         case thirdParty = "THIRD_PARTY"
         case thirdPartyProd = "THIRD_PARTY_PROD"
         case partner = "PARTNER"
+        case partnerTidalConnect = "PARTNER_TIDAL_CONNECT"
         case _internal = "INTERNAL"
     }
 
@@ -29,6 +30,7 @@ internal class ScopesAPI {
         case thirdParty = "THIRD_PARTY"
         case thirdPartyProd = "THIRD_PARTY_PROD"
         case partner = "PARTNER"
+        case partnerTidalConnect = "PARTNER_TIDAL_CONNECT"
         case _internal = "INTERNAL"
     }
 

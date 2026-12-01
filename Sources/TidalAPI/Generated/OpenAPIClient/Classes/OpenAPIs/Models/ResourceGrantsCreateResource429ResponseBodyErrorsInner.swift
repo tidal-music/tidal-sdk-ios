@@ -14,6 +14,7 @@ public struct ResourceGrantsCreateResource429ResponseBodyErrorsInner: Codable, H
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case sharePasswordAttemptsExceeded = "SHARE_PASSWORD_ATTEMPTS_EXCEEDED"
+        case tooManyRequests = "TOO_MANY_REQUESTS"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code
