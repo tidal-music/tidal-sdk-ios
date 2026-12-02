@@ -22,45 +22,35 @@ Each property's schema is authoritative for its allowed values, format, required
 - **Currencies** use ISO 4217 codes. Monetary amounts are decimal strings; each field defines its sign and precision constraints.
 - **Colors** use three- or six-digit hexadecimal strings (`#RGB` or `#RRGGBB`). Resource links to external URLs use JSON:API link objects with an `href` member.
 
-### Resource identifiers
-
-Where supported, `filter[subject]=tracks:123` matches a related resource by type and ID;
-`filter[subject.id]=123` and `filter[subject.type]=tracks` match either component.
-Where multiple identifiers are accepted, comma-separated values match any complete pair.
-When a member path names a to-many relationship, at least one related resource must match;
-filtering does not trim that relationship. On collection and to-many relationship reads, the
-reserved root `self` (`filter[self]=tracks:123`) filters primary data itself.
-Each endpoint lists its supported filters and types.
-
-Where supported, `me` aliases the authenticated user's dedicated resource ID for the referenced
-resource type. It works in paths, resource-ID filters, compact identifiers (`type:me`), resource
-PATCH primary IDs and standalone relationship mutation identifiers, with the same meaning as
-the resolved ID. Reads using the alias are `no-store`.
-
 ### Relationships and includes
 
 [Relationships](https://jsonapi.org/format/#document-resource-object-relationships) are returned only on request: [`include`](https://jsonapi.org/format/#fetching-includes) selects linkage and related content, while `includeLinkage` selects authorized linkage only. A relationship that was not requested is absent from the response, not empty. The full set of relationships a resource supports is documented in its schema.
 
-For INTERNAL clients on resource GET endpoints, `includeLinkage` accepts comma-separated direct relationship names, for example `includeLinkage=subject,viewer`. It does not load related resources or add an `included` section. Nested paths and type qualifiers are unsupported. To-many linkage retains its normal pagination and relationship `next` links. Selecting the same relationship with both parameters applies full include behavior and reads the relationship once.
+Request related resources in one round trip with `?include=`, a comma-separated list of dot-separated relationship paths, for example `include=coverArt,artists.profileArt` on an album. A nested path automatically embeds its intermediate resources: `artists.profileArt` includes the artists as well as their profile art. Include paths are always relative to the request's root resource, also on relationship endpoints. Including a relationship never changes the primary data; the related resources are added to `included`.
 
-Request related resources in one round trip with `?include=`, a comma-separated list of dot-separated relationship paths — e.g. `include=coverArt,artists.profileArt` on an album. A nested path automatically embeds its intermediate resources: `artists.profileArt` includes the artists as well as their profile art. Include paths are always relative to the request's root resource, also on relationship endpoints. Including a relationship never changes the primary data; the related resources are added to `included`.
+On resource GET endpoints, `includeLinkage` accepts comma-separated direct relationship names, for example `includeLinkage=subject,viewer`. It does not load related resources or add an `included` section. Nested paths and type qualifiers are unsupported. To-many linkage retains its normal pagination and relationship `next` links. Selecting the same relationship with both parameters applies full include behavior and reads the relationship once.
 
 Include paths are validated: a path that cannot be resolved against the resources' documented relationships is rejected with `400`. Include trees are also bounded in path depth (default 3 levels) and in the total number of distinct resources they name (default 10); individual endpoints may apply different limits. Both selectors share the include-node limit, counting overlapping roots once. A request exceeding either limit is rejected with `400`, with the effective limit stated in the error.
 
 ### Filtering, sorting, pagination
 
 - [`filter[<memberPath>]=value`](https://jsonapi.org/format/#fetching-filtering) filters primary data by equality. Each endpoint lists its available filters; most collections require at least one.
+- Where supported, resource identifier filters take compact `type:id` values: `filter[subject]=tracks:123` matches a related resource by type and ID, while `filter[subject.id]=123` and `filter[subject.type]=tracks` match either component. Where multiple identifiers are accepted, comma-separated values match any complete pair. When a member path names a to-many relationship, at least one related resource must match; filtering does not trim that relationship. On collection and to-many relationship reads, the reserved root `self` (`filter[self]=tracks:123`) filters primary data itself.
 - Where explicitly documented, `filter[<memberPath>][ne]=value` negates the complete equality predicate. When the member path names a to-many relationship, no related ID may match any supplied value; a known-empty relationship matches. Operators are separate from values. Supplied comparisons combine with AND. For a required filter with multiple supported comparisons, at least one must be supplied; the parameter descriptions identify these alternatives. Unsupported operators and groups return `400`.
 - Where documented, `filter[<path>][<operator>]=value` applies an endpoint-defined operator, such as `filter[self][matchesQuery]`. Its meaning is described per endpoint, and it combines with other filters by AND.
 - [`sort=<memberPath>`](https://jsonapi.org/format/#fetching-sorting) sorts ascending, `-<memberPath>` descending (`sort=-addedAt`). Filter and sort member paths are relative to primary data.
 - Parameters an endpoint cannot honor are rejected with `400`: a `filter[...]` parameter the endpoint does not document (the error lists the available filters), or `sort` on an endpoint that documents no sort values.
-- [Pagination](https://jsonapi.org/format/#fetching-pagination) is cursor-based: responses carry `links.self` and, while more pages exist, `links.next` with an opaque `page[cursor]`. Follow `next` until absent — there are no offset or total-page parameters. Collection sizes, when available, appear as `meta.total` and may be approximate.
+- [Pagination](https://jsonapi.org/format/#fetching-pagination) is cursor-based: responses carry `links.self` and, while more pages exist, `links.next` with an opaque `page[cursor]`. Follow `next` until it is absent; there are no offset or total-page parameters. Collection sizes, when available, appear as `meta.total` and may be approximate.
 
 ### Type qualifiers
 
-Where a relationship can contain several resource types, a path segment may be prefixed with a concrete type to scope which type's member is accessed. A playlist's `items` are `tracks` or `videos`: `GET /playlists/{id}?include=items.tracks:albums` resolves `albums` only for the items that are tracks. Qualifiers scope member access — they never filter which resources appear in a relationship — and can be chained.
+Where a relationship can contain several resource types, a path segment may be prefixed with a concrete type to scope which type's member is accessed. A playlist's `items` are `tracks` or `videos`: `GET /playlists/{id}?include=items.tracks:albums` resolves `albums` only for the items that are tracks. Qualifiers scope member access; they never filter which resources appear in a relationship. They can be chained.
 
 The same syntax applies to `filter` and `sort` member paths on endpoints that support it; where supported, the qualified member is listed among the endpoint's documented filters and sort values. The syntax follows JSON:API proposal [json-api#1695](https://github.com/json-api/json-api/issues/1695).
+
+### The `me` alias
+
+Where supported, `me` aliases the authenticated user's dedicated resource ID for the referenced resource type. It works in paths, resource identifier filters, compact identifiers (`type:me`), resource PATCH primary IDs and standalone relationship mutation identifiers, with the same meaning as the resolved ID. Reads using the alias are `no-store`.
 
 ### Mutations
 
@@ -68,15 +58,15 @@ The same syntax applies to `filter` and `sort` member paths on endpoints that su
 - Every mutation accepts an [`Idempotency-Key`](https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.html) header. Keys are scoped to the client and the authenticated user. Once the original request has completed, retrying it with the same key, method, path, query and payload within one hour replays its response; a retry while it is still processing is rejected with `409`, and the same key with a different method, path, query or payload with `422`.
 - After a successful write, your own subsequent reads reflect the change; other clients may observe it with a delay.
 
-### Revisions and concurrent editing
+### Resource revisions and concurrent editing
 
-Where supported, `attributes.revision` identifies the resource's documented aggregate state; a separately versioned relationship collection uses document `meta.revision`. Revisions are nonnegative integers that increase when covered state changes. Compare them only within the same identity and scope, preserve the exact value, and never calculate the next revision. Related content, viewer projections and independent sources are not automatically covered. Domain fields named `version`, such as a music edition, are distinct; existing endpoints retain their documented contracts.
+Where supported, `attributes.revision` identifies the resource's documented aggregate state; a relationship collection with its own revision uses document `meta.revision`. Revisions are nonnegative integers that increase when covered state changes. Compare them only within the same identity and scope, preserve the exact value, and never calculate the next revision. Related content, viewer projections and independent sources are not automatically covered.
 
-Guarded mutations accept the observed value as top-level `meta.expectedRevision`. Each operation declares its scope and whether the precondition is required. A mismatch returns `409`; missing required input returns `400`. Refresh and reconcile after a conflict, then submit a new operation with a new idempotency key. An identical retry with the original key replays a recorded success under the idempotency contract. These revisions are not HTTP ETags.
+Guarded mutations accept the observed value as top-level `meta.expectedRevision`. Each operation declares its scope and whether the precondition is required. A mismatch returns `409`; missing required input returns `400`. Refresh and reconcile after a conflict, then submit a new operation with a new idempotency key. An identical retry with the original key replays a recorded success under the idempotency contract. Resource revisions are not HTTP ETags.
 
 Returned revisions describe observed snapshots, not reservations for later writes. Background changes can advance them immediately after a successful response.
 
-### Media resource replacements - BETA Internal only
+### Media resource replacements
 
 Media resources (`tracks`, `videos`, and `albums`) can become unavailable in a country when licensing rights change. By default, TIDAL API returns the resource identifiers originally stored in a collection. This keeps ordinary reads predictable and consistent.
 
@@ -86,7 +76,7 @@ TIDAL API provides two ways to work with replacements:
 
 1. **Inspect the `replacement` relationship.** A media resource can expose its applicable alternative through the `replacement` relationship. Include this relationship when a client needs both the original and replacement identifiers or wants to decide whether to use the replacement.
 
-2. **Apply replacements with `replaceMedia`.** Clients can use `replaceMedia` to substitute applicable replacements directly into selected relationship data. The parameter accepts relationship paths using the same syntax as `include`. Projection affects only the response and preserves relationship order and metadata. Each identifier includes `meta.replacement` describing whether it was `ORIGINAL`, `REPLACED`, or `NOT_REPLACED`.
+2. **Apply replacements with `replaceMedia`.** Clients can use `replaceMedia` to substitute applicable replacements directly into selected relationship data in the response. The parameter accepts relationship paths using the same syntax as `include`. Substitution preserves relationship order and metadata, and each identifier's `meta.replacement` states whether it was `ORIGINAL`, `REPLACED`, or `NOT_REPLACED`.
 
 For example, `GET /playlists/{id}?include=items&replaceMedia=items` applies replacements to media identifiers in the playlist's `items` relationship.
 
@@ -94,14 +84,16 @@ For example, `GET /playlists/{id}?include=items&replaceMedia=items` applies repl
 
 Responses are gzip-compressed when the request includes `Accept-Encoding: gzip` (bodies over 2 KB).
 
-### Deprecation
+### Versioning and deprecation
 
-Deprecated endpoints, parameters, and fields are marked `deprecated` in this specification, with the replacement noted in their description. Deprecated functionality keeps working for at least six months after being marked, and is only removed once a replacement is generally available.
+Changes to the API are backward compatible, except for the removal of deprecated functionality. Deprecated endpoints, parameters, and fields are marked `deprecated` in this specification, with the replacement noted in their description. They keep working for at least six months after being marked, and are only removed once a replacement is generally available.
+
+`info.version` identifies the version of this specification using [CalVer](https://calver.org) `YYYY.MM.DD.N`: the UTC date and a counter for that day. It does not indicate compatibility.
 
 ## Overview
 This API client was generated by the [OpenAPI Generator](https://openapi-generator.tech) project.  By using the [openapi-spec](https://github.com/OAI/OpenAPI-Specification) from a remote server, you can easily generate an API client.
 
-- API version: 1.10.281
+- API version: 2026.12.01.2
 - Package version: 
 - Generator version: 7.27.0
 - Build package: org.openapitools.codegen.languages.Swift5ClientCodegen
