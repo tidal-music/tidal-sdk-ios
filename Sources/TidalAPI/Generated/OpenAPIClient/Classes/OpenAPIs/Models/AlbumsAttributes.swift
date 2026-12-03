@@ -82,7 +82,7 @@ public struct AlbumsAttributes: Codable, Hashable {
         ai: Bool? = nil,
         albumType: AlbumType,
         availability: [Availability]? = nil,
-        barcodeId: String?,
+        barcodeId: String? = nil,
         copyright: Copyright? = nil,
         createdAt: Date? = nil,
         duration: String,
@@ -149,7 +149,7 @@ public struct AlbumsAttributes: Codable, Hashable {
         try container.encodeIfPresent(ai, forKey: .ai)
         try container.encode(albumType, forKey: .albumType)
         try container.encodeIfPresent(availability, forKey: .availability)
-        try container.encode(barcodeId, forKey: .barcodeId)
+        try container.encodeIfPresent(barcodeId, forKey: .barcodeId)
         try container.encodeIfPresent(copyright, forKey: .copyright)
         try container.encodeIfPresent(createdAt, forKey: .createdAt)
         try container.encode(duration, forKey: .duration)

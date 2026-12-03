@@ -13,6 +13,7 @@ import AnyCodable
 public struct ResourceGrantsCreateResource403ResponseBodyErrorsInner: Codable, Hashable {
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case genericRequestError = "GENERIC_REQUEST_ERROR"
         case sharePasswordInvalid = "SHARE_PASSWORD_INVALID"
         case sharePasswordRequired = "SHARE_PASSWORD_REQUIRED"
         case unauthorized = "UNAUTHORIZED"

@@ -21,6 +21,7 @@ public enum ScopesAPITidal {
 		case thirdParty = "THIRD_PARTY"
 		case thirdPartyProd = "THIRD_PARTY_PROD"
 		case partner = "PARTNER"
+		case partnerTidalConnect = "PARTNER_TIDAL_CONNECT"
 		case _internal = "INTERNAL"
 
 		func toScopesAPIEnum() -> ScopesAPI.FilterRequiredAccessTier_scopesGet {
@@ -28,6 +29,7 @@ public enum ScopesAPITidal {
 			case .thirdParty: return .thirdParty
 			case .thirdPartyProd: return .thirdPartyProd
 			case .partner: return .partner
+			case .partnerTidalConnect: return .partnerTidalConnect
 			case ._internal: return ._internal
 			}
 		}
@@ -40,6 +42,7 @@ public enum ScopesAPITidal {
 		case thirdParty = "THIRD_PARTY"
 		case thirdPartyProd = "THIRD_PARTY_PROD"
 		case partner = "PARTNER"
+		case partnerTidalConnect = "PARTNER_TIDAL_CONNECT"
 		case _internal = "INTERNAL"
 
 		func toScopesAPIEnum() -> ScopesAPI.FilterRequiredAccessTierSatisfiedBy_scopesGet {
@@ -47,6 +50,7 @@ public enum ScopesAPITidal {
 			case .thirdParty: return .thirdParty
 			case .thirdPartyProd: return .thirdPartyProd
 			case .partner: return .partner
+			case .partnerTidalConnect: return .partnerTidalConnect
 			case ._internal: return ._internal
 			}
 		}

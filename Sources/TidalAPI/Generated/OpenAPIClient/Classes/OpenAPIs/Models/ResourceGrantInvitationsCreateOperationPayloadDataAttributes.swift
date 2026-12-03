@@ -21,7 +21,7 @@ public struct ResourceGrantInvitationsCreateOperationPayloadDataAttributes: Coda
     public static let passwordRule = StringRule(minLength: 6, maxLength: 128, pattern: "^[\\x20-\\x7E]*$")
     /** Time redemption ends; must be in the future and at most a year away. Defaults to seven days after creation. */
     public var expiresAt: Date?
-    /** Number of redemptions permitted, repeated ones included. Unlimited when omitted or null. */
+    /** Number of redemptions permitted, repeated ones included. Unlimited when omitted. */
     public var maxUses: Int?
     /** Password a user must send to redeem. Never returned. Must be printable ASCII characters. Playlist invitations cannot have one; 400. */
     public var password: String?

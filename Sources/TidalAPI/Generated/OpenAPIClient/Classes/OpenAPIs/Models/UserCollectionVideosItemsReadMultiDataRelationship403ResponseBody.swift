@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct UserCollectionVideosItemsReadMultiDataRelationship403ResponseBody: Codable, Hashable {
 
-    public var errors: [UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner]
+    public var errors: [Default403ResponseBodyErrorsInner]
 
     public init(
-        errors: [UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner]
+        errors: [Default403ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct UsageRulesCreateResource403ResponseBody: Codable, Hashable {
 
-    public var errors: [UsageRulesCreateResource403ResponseBodyErrorsInner]
+    public var errors: [PriceConfigurationsCreateResource403ResponseBodyErrorsInner]
 
     public init(
-        errors: [UsageRulesCreateResource403ResponseBodyErrorsInner]
+        errors: [PriceConfigurationsCreateResource403ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

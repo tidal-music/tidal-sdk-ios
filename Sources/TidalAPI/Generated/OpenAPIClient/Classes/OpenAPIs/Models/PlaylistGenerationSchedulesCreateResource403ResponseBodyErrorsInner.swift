@@ -14,6 +14,7 @@ public struct PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInne
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case quotaExceeded = "QUOTA_EXCEEDED"
+        case unauthorized = "UNAUTHORIZED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

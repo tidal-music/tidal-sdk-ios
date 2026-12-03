@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct SquareItemsUpdateResource409ResponseBody: Codable, Hashable {
 
-    public var errors: [SquareItemVariationsCreateResource409ResponseBodyErrorsInner]
+    public var errors: [SquareItemsUpdateResource409ResponseBodyErrorsInner]
 
     public init(
-        errors: [SquareItemVariationsCreateResource409ResponseBodyErrorsInner]
+        errors: [SquareItemsUpdateResource409ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

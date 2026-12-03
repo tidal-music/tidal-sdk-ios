@@ -16,6 +16,7 @@ public struct ScopesAttributes: Codable, Hashable {
         case thirdParty = "THIRD_PARTY"
         case thirdPartyProd = "THIRD_PARTY_PROD"
         case partner = "PARTNER"
+        case partnerTidalConnect = "PARTNER_TIDAL_CONNECT"
         case _internal = "INTERNAL"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }

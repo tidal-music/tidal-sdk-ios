@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **duration** | **String** | Duration (ISO 8601) | 
 **explicit** | **Bool** | Explicit content | 
 **externalLinks** | [ExternalLink] | Track links external to TIDAL API | [optional] 
-**isrc** | **String** | International Standard Recording Code (ISRC) | 
+**isrc** | **String** | International Standard Recording Code (ISRC) | [optional] 
 **key** | **String** | Key | 
 **keyScale** | **String** | The scale of the key | 
 **mediaTags** | **[String]** |  | 

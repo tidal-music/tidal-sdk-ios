@@ -46,7 +46,6 @@ public struct ArtistsAttributes: Codable, Hashable {
     public var numberOfFollowers: Int?
     /** Number of artists in the following relationship */
     public var numberOfFollowing: Int?
-    public var ownerAgeRestricted: Bool?
     public var ownerAgeRestriction: OwnerAgeRestriction?
     /** Ownership type of the artist profile. LABEL: label-managed profile, USER: user-created profile, MIXED: claimed profile with both label and user content. May be null during rollout/backfill. */
     public var ownerType: OwnerType?
@@ -65,7 +64,6 @@ public struct ArtistsAttributes: Codable, Hashable {
         name: String,
         numberOfFollowers: Int? = nil,
         numberOfFollowing: Int? = nil,
-        ownerAgeRestricted: Bool? = nil,
         ownerAgeRestriction: OwnerAgeRestriction? = nil,
         ownerType: OwnerType? = nil,
         popularity: Double,
@@ -80,7 +78,6 @@ public struct ArtistsAttributes: Codable, Hashable {
         self.name = name
         self.numberOfFollowers = numberOfFollowers
         self.numberOfFollowing = numberOfFollowing
-        self.ownerAgeRestricted = ownerAgeRestricted
         self.ownerAgeRestriction = ownerAgeRestriction
         self.ownerType = ownerType
         self.popularity = popularity
@@ -97,7 +94,6 @@ public struct ArtistsAttributes: Codable, Hashable {
         case name
         case numberOfFollowers
         case numberOfFollowing
-        case ownerAgeRestricted
         case ownerAgeRestriction
         case ownerType
         case popularity
@@ -117,7 +113,6 @@ public struct ArtistsAttributes: Codable, Hashable {
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(numberOfFollowers, forKey: .numberOfFollowers)
         try container.encodeIfPresent(numberOfFollowing, forKey: .numberOfFollowing)
-        try container.encodeIfPresent(ownerAgeRestricted, forKey: .ownerAgeRestricted)
         try container.encodeIfPresent(ownerAgeRestriction, forKey: .ownerAgeRestriction)
         try container.encodeIfPresent(ownerType, forKey: .ownerType)
         try container.encode(popularity, forKey: .popularity)

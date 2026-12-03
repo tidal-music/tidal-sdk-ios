@@ -12,6 +12,8 @@ Every request requires an OAuth 2.0 access token in the `Authorization: Bearer` 
 
 Each property's schema is authoritative for its allowed values, format, requiredness, nullability, and constraints. A standard defines how a value is represented; an individual schema may support only a documented subset.
 
+A response omits a member that has no value instead of sending `null`, so treat an absent optional member as having no value. The only exception is the `data` of an empty to-one relationship, which is `null`.
+
 - **Enums** use `UPPER_CASE_UNDERSCORE`, except JSON:API resource types, which use plural camelCase names such as `playlistGenerationSchedules`. New values can be added to any enum at any time, so treat unknown values as forward-compatible rather than errors.
 - **Resource IDs** are opaque strings. A few resources document well-known IDs for permanent system singleton instances; compare those IDs by exact value. Never parse, construct, or infer meaning from any other `id`, even when its current representation resembles an integer, UUID, or another recognizable value. Other properties explicitly marked with OpenAPI `format: uuid` are UUIDs.
 - **Dates and times** use ISO 8601. Date-times use the OpenAPI `date-time` format (`2024-05-01T12:00:00Z`), dates use `YYYY-MM-DD`, and durations use values such as `PT3M5S`.
@@ -22,45 +24,35 @@ Each property's schema is authoritative for its allowed values, format, required
 - **Currencies** use ISO 4217 codes. Monetary amounts are decimal strings; each field defines its sign and precision constraints.
 - **Colors** use three- or six-digit hexadecimal strings (`#RGB` or `#RRGGBB`). Resource links to external URLs use JSON:API link objects with an `href` member.
 
-### Resource identifiers
-
-Where supported, `filter[subject]=tracks:123` matches a related resource by type and ID;
-`filter[subject.id]=123` and `filter[subject.type]=tracks` match either component.
-Where multiple identifiers are accepted, comma-separated values match any complete pair.
-When a member path names a to-many relationship, at least one related resource must match;
-filtering does not trim that relationship. On collection and to-many relationship reads, the
-reserved root `self` (`filter[self]=tracks:123`) filters primary data itself.
-Each endpoint lists its supported filters and types.
-
-Where supported, `me` aliases the authenticated user's dedicated resource ID for the referenced
-resource type. It works in paths, resource-ID filters, compact identifiers (`type:me`), resource
-PATCH primary IDs and standalone relationship mutation identifiers, with the same meaning as
-the resolved ID. Reads using the alias are `no-store`.
-
 ### Relationships and includes
 
 [Relationships](https://jsonapi.org/format/#document-resource-object-relationships) are returned only on request: [`include`](https://jsonapi.org/format/#fetching-includes) selects linkage and related content, while `includeLinkage` selects authorized linkage only. A relationship that was not requested is absent from the response, not empty. The full set of relationships a resource supports is documented in its schema.
 
-For INTERNAL clients on resource GET endpoints, `includeLinkage` accepts comma-separated direct relationship names, for example `includeLinkage=subject,viewer`. It does not load related resources or add an `included` section. Nested paths and type qualifiers are unsupported. To-many linkage retains its normal pagination and relationship `next` links. Selecting the same relationship with both parameters applies full include behavior and reads the relationship once.
+Request related resources in one round trip with `?include=`, a comma-separated list of dot-separated relationship paths, for example `include=coverArt,artists.profileArt` on an album. A nested path automatically embeds its intermediate resources: `artists.profileArt` includes the artists as well as their profile art. Include paths are always relative to the request's root resource, also on relationship endpoints. Including a relationship never changes the primary data; the related resources are added to `included`.
 
-Request related resources in one round trip with `?include=`, a comma-separated list of dot-separated relationship paths — e.g. `include=coverArt,artists.profileArt` on an album. A nested path automatically embeds its intermediate resources: `artists.profileArt` includes the artists as well as their profile art. Include paths are always relative to the request's root resource, also on relationship endpoints. Including a relationship never changes the primary data; the related resources are added to `included`.
+On resource GET endpoints, `includeLinkage` accepts comma-separated direct relationship names, for example `includeLinkage=subject,viewer`. It does not load related resources or add an `included` section. Nested paths and type qualifiers are unsupported. To-many linkage retains its normal pagination and relationship `next` links. Selecting the same relationship with both parameters applies full include behavior and reads the relationship once.
 
 Include paths are validated: a path that cannot be resolved against the resources' documented relationships is rejected with `400`. Include trees are also bounded in path depth (default 3 levels) and in the total number of distinct resources they name (default 10); individual endpoints may apply different limits. Both selectors share the include-node limit, counting overlapping roots once. A request exceeding either limit is rejected with `400`, with the effective limit stated in the error.
 
 ### Filtering, sorting, pagination
 
 - [`filter[<memberPath>]=value`](https://jsonapi.org/format/#fetching-filtering) filters primary data by equality. Each endpoint lists its available filters; most collections require at least one.
+- Where supported, resource identifier filters take compact `type:id` values: `filter[subject]=tracks:123` matches a related resource by type and ID, while `filter[subject.id]=123` and `filter[subject.type]=tracks` match either component. Where multiple identifiers are accepted, comma-separated values match any complete pair. When a member path names a to-many relationship, at least one related resource must match; filtering does not trim that relationship. On collection and to-many relationship reads, the reserved root `self` (`filter[self]=tracks:123`) filters primary data itself.
 - Where explicitly documented, `filter[<memberPath>][ne]=value` negates the complete equality predicate. When the member path names a to-many relationship, no related ID may match any supplied value; a known-empty relationship matches. Operators are separate from values. Supplied comparisons combine with AND. For a required filter with multiple supported comparisons, at least one must be supplied; the parameter descriptions identify these alternatives. Unsupported operators and groups return `400`.
 - Where documented, `filter[<path>][<operator>]=value` applies an endpoint-defined operator, such as `filter[self][matchesQuery]`. Its meaning is described per endpoint, and it combines with other filters by AND.
 - [`sort=<memberPath>`](https://jsonapi.org/format/#fetching-sorting) sorts ascending, `-<memberPath>` descending (`sort=-addedAt`). Filter and sort member paths are relative to primary data.
 - Parameters an endpoint cannot honor are rejected with `400`: a `filter[...]` parameter the endpoint does not document (the error lists the available filters), or `sort` on an endpoint that documents no sort values.
-- [Pagination](https://jsonapi.org/format/#fetching-pagination) is cursor-based: responses carry `links.self` and, while more pages exist, `links.next` with an opaque `page[cursor]`. Follow `next` until absent — there are no offset or total-page parameters. Collection sizes, when available, appear as `meta.total` and may be approximate.
+- [Pagination](https://jsonapi.org/format/#fetching-pagination) is cursor-based: responses carry `links.self` and, while more pages exist, `links.next` with an opaque `page[cursor]`. Follow `next` until it is absent; there are no offset or total-page parameters. Collection sizes, when available, appear as `meta.total` and may be approximate.
 
 ### Type qualifiers
 
-Where a relationship can contain several resource types, a path segment may be prefixed with a concrete type to scope which type's member is accessed. A playlist's `items` are `tracks` or `videos`: `GET /playlists/{id}?include=items.tracks:albums` resolves `albums` only for the items that are tracks. Qualifiers scope member access — they never filter which resources appear in a relationship — and can be chained.
+Where a relationship can contain several resource types, a path segment may be prefixed with a concrete type to scope which type's member is accessed. A playlist's `items` are `tracks` or `videos`: `GET /playlists/{id}?include=items.tracks:albums` resolves `albums` only for the items that are tracks. Qualifiers scope member access; they never filter which resources appear in a relationship. They can be chained.
 
 The same syntax applies to `filter` and `sort` member paths on endpoints that support it; where supported, the qualified member is listed among the endpoint's documented filters and sort values. The syntax follows JSON:API proposal [json-api#1695](https://github.com/json-api/json-api/issues/1695).
+
+### The `me` alias
+
+Where supported, `me` aliases the authenticated user's dedicated resource ID for the referenced resource type. It works in paths, resource identifier filters, compact identifiers (`type:me`), resource PATCH primary IDs and standalone relationship mutation identifiers, with the same meaning as the resolved ID. Reads using the alias are `no-store`.
 
 ### Mutations
 
@@ -68,15 +60,15 @@ The same syntax applies to `filter` and `sort` member paths on endpoints that su
 - Every mutation accepts an [`Idempotency-Key`](https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-07.html) header. Keys are scoped to the client and the authenticated user. Once the original request has completed, retrying it with the same key, method, path, query and payload within one hour replays its response; a retry while it is still processing is rejected with `409`, and the same key with a different method, path, query or payload with `422`.
 - After a successful write, your own subsequent reads reflect the change; other clients may observe it with a delay.
 
-### Revisions and concurrent editing
+### Resource revisions and concurrent editing
 
-Where supported, `attributes.revision` identifies the resource's documented aggregate state; a separately versioned relationship collection uses document `meta.revision`. Revisions are nonnegative integers that increase when covered state changes. Compare them only within the same identity and scope, preserve the exact value, and never calculate the next revision. Related content, viewer projections and independent sources are not automatically covered. Domain fields named `version`, such as a music edition, are distinct; existing endpoints retain their documented contracts.
+Where supported, `attributes.revision` identifies the resource's documented aggregate state; a relationship collection with its own revision uses document `meta.revision`. Revisions are nonnegative integers that increase when covered state changes. Compare them only within the same identity and scope, preserve the exact value, and never calculate the next revision. Related content, viewer projections and independent sources are not automatically covered.
 
-Guarded mutations accept the observed value as top-level `meta.expectedRevision`. Each operation declares its scope and whether the precondition is required. A mismatch returns `409`; missing required input returns `400`. Refresh and reconcile after a conflict, then submit a new operation with a new idempotency key. An identical retry with the original key replays a recorded success under the idempotency contract. These revisions are not HTTP ETags.
+Guarded mutations accept the observed value as top-level `meta.expectedRevision`. Each operation declares its scope and whether the precondition is required. A mismatch returns `409`; missing required input returns `400`. Refresh and reconcile after a conflict, then submit a new operation with a new idempotency key. An identical retry with the original key replays a recorded success under the idempotency contract. Resource revisions are not HTTP ETags.
 
 Returned revisions describe observed snapshots, not reservations for later writes. Background changes can advance them immediately after a successful response.
 
-### Media resource replacements - BETA Internal only
+### Media resource replacements
 
 Media resources (`tracks`, `videos`, and `albums`) can become unavailable in a country when licensing rights change. By default, TIDAL API returns the resource identifiers originally stored in a collection. This keeps ordinary reads predictable and consistent.
 
@@ -86,7 +78,7 @@ TIDAL API provides two ways to work with replacements:
 
 1. **Inspect the `replacement` relationship.** A media resource can expose its applicable alternative through the `replacement` relationship. Include this relationship when a client needs both the original and replacement identifiers or wants to decide whether to use the replacement.
 
-2. **Apply replacements with `replaceMedia`.** Clients can use `replaceMedia` to substitute applicable replacements directly into selected relationship data. The parameter accepts relationship paths using the same syntax as `include`. Projection affects only the response and preserves relationship order and metadata. Each identifier includes `meta.replacement` describing whether it was `ORIGINAL`, `REPLACED`, or `NOT_REPLACED`.
+2. **Apply replacements with `replaceMedia`.** Clients can use `replaceMedia` to substitute applicable replacements directly into selected relationship data in the response. The parameter accepts relationship paths using the same syntax as `include`. Substitution preserves relationship order and metadata, and each identifier's `meta.replacement` states whether it was `ORIGINAL`, `REPLACED`, or `NOT_REPLACED`.
 
 For example, `GET /playlists/{id}?include=items&replaceMedia=items` applies replacements to media identifiers in the playlist's `items` relationship.
 
@@ -94,14 +86,16 @@ For example, `GET /playlists/{id}?include=items&replaceMedia=items` applies repl
 
 Responses are gzip-compressed when the request includes `Accept-Encoding: gzip` (bodies over 2 KB).
 
-### Deprecation
+### Versioning and deprecation
 
-Deprecated endpoints, parameters, and fields are marked `deprecated` in this specification, with the replacement noted in their description. Deprecated functionality keeps working for at least six months after being marked, and is only removed once a replacement is generally available.
+Changes to the API are backward compatible, except for the removal of deprecated functionality. Deprecated endpoints, parameters, and fields are marked `deprecated` in this specification, with the replacement noted in their description. They keep working for at least six months after being marked, and are only removed once a replacement is generally available.
+
+`info.version` identifies the version of this specification using [CalVer](https://calver.org) `YYYY.MM.DD.N`: the UTC date and a counter for that day. It does not indicate compatibility.
 
 ## Overview
 This API client was generated by the [OpenAPI Generator](https://openapi-generator.tech) project.  By using the [openapi-spec](https://github.com/OAI/OpenAPI-Specification) from a remote server, you can easily generate an API client.
 
-- API version: 1.10.277
+- API version: 2026.12.02.5
 - Package version: 
 - Generator version: 7.27.0
 - Build package: org.openapitools.codegen.languages.Swift5ClientCodegen
@@ -602,6 +596,8 @@ Class | Method | HTTP request | Description
  - [AcceptedTermsCreateOperationPayloadDataRelationships](docs/AcceptedTermsCreateOperationPayloadDataRelationships.md)
  - [AcceptedTermsCreateOperationPayloadDataRelationshipsTerms](docs/AcceptedTermsCreateOperationPayloadDataRelationshipsTerms.md)
  - [AcceptedTermsCreateOperationPayloadDataRelationshipsTermsData](docs/AcceptedTermsCreateOperationPayloadDataRelationshipsTermsData.md)
+ - [AcceptedTermsCreateResource409ResponseBody](docs/AcceptedTermsCreateResource409ResponseBody.md)
+ - [AcceptedTermsCreateResource409ResponseBodyErrorsInner](docs/AcceptedTermsCreateResource409ResponseBodyErrorsInner.md)
  - [AcceptedTermsCreateSingleResourceDataDocument](docs/AcceptedTermsCreateSingleResourceDataDocument.md)
  - [AcceptedTermsMultiResourceDataDocument](docs/AcceptedTermsMultiResourceDataDocument.md)
  - [AcceptedTermsOwnersMultiRelationshipDataDocument](docs/AcceptedTermsOwnersMultiRelationshipDataDocument.md)
@@ -623,11 +619,17 @@ Class | Method | HTTP request | Description
  - [AlbumsArtistsRelationshipUpdateOperationPayload](docs/AlbumsArtistsRelationshipUpdateOperationPayload.md)
  - [AlbumsArtistsRelationshipUpdateOperationPayloadData](docs/AlbumsArtistsRelationshipUpdateOperationPayloadData.md)
  - [AlbumsArtistsRelationshipUpdateOperationPayloadMeta](docs/AlbumsArtistsRelationshipUpdateOperationPayloadMeta.md)
+ - [AlbumsArtistsUpdateMultiDataRelationship400ResponseBody](docs/AlbumsArtistsUpdateMultiDataRelationship400ResponseBody.md)
+ - [AlbumsArtistsUpdateMultiDataRelationship400ResponseBodyErrorsInner](docs/AlbumsArtistsUpdateMultiDataRelationship400ResponseBodyErrorsInner.md)
+ - [AlbumsArtistsUpdateMultiDataRelationship403ResponseBody](docs/AlbumsArtistsUpdateMultiDataRelationship403ResponseBody.md)
+ - [AlbumsArtistsUpdateMultiDataRelationship403ResponseBodyErrorsInner](docs/AlbumsArtistsUpdateMultiDataRelationship403ResponseBodyErrorsInner.md)
  - [AlbumsAttributes](docs/AlbumsAttributes.md)
  - [AlbumsCoverArtMultiRelationshipDataDocument](docs/AlbumsCoverArtMultiRelationshipDataDocument.md)
  - [AlbumsCoverArtMultiRelationshipObject](docs/AlbumsCoverArtMultiRelationshipObject.md)
  - [AlbumsCoverArtRelationshipUpdateOperationPayload](docs/AlbumsCoverArtRelationshipUpdateOperationPayload.md)
  - [AlbumsCoverArtRelationshipUpdateOperationPayloadData](docs/AlbumsCoverArtRelationshipUpdateOperationPayloadData.md)
+ - [AlbumsCoverArtUpdateMultiDataRelationship400ResponseBody](docs/AlbumsCoverArtUpdateMultiDataRelationship400ResponseBody.md)
+ - [AlbumsCoverArtUpdateMultiDataRelationship403ResponseBody](docs/AlbumsCoverArtUpdateMultiDataRelationship403ResponseBody.md)
  - [AlbumsCreateOperationPayload](docs/AlbumsCreateOperationPayload.md)
  - [AlbumsCreateOperationPayloadData](docs/AlbumsCreateOperationPayloadData.md)
  - [AlbumsCreateOperationPayloadDataAttributes](docs/AlbumsCreateOperationPayloadDataAttributes.md)
@@ -638,7 +640,11 @@ Class | Method | HTTP request | Description
  - [AlbumsCreateOperationPayloadDataRelationshipsGenresData](docs/AlbumsCreateOperationPayloadDataRelationshipsGenresData.md)
  - [AlbumsCreateOperationPayloadDataRelationshipsLocation](docs/AlbumsCreateOperationPayloadDataRelationshipsLocation.md)
  - [AlbumsCreateOperationPayloadDataRelationshipsLocationData](docs/AlbumsCreateOperationPayloadDataRelationshipsLocationData.md)
+ - [AlbumsCreateResource400ResponseBody](docs/AlbumsCreateResource400ResponseBody.md)
+ - [AlbumsCreateResource403ResponseBody](docs/AlbumsCreateResource403ResponseBody.md)
  - [AlbumsCreateSingleResourceDataDocument](docs/AlbumsCreateSingleResourceDataDocument.md)
+ - [AlbumsDeleteResource400ResponseBody](docs/AlbumsDeleteResource400ResponseBody.md)
+ - [AlbumsDeleteResource403ResponseBody](docs/AlbumsDeleteResource403ResponseBody.md)
  - [AlbumsGenresMultiRelationshipDataDocument](docs/AlbumsGenresMultiRelationshipDataDocument.md)
  - [AlbumsGenresMultiRelationshipObject](docs/AlbumsGenresMultiRelationshipObject.md)
  - [AlbumsItemsMultiRelationshipDataDocument](docs/AlbumsItemsMultiRelationshipDataDocument.md)
@@ -648,6 +654,8 @@ Class | Method | HTTP request | Description
  - [AlbumsItemsRelationshipUpdateOperationPayloadMeta](docs/AlbumsItemsRelationshipUpdateOperationPayloadMeta.md)
  - [AlbumsItemsResourceIdentifier](docs/AlbumsItemsResourceIdentifier.md)
  - [AlbumsItemsResourceIdentifierMeta](docs/AlbumsItemsResourceIdentifierMeta.md)
+ - [AlbumsItemsUpdateMultiDataRelationship400ResponseBody](docs/AlbumsItemsUpdateMultiDataRelationship400ResponseBody.md)
+ - [AlbumsItemsUpdateMultiDataRelationship403ResponseBody](docs/AlbumsItemsUpdateMultiDataRelationship403ResponseBody.md)
  - [AlbumsLocationSingleRelationshipDataDocument](docs/AlbumsLocationSingleRelationshipDataDocument.md)
  - [AlbumsLocationSingleRelationshipObject](docs/AlbumsLocationSingleRelationshipObject.md)
  - [AlbumsMultiResourceDataDocument](docs/AlbumsMultiResourceDataDocument.md)
@@ -681,6 +689,12 @@ Class | Method | HTTP request | Description
  - [AlbumsUpdateOperationPayloadDataRelationships](docs/AlbumsUpdateOperationPayloadDataRelationships.md)
  - [AlbumsUpdateOperationPayloadDataRelationshipsGenres](docs/AlbumsUpdateOperationPayloadDataRelationshipsGenres.md)
  - [AlbumsUpdateOperationPayloadDataRelationshipsGenresData](docs/AlbumsUpdateOperationPayloadDataRelationshipsGenresData.md)
+ - [AlbumsUpdateResource400ResponseBody](docs/AlbumsUpdateResource400ResponseBody.md)
+ - [AlbumsUpdateResource400ResponseBodyErrorsInner](docs/AlbumsUpdateResource400ResponseBodyErrorsInner.md)
+ - [AlbumsUpdateResource403ResponseBody](docs/AlbumsUpdateResource403ResponseBody.md)
+ - [AlbumsUpdateResource403ResponseBodyErrorsInner](docs/AlbumsUpdateResource403ResponseBodyErrorsInner.md)
+ - [AlbumsUpdateResource503ResponseBody](docs/AlbumsUpdateResource503ResponseBody.md)
+ - [AlbumsUpdateResource503ResponseBodyErrorsInner](docs/AlbumsUpdateResource503ResponseBodyErrorsInner.md)
  - [AlbumsUsageRulesSingleRelationshipDataDocument](docs/AlbumsUsageRulesSingleRelationshipDataDocument.md)
  - [AlbumsUsageRulesSingleRelationshipObject](docs/AlbumsUsageRulesSingleRelationshipObject.md)
  - [AppreciationsAttributes](docs/AppreciationsAttributes.md)
@@ -785,6 +799,7 @@ Class | Method | HTTP request | Description
  - [ArtistsCreateOperationPayloadData](docs/ArtistsCreateOperationPayloadData.md)
  - [ArtistsCreateOperationPayloadDataAttributes](docs/ArtistsCreateOperationPayloadDataAttributes.md)
  - [ArtistsCreateOperationPayloadMeta](docs/ArtistsCreateOperationPayloadMeta.md)
+ - [ArtistsCreateResource409ResponseBody](docs/ArtistsCreateResource409ResponseBody.md)
  - [ArtistsCreateSingleResourceDataDocument](docs/ArtistsCreateSingleResourceDataDocument.md)
  - [ArtistsFollowersMultiRelationshipDataDocument](docs/ArtistsFollowersMultiRelationshipDataDocument.md)
  - [ArtistsFollowersMultiRelationshipObject](docs/ArtistsFollowersMultiRelationshipObject.md)
@@ -831,6 +846,9 @@ Class | Method | HTTP request | Description
  - [ArtistsUpdateOperationPayloadData](docs/ArtistsUpdateOperationPayloadData.md)
  - [ArtistsUpdateOperationPayloadDataAttributes](docs/ArtistsUpdateOperationPayloadDataAttributes.md)
  - [ArtistsUpdateOperationPayloadMeta](docs/ArtistsUpdateOperationPayloadMeta.md)
+ - [ArtistsUpdateResource400ResponseBody](docs/ArtistsUpdateResource400ResponseBody.md)
+ - [ArtistsUpdateResource400ResponseBodyErrorsInner](docs/ArtistsUpdateResource400ResponseBodyErrorsInner.md)
+ - [ArtistsUpdateResource409ResponseBody](docs/ArtistsUpdateResource409ResponseBody.md)
  - [ArtistsVideosMultiRelationshipDataDocument](docs/ArtistsVideosMultiRelationshipDataDocument.md)
  - [ArtistsVideosMultiRelationshipObject](docs/ArtistsVideosMultiRelationshipObject.md)
  - [ArtistsVideosResourceIdentifier](docs/ArtistsVideosResourceIdentifier.md)
@@ -905,9 +923,13 @@ Class | Method | HTTP request | Description
  - [ClientCertificatesCreateOperationPayloadDataRelationships](docs/ClientCertificatesCreateOperationPayloadDataRelationships.md)
  - [ClientCertificatesCreateOperationPayloadDataRelationshipsClient](docs/ClientCertificatesCreateOperationPayloadDataRelationshipsClient.md)
  - [ClientCertificatesCreateOperationPayloadDataRelationshipsClientData](docs/ClientCertificatesCreateOperationPayloadDataRelationshipsClientData.md)
+ - [ClientCertificatesCreateResource403ResponseBody](docs/ClientCertificatesCreateResource403ResponseBody.md)
+ - [ClientCertificatesCreateResource409ResponseBody](docs/ClientCertificatesCreateResource409ResponseBody.md)
  - [ClientCertificatesCreateSingleResourceDataDocument](docs/ClientCertificatesCreateSingleResourceDataDocument.md)
  - [ClientCertificatesOwnersMultiRelationshipDataDocument](docs/ClientCertificatesOwnersMultiRelationshipDataDocument.md)
  - [ClientCertificatesOwnersMultiRelationshipObject](docs/ClientCertificatesOwnersMultiRelationshipObject.md)
+ - [ClientCertificatesOwnersReadMultiDataRelationship403ResponseBody](docs/ClientCertificatesOwnersReadMultiDataRelationship403ResponseBody.md)
+ - [ClientCertificatesReadById403ResponseBody](docs/ClientCertificatesReadById403ResponseBody.md)
  - [ClientCertificatesRelationships](docs/ClientCertificatesRelationships.md)
  - [ClientCertificatesResourceObject](docs/ClientCertificatesResourceObject.md)
  - [ClientCertificatesSingleResourceDataDocument](docs/ClientCertificatesSingleResourceDataDocument.md)
@@ -917,16 +939,22 @@ Class | Method | HTTP request | Description
  - [ClientsCreateOperationPayload](docs/ClientsCreateOperationPayload.md)
  - [ClientsCreateOperationPayloadData](docs/ClientsCreateOperationPayloadData.md)
  - [ClientsCreateOperationPayloadDataAttributes](docs/ClientsCreateOperationPayloadDataAttributes.md)
+ - [ClientsCreateResource403ResponseBody](docs/ClientsCreateResource403ResponseBody.md)
+ - [ClientsCreateResource403ResponseBodyErrorsInner](docs/ClientsCreateResource403ResponseBodyErrorsInner.md)
  - [ClientsCreateSingleResourceDataDocument](docs/ClientsCreateSingleResourceDataDocument.md)
+ - [ClientsDeleteResource403ResponseBody](docs/ClientsDeleteResource403ResponseBody.md)
  - [ClientsMultiResourceDataDocument](docs/ClientsMultiResourceDataDocument.md)
  - [ClientsOwnersMultiRelationshipDataDocument](docs/ClientsOwnersMultiRelationshipDataDocument.md)
  - [ClientsOwnersMultiRelationshipObject](docs/ClientsOwnersMultiRelationshipObject.md)
+ - [ClientsReadByFilter403ResponseBody](docs/ClientsReadByFilter403ResponseBody.md)
+ - [ClientsReadById403ResponseBody](docs/ClientsReadById403ResponseBody.md)
  - [ClientsRelationships](docs/ClientsRelationships.md)
  - [ClientsResourceObject](docs/ClientsResourceObject.md)
  - [ClientsSingleResourceDataDocument](docs/ClientsSingleResourceDataDocument.md)
  - [ClientsUpdateOperationPayload](docs/ClientsUpdateOperationPayload.md)
  - [ClientsUpdateOperationPayloadData](docs/ClientsUpdateOperationPayloadData.md)
  - [ClientsUpdateOperationPayloadDataAttributes](docs/ClientsUpdateOperationPayloadDataAttributes.md)
+ - [ClientsUpdateResource403ResponseBody](docs/ClientsUpdateResource403ResponseBody.md)
  - [ClientsUpdateSingleResourceDataDocument](docs/ClientsUpdateSingleResourceDataDocument.md)
  - [CollaborationInviteRedemptionsAttributes](docs/CollaborationInviteRedemptionsAttributes.md)
  - [CollaborationInviteRedemptionsCreateOperationPayload](docs/CollaborationInviteRedemptionsCreateOperationPayload.md)
@@ -934,6 +962,7 @@ Class | Method | HTTP request | Description
  - [CollaborationInviteRedemptionsCreateOperationPayloadDataRelationships](docs/CollaborationInviteRedemptionsCreateOperationPayloadDataRelationships.md)
  - [CollaborationInviteRedemptionsCreateOperationPayloadDataRelationshipsInvite](docs/CollaborationInviteRedemptionsCreateOperationPayloadDataRelationshipsInvite.md)
  - [CollaborationInviteRedemptionsCreateOperationPayloadDataRelationshipsInviteData](docs/CollaborationInviteRedemptionsCreateOperationPayloadDataRelationshipsInviteData.md)
+ - [CollaborationInviteRedemptionsCreateResource503ResponseBody](docs/CollaborationInviteRedemptionsCreateResource503ResponseBody.md)
  - [CollaborationInviteRedemptionsCreateSingleResourceDataDocument](docs/CollaborationInviteRedemptionsCreateSingleResourceDataDocument.md)
  - [CollaborationInviteRedemptionsResourceObject](docs/CollaborationInviteRedemptionsResourceObject.md)
  - [CollaborationInvitesAttributes](docs/CollaborationInvitesAttributes.md)
@@ -942,7 +971,13 @@ Class | Method | HTTP request | Description
  - [CollaborationInvitesCreateOperationPayloadDataRelationships](docs/CollaborationInvitesCreateOperationPayloadDataRelationships.md)
  - [CollaborationInvitesCreateOperationPayloadDataRelationshipsSubject](docs/CollaborationInvitesCreateOperationPayloadDataRelationshipsSubject.md)
  - [CollaborationInvitesCreateOperationPayloadDataRelationshipsSubjectData](docs/CollaborationInvitesCreateOperationPayloadDataRelationshipsSubjectData.md)
+ - [CollaborationInvitesCreateResource400ResponseBody](docs/CollaborationInvitesCreateResource400ResponseBody.md)
+ - [CollaborationInvitesCreateResource400ResponseBodyErrorsInner](docs/CollaborationInvitesCreateResource400ResponseBodyErrorsInner.md)
+ - [CollaborationInvitesCreateResource403ResponseBody](docs/CollaborationInvitesCreateResource403ResponseBody.md)
+ - [CollaborationInvitesCreateResource403ResponseBodyErrorsInner](docs/CollaborationInvitesCreateResource403ResponseBodyErrorsInner.md)
+ - [CollaborationInvitesCreateResource503ResponseBody](docs/CollaborationInvitesCreateResource503ResponseBody.md)
  - [CollaborationInvitesCreateSingleResourceDataDocument](docs/CollaborationInvitesCreateSingleResourceDataDocument.md)
+ - [CollaborationInvitesDeleteResource503ResponseBody](docs/CollaborationInvitesDeleteResource503ResponseBody.md)
  - [CollaborationInvitesMultiResourceDataDocument](docs/CollaborationInvitesMultiResourceDataDocument.md)
  - [CollaborationInvitesOwnersMultiRelationshipDataDocument](docs/CollaborationInvitesOwnersMultiRelationshipDataDocument.md)
  - [CollaborationInvitesOwnersMultiRelationshipObject](docs/CollaborationInvitesOwnersMultiRelationshipObject.md)
@@ -999,6 +1034,7 @@ Class | Method | HTTP request | Description
  - [ContentClaimsCreateOperationPayloadDataRelationshipsClaimedResourceData](docs/ContentClaimsCreateOperationPayloadDataRelationshipsClaimedResourceData.md)
  - [ContentClaimsCreateOperationPayloadDataRelationshipsClaimingArtist](docs/ContentClaimsCreateOperationPayloadDataRelationshipsClaimingArtist.md)
  - [ContentClaimsCreateOperationPayloadDataRelationshipsClaimingArtistData](docs/ContentClaimsCreateOperationPayloadDataRelationshipsClaimingArtistData.md)
+ - [ContentClaimsCreateResource409ResponseBody](docs/ContentClaimsCreateResource409ResponseBody.md)
  - [ContentClaimsCreateSingleResourceDataDocument](docs/ContentClaimsCreateSingleResourceDataDocument.md)
  - [ContentClaimsMultiResourceDataDocument](docs/ContentClaimsMultiResourceDataDocument.md)
  - [ContentClaimsOwnersMultiRelationshipDataDocument](docs/ContentClaimsOwnersMultiRelationshipDataDocument.md)
@@ -1016,6 +1052,8 @@ Class | Method | HTTP request | Description
  - [CreditsResourceObject](docs/CreditsResourceObject.md)
  - [CreditsSingleResourceDataDocument](docs/CreditsSingleResourceDataDocument.md)
  - [Default400ResponseBody](docs/Default400ResponseBody.md)
+ - [Default403ResponseBody](docs/Default403ResponseBody.md)
+ - [Default403ResponseBodyErrorsInner](docs/Default403ResponseBodyErrorsInner.md)
  - [Default404ResponseBody](docs/Default404ResponseBody.md)
  - [Default405ResponseBody](docs/Default405ResponseBody.md)
  - [Default406ResponseBody](docs/Default406ResponseBody.md)
@@ -1086,7 +1124,13 @@ Class | Method | HTTP request | Description
  - [FolderItemsCreateOperationPayloadDataRelationshipsSubjectData](docs/FolderItemsCreateOperationPayloadDataRelationshipsSubjectData.md)
  - [FolderItemsCreateResource400ResponseBody](docs/FolderItemsCreateResource400ResponseBody.md)
  - [FolderItemsCreateResource400ResponseBodyErrorsInner](docs/FolderItemsCreateResource400ResponseBodyErrorsInner.md)
+ - [FolderItemsCreateResource403ResponseBody](docs/FolderItemsCreateResource403ResponseBody.md)
+ - [FolderItemsCreateResource403ResponseBodyErrorsInner](docs/FolderItemsCreateResource403ResponseBodyErrorsInner.md)
+ - [FolderItemsCreateResource409ResponseBody](docs/FolderItemsCreateResource409ResponseBody.md)
+ - [FolderItemsCreateResource503ResponseBody](docs/FolderItemsCreateResource503ResponseBody.md)
  - [FolderItemsCreateSingleResourceDataDocument](docs/FolderItemsCreateSingleResourceDataDocument.md)
+ - [FolderItemsDeleteResource403ResponseBody](docs/FolderItemsDeleteResource403ResponseBody.md)
+ - [FolderItemsDeleteResource503ResponseBody](docs/FolderItemsDeleteResource503ResponseBody.md)
  - [FolderItemsMultiResourceDataDocument](docs/FolderItemsMultiResourceDataDocument.md)
  - [FolderItemsOwnersMultiRelationshipDataDocument](docs/FolderItemsOwnersMultiRelationshipDataDocument.md)
  - [FolderItemsOwnersMultiRelationshipObject](docs/FolderItemsOwnersMultiRelationshipObject.md)
@@ -1096,6 +1140,8 @@ Class | Method | HTTP request | Description
  - [FolderItemsParentSingleRelationshipObject](docs/FolderItemsParentSingleRelationshipObject.md)
  - [FolderItemsParentUpdateResourceIdentifier](docs/FolderItemsParentUpdateResourceIdentifier.md)
  - [FolderItemsParentUpdateSingleDataRelationship400ResponseBody](docs/FolderItemsParentUpdateSingleDataRelationship400ResponseBody.md)
+ - [FolderItemsParentUpdateSingleDataRelationship403ResponseBody](docs/FolderItemsParentUpdateSingleDataRelationship403ResponseBody.md)
+ - [FolderItemsParentUpdateSingleDataRelationship503ResponseBody](docs/FolderItemsParentUpdateSingleDataRelationship503ResponseBody.md)
  - [FolderItemsParentUpdateSingleRelationshipDataDocument](docs/FolderItemsParentUpdateSingleRelationshipDataDocument.md)
  - [FolderItemsRelationships](docs/FolderItemsRelationships.md)
  - [FolderItemsResourceObject](docs/FolderItemsResourceObject.md)
@@ -1117,8 +1163,14 @@ Class | Method | HTTP request | Description
  - [FoldersCreateOperationPayloadDataRelationshipsParent](docs/FoldersCreateOperationPayloadDataRelationshipsParent.md)
  - [FoldersCreateResource400ResponseBody](docs/FoldersCreateResource400ResponseBody.md)
  - [FoldersCreateResource400ResponseBodyErrorsInner](docs/FoldersCreateResource400ResponseBodyErrorsInner.md)
+ - [FoldersCreateResource403ResponseBody](docs/FoldersCreateResource403ResponseBody.md)
+ - [FoldersCreateResource503ResponseBody](docs/FoldersCreateResource503ResponseBody.md)
  - [FoldersCreateSingleResourceDataDocument](docs/FoldersCreateSingleResourceDataDocument.md)
  - [FoldersDeleteResource400ResponseBody](docs/FoldersDeleteResource400ResponseBody.md)
+ - [FoldersDeleteResource400ResponseBodyErrorsInner](docs/FoldersDeleteResource400ResponseBodyErrorsInner.md)
+ - [FoldersDeleteResource403ResponseBody](docs/FoldersDeleteResource403ResponseBody.md)
+ - [FoldersDeleteResource409ResponseBody](docs/FoldersDeleteResource409ResponseBody.md)
+ - [FoldersDeleteResource503ResponseBody](docs/FoldersDeleteResource503ResponseBody.md)
  - [FoldersLocationIdentifier](docs/FoldersLocationIdentifier.md)
  - [FoldersLocationSingleRelationshipDataDocument](docs/FoldersLocationSingleRelationshipDataDocument.md)
  - [FoldersLocationSingleRelationshipObject](docs/FoldersLocationSingleRelationshipObject.md)
@@ -1137,6 +1189,8 @@ Class | Method | HTTP request | Description
  - [FoldersUpdateOperationPayloadData](docs/FoldersUpdateOperationPayloadData.md)
  - [FoldersUpdateOperationPayloadDataAttributes](docs/FoldersUpdateOperationPayloadDataAttributes.md)
  - [FoldersUpdateResource400ResponseBody](docs/FoldersUpdateResource400ResponseBody.md)
+ - [FoldersUpdateResource403ResponseBody](docs/FoldersUpdateResource403ResponseBody.md)
+ - [FoldersUpdateResource503ResponseBody](docs/FoldersUpdateResource503ResponseBody.md)
  - [FoldersUpdateSingleResourceDataDocument](docs/FoldersUpdateSingleResourceDataDocument.md)
  - [GenresAttributes](docs/GenresAttributes.md)
  - [GenresMultiResourceDataDocument](docs/GenresMultiResourceDataDocument.md)
@@ -1184,6 +1238,7 @@ Class | Method | HTTP request | Description
  - [LyricsCreateOperationPayloadDataRelationshipsTrack](docs/LyricsCreateOperationPayloadDataRelationshipsTrack.md)
  - [LyricsCreateOperationPayloadDataRelationshipsTrackData](docs/LyricsCreateOperationPayloadDataRelationshipsTrackData.md)
  - [LyricsCreateOperationPayloadMeta](docs/LyricsCreateOperationPayloadMeta.md)
+ - [LyricsCreateResource409ResponseBody](docs/LyricsCreateResource409ResponseBody.md)
  - [LyricsCreateSingleResourceDataDocument](docs/LyricsCreateSingleResourceDataDocument.md)
  - [LyricsOwnersMultiRelationshipDataDocument](docs/LyricsOwnersMultiRelationshipDataDocument.md)
  - [LyricsOwnersMultiRelationshipObject](docs/LyricsOwnersMultiRelationshipObject.md)
@@ -1295,6 +1350,7 @@ Class | Method | HTTP request | Description
  - [PlaylistGenerationSchedulesCreateOperationPayloadDataRelationshipsPlaylistData](docs/PlaylistGenerationSchedulesCreateOperationPayloadDataRelationshipsPlaylistData.md)
  - [PlaylistGenerationSchedulesCreateResource403ResponseBody](docs/PlaylistGenerationSchedulesCreateResource403ResponseBody.md)
  - [PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner](docs/PlaylistGenerationSchedulesCreateResource403ResponseBodyErrorsInner.md)
+ - [PlaylistGenerationSchedulesCreateResource409ResponseBody](docs/PlaylistGenerationSchedulesCreateResource409ResponseBody.md)
  - [PlaylistGenerationSchedulesCreateSingleResourceDataDocument](docs/PlaylistGenerationSchedulesCreateSingleResourceDataDocument.md)
  - [PlaylistGenerationSchedulesMultiResourceDataDocument](docs/PlaylistGenerationSchedulesMultiResourceDataDocument.md)
  - [PlaylistGenerationSchedulesPlaylistSingleRelationshipDataDocument](docs/PlaylistGenerationSchedulesPlaylistSingleRelationshipDataDocument.md)
@@ -1305,6 +1361,7 @@ Class | Method | HTTP request | Description
  - [PlaylistGenerationSchedulesUpdateOperationPayload](docs/PlaylistGenerationSchedulesUpdateOperationPayload.md)
  - [PlaylistGenerationSchedulesUpdateOperationPayloadData](docs/PlaylistGenerationSchedulesUpdateOperationPayloadData.md)
  - [PlaylistGenerationSchedulesUpdateOperationPayloadDataAttributes](docs/PlaylistGenerationSchedulesUpdateOperationPayloadDataAttributes.md)
+ - [PlaylistGenerationSchedulesUpdateResource409ResponseBody](docs/PlaylistGenerationSchedulesUpdateResource409ResponseBody.md)
  - [PlaylistGenerationSchedulesUpdateSingleResourceDataDocument](docs/PlaylistGenerationSchedulesUpdateSingleResourceDataDocument.md)
  - [PlaylistGenerationsAttributes](docs/PlaylistGenerationsAttributes.md)
  - [PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument](docs/PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument.md)
@@ -1414,6 +1471,10 @@ Class | Method | HTTP request | Description
  - [PriceConfigurationsCreateOperationPayloadDataRelationships](docs/PriceConfigurationsCreateOperationPayloadDataRelationships.md)
  - [PriceConfigurationsCreateOperationPayloadDataRelationshipsSubjects](docs/PriceConfigurationsCreateOperationPayloadDataRelationshipsSubjects.md)
  - [PriceConfigurationsCreateOperationPayloadSubjects](docs/PriceConfigurationsCreateOperationPayloadSubjects.md)
+ - [PriceConfigurationsCreateResource400ResponseBody](docs/PriceConfigurationsCreateResource400ResponseBody.md)
+ - [PriceConfigurationsCreateResource400ResponseBodyErrorsInner](docs/PriceConfigurationsCreateResource400ResponseBodyErrorsInner.md)
+ - [PriceConfigurationsCreateResource403ResponseBody](docs/PriceConfigurationsCreateResource403ResponseBody.md)
+ - [PriceConfigurationsCreateResource403ResponseBodyErrorsInner](docs/PriceConfigurationsCreateResource403ResponseBodyErrorsInner.md)
  - [PriceConfigurationsCreateSingleResourceDataDocument](docs/PriceConfigurationsCreateSingleResourceDataDocument.md)
  - [PriceConfigurationsMultiResourceDataDocument](docs/PriceConfigurationsMultiResourceDataDocument.md)
  - [PriceConfigurationsResourceObject](docs/PriceConfigurationsResourceObject.md)
@@ -1481,7 +1542,12 @@ Class | Method | HTTP request | Description
  - [ResourceGrantInvitationsCreateOperationPayloadDataRelationships](docs/ResourceGrantInvitationsCreateOperationPayloadDataRelationships.md)
  - [ResourceGrantInvitationsCreateOperationPayloadDataRelationshipsSubject](docs/ResourceGrantInvitationsCreateOperationPayloadDataRelationshipsSubject.md)
  - [ResourceGrantInvitationsCreateOperationPayloadDataRelationshipsSubjectData](docs/ResourceGrantInvitationsCreateOperationPayloadDataRelationshipsSubjectData.md)
+ - [ResourceGrantInvitationsCreateResource400ResponseBody](docs/ResourceGrantInvitationsCreateResource400ResponseBody.md)
+ - [ResourceGrantInvitationsCreateResource403ResponseBody](docs/ResourceGrantInvitationsCreateResource403ResponseBody.md)
+ - [ResourceGrantInvitationsCreateResource503ResponseBody](docs/ResourceGrantInvitationsCreateResource503ResponseBody.md)
+ - [ResourceGrantInvitationsCreateResource503ResponseBodyErrorsInner](docs/ResourceGrantInvitationsCreateResource503ResponseBodyErrorsInner.md)
  - [ResourceGrantInvitationsCreateSingleResourceDataDocument](docs/ResourceGrantInvitationsCreateSingleResourceDataDocument.md)
+ - [ResourceGrantInvitationsDeleteResource503ResponseBody](docs/ResourceGrantInvitationsDeleteResource503ResponseBody.md)
  - [ResourceGrantInvitationsMultiResourceDataDocument](docs/ResourceGrantInvitationsMultiResourceDataDocument.md)
  - [ResourceGrantInvitationsOwnersMultiRelationshipDataDocument](docs/ResourceGrantInvitationsOwnersMultiRelationshipDataDocument.md)
  - [ResourceGrantInvitationsOwnersMultiRelationshipObject](docs/ResourceGrantInvitationsOwnersMultiRelationshipObject.md)
@@ -1500,11 +1566,16 @@ Class | Method | HTTP request | Description
  - [ResourceGrantsCreateOperationPayloadDataAttributes](docs/ResourceGrantsCreateOperationPayloadDataAttributes.md)
  - [ResourceGrantsCreateOperationPayloadDataRelationships](docs/ResourceGrantsCreateOperationPayloadDataRelationships.md)
  - [ResourceGrantsCreateOperationPayloadMeta](docs/ResourceGrantsCreateOperationPayloadMeta.md)
+ - [ResourceGrantsCreateResource400ResponseBody](docs/ResourceGrantsCreateResource400ResponseBody.md)
+ - [ResourceGrantsCreateResource400ResponseBodyErrorsInner](docs/ResourceGrantsCreateResource400ResponseBodyErrorsInner.md)
  - [ResourceGrantsCreateResource403ResponseBody](docs/ResourceGrantsCreateResource403ResponseBody.md)
  - [ResourceGrantsCreateResource403ResponseBodyErrorsInner](docs/ResourceGrantsCreateResource403ResponseBodyErrorsInner.md)
+ - [ResourceGrantsCreateResource409ResponseBody](docs/ResourceGrantsCreateResource409ResponseBody.md)
  - [ResourceGrantsCreateResource429ResponseBody](docs/ResourceGrantsCreateResource429ResponseBody.md)
  - [ResourceGrantsCreateResource429ResponseBodyErrorsInner](docs/ResourceGrantsCreateResource429ResponseBodyErrorsInner.md)
+ - [ResourceGrantsCreateResource503ResponseBody](docs/ResourceGrantsCreateResource503ResponseBody.md)
  - [ResourceGrantsCreateSingleResourceDataDocument](docs/ResourceGrantsCreateSingleResourceDataDocument.md)
+ - [ResourceGrantsDeleteResource503ResponseBody](docs/ResourceGrantsDeleteResource503ResponseBody.md)
  - [ResourceGrantsGrantee](docs/ResourceGrantsGrantee.md)
  - [ResourceGrantsGranteeLinkage](docs/ResourceGrantsGranteeLinkage.md)
  - [ResourceGrantsGranteeSingleRelationshipDataDocument](docs/ResourceGrantsGranteeSingleRelationshipDataDocument.md)
@@ -1526,6 +1597,9 @@ Class | Method | HTTP request | Description
  - [ResourceGrantsUpdateOperationPayload](docs/ResourceGrantsUpdateOperationPayload.md)
  - [ResourceGrantsUpdateOperationPayloadData](docs/ResourceGrantsUpdateOperationPayloadData.md)
  - [ResourceGrantsUpdateOperationPayloadDataAttributes](docs/ResourceGrantsUpdateOperationPayloadDataAttributes.md)
+ - [ResourceGrantsUpdateResource400ResponseBody](docs/ResourceGrantsUpdateResource400ResponseBody.md)
+ - [ResourceGrantsUpdateResource400ResponseBodyErrorsInner](docs/ResourceGrantsUpdateResource400ResponseBodyErrorsInner.md)
+ - [ResourceGrantsUpdateResource503ResponseBody](docs/ResourceGrantsUpdateResource503ResponseBody.md)
  - [ResourceGrantsUpdateSingleResourceDataDocument](docs/ResourceGrantsUpdateSingleResourceDataDocument.md)
  - [ResourceIdentifier](docs/ResourceIdentifier.md)
  - [ResourceObjectObjectObject](docs/ResourceObjectObjectObject.md)
@@ -1537,7 +1611,9 @@ Class | Method | HTTP request | Description
  - [SavedSharesCreateOperationPayloadDataRelationshipsShareData](docs/SavedSharesCreateOperationPayloadDataRelationshipsShareData.md)
  - [SavedSharesCreateOperationPayloadMeta](docs/SavedSharesCreateOperationPayloadMeta.md)
  - [SavedSharesCreateResource403ResponseBody](docs/SavedSharesCreateResource403ResponseBody.md)
+ - [SavedSharesCreateResource403ResponseBodyErrorsInner](docs/SavedSharesCreateResource403ResponseBodyErrorsInner.md)
  - [SavedSharesCreateResource429ResponseBody](docs/SavedSharesCreateResource429ResponseBody.md)
+ - [SavedSharesCreateResource503ResponseBody](docs/SavedSharesCreateResource503ResponseBody.md)
  - [SavedSharesCreateSingleResourceDataDocument](docs/SavedSharesCreateSingleResourceDataDocument.md)
  - [SavedSharesResourceObject](docs/SavedSharesResourceObject.md)
  - [ScopesAttributes](docs/ScopesAttributes.md)
@@ -1588,7 +1664,11 @@ Class | Method | HTTP request | Description
  - [SharesCreateOperationPayloadDataRelationships](docs/SharesCreateOperationPayloadDataRelationships.md)
  - [SharesCreateOperationPayloadDataRelationshipsSharedResources](docs/SharesCreateOperationPayloadDataRelationshipsSharedResources.md)
  - [SharesCreateOperationPayloadDataRelationshipsSharedResourcesData](docs/SharesCreateOperationPayloadDataRelationshipsSharedResourcesData.md)
+ - [SharesCreateResource400ResponseBody](docs/SharesCreateResource400ResponseBody.md)
+ - [SharesCreateResource403ResponseBody](docs/SharesCreateResource403ResponseBody.md)
+ - [SharesCreateResource503ResponseBody](docs/SharesCreateResource503ResponseBody.md)
  - [SharesCreateSingleResourceDataDocument](docs/SharesCreateSingleResourceDataDocument.md)
+ - [SharesDeleteResource503ResponseBody](docs/SharesDeleteResource503ResponseBody.md)
  - [SharesMultiResourceDataDocument](docs/SharesMultiResourceDataDocument.md)
  - [SharesOwnersMultiRelationshipDataDocument](docs/SharesOwnersMultiRelationshipDataDocument.md)
  - [SharesOwnersMultiRelationshipObject](docs/SharesOwnersMultiRelationshipObject.md)
@@ -1602,6 +1682,7 @@ Class | Method | HTTP request | Description
  - [SharesUpdateOperationPayload](docs/SharesUpdateOperationPayload.md)
  - [SharesUpdateOperationPayloadData](docs/SharesUpdateOperationPayloadData.md)
  - [SharesUpdateOperationPayloadDataAttributes](docs/SharesUpdateOperationPayloadDataAttributes.md)
+ - [SharesUpdateResource503ResponseBody](docs/SharesUpdateResource503ResponseBody.md)
  - [SharesUpdateSingleResourceDataDocument](docs/SharesUpdateSingleResourceDataDocument.md)
  - [SharingSummariesAttributes](docs/SharingSummariesAttributes.md)
  - [SharingSummariesMultiResourceDataDocument](docs/SharingSummariesMultiResourceDataDocument.md)
@@ -1618,6 +1699,7 @@ Class | Method | HTTP request | Description
  - [SquareConnectionsCreateOperationPayload](docs/SquareConnectionsCreateOperationPayload.md)
  - [SquareConnectionsCreateOperationPayloadData](docs/SquareConnectionsCreateOperationPayloadData.md)
  - [SquareConnectionsCreateOperationPayloadMeta](docs/SquareConnectionsCreateOperationPayloadMeta.md)
+ - [SquareConnectionsCreateResource403ResponseBody](docs/SquareConnectionsCreateResource403ResponseBody.md)
  - [SquareConnectionsCreateSingleResourceDataDocument](docs/SquareConnectionsCreateSingleResourceDataDocument.md)
  - [SquareConnectionsReadById403ResponseBody](docs/SquareConnectionsReadById403ResponseBody.md)
  - [SquareConnectionsRelationships](docs/SquareConnectionsRelationships.md)
@@ -1736,6 +1818,7 @@ Class | Method | HTTP request | Description
  - [SquareItemsUpdateOperationPayloadMeta](docs/SquareItemsUpdateOperationPayloadMeta.md)
  - [SquareItemsUpdateResource403ResponseBody](docs/SquareItemsUpdateResource403ResponseBody.md)
  - [SquareItemsUpdateResource409ResponseBody](docs/SquareItemsUpdateResource409ResponseBody.md)
+ - [SquareItemsUpdateResource409ResponseBodyErrorsInner](docs/SquareItemsUpdateResource409ResponseBodyErrorsInner.md)
  - [SquareItemsUpdateSingleResourceDataDocument](docs/SquareItemsUpdateSingleResourceDataDocument.md)
  - [SquareItemsVariationsMultiRelationshipDataDocument](docs/SquareItemsVariationsMultiRelationshipDataDocument.md)
  - [SquareItemsVariationsMultiRelationshipObject](docs/SquareItemsVariationsMultiRelationshipObject.md)
@@ -1751,7 +1834,6 @@ Class | Method | HTTP request | Description
  - [SquareSitesAttributes](docs/SquareSitesAttributes.md)
  - [SquareSitesItemsAddMultiDataRelationship403ResponseBody](docs/SquareSitesItemsAddMultiDataRelationship403ResponseBody.md)
  - [SquareSitesItemsAddMultiDataRelationship409ResponseBody](docs/SquareSitesItemsAddMultiDataRelationship409ResponseBody.md)
- - [SquareSitesItemsAddMultiDataRelationship409ResponseBodyErrorsInner](docs/SquareSitesItemsAddMultiDataRelationship409ResponseBodyErrorsInner.md)
  - [SquareSitesItemsMultiRelationshipDataDocument](docs/SquareSitesItemsMultiRelationshipDataDocument.md)
  - [SquareSitesItemsMultiRelationshipObject](docs/SquareSitesItemsMultiRelationshipObject.md)
  - [SquareSitesItemsReadMultiDataRelationship403ResponseBody](docs/SquareSitesItemsReadMultiDataRelationship403ResponseBody.md)
@@ -1815,6 +1897,7 @@ Class | Method | HTTP request | Description
  - [SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationships](docs/SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationships.md)
  - [SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationshipsPriceChange](docs/SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationshipsPriceChange.md)
  - [SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationshipsPriceChangeData](docs/SubscriptionPriceChangeDecisionsCreateOperationPayloadDataRelationshipsPriceChangeData.md)
+ - [SubscriptionPriceChangeDecisionsCreateResource409ResponseBody](docs/SubscriptionPriceChangeDecisionsCreateResource409ResponseBody.md)
  - [SubscriptionPriceChangeDecisionsCreateSingleResourceDataDocument](docs/SubscriptionPriceChangeDecisionsCreateSingleResourceDataDocument.md)
  - [SubscriptionPriceChangeDecisionsMultiResourceDataDocument](docs/SubscriptionPriceChangeDecisionsMultiResourceDataDocument.md)
  - [SubscriptionPriceChangeDecisionsPriceChangeSingleRelationshipDataDocument](docs/SubscriptionPriceChangeDecisionsPriceChangeSingleRelationshipDataDocument.md)
@@ -1824,6 +1907,7 @@ Class | Method | HTTP request | Description
  - [SubscriptionPriceChangeDecisionsUpdateOperationPayload](docs/SubscriptionPriceChangeDecisionsUpdateOperationPayload.md)
  - [SubscriptionPriceChangeDecisionsUpdateOperationPayloadData](docs/SubscriptionPriceChangeDecisionsUpdateOperationPayloadData.md)
  - [SubscriptionPriceChangeDecisionsUpdateOperationPayloadDataAttributes](docs/SubscriptionPriceChangeDecisionsUpdateOperationPayloadDataAttributes.md)
+ - [SubscriptionPriceChangeDecisionsUpdateResource409ResponseBody](docs/SubscriptionPriceChangeDecisionsUpdateResource409ResponseBody.md)
  - [SubscriptionPriceChangeDecisionsUpdateSingleResourceDataDocument](docs/SubscriptionPriceChangeDecisionsUpdateSingleResourceDataDocument.md)
  - [TemporaryUserTokensCreateOperationPayload](docs/TemporaryUserTokensCreateOperationPayload.md)
  - [TemporaryUserTokensCreateOperationPayloadData](docs/TemporaryUserTokensCreateOperationPayloadData.md)
@@ -1863,6 +1947,10 @@ Class | Method | HTTP request | Description
  - [TrackSourceFilesCreateOperationPayloadDataRelationships](docs/TrackSourceFilesCreateOperationPayloadDataRelationships.md)
  - [TrackSourceFilesCreateOperationPayloadDataRelationshipsTrack](docs/TrackSourceFilesCreateOperationPayloadDataRelationshipsTrack.md)
  - [TrackSourceFilesCreateOperationPayloadDataRelationshipsTrackData](docs/TrackSourceFilesCreateOperationPayloadDataRelationshipsTrackData.md)
+ - [TrackSourceFilesCreateResource400ResponseBody](docs/TrackSourceFilesCreateResource400ResponseBody.md)
+ - [TrackSourceFilesCreateResource400ResponseBodyErrorsInner](docs/TrackSourceFilesCreateResource400ResponseBodyErrorsInner.md)
+ - [TrackSourceFilesCreateResource403ResponseBody](docs/TrackSourceFilesCreateResource403ResponseBody.md)
+ - [TrackSourceFilesCreateResource403ResponseBodyErrorsInner](docs/TrackSourceFilesCreateResource403ResponseBodyErrorsInner.md)
  - [TrackSourceFilesCreateSingleResourceDataDocument](docs/TrackSourceFilesCreateSingleResourceDataDocument.md)
  - [TrackSourceFilesOwnersMultiRelationshipDataDocument](docs/TrackSourceFilesOwnersMultiRelationshipDataDocument.md)
  - [TrackSourceFilesOwnersMultiRelationshipObject](docs/TrackSourceFilesOwnersMultiRelationshipObject.md)
@@ -1883,10 +1971,14 @@ Class | Method | HTTP request | Description
  - [TracksAlbumsRelationshipUpdateOperationPayloadData](docs/TracksAlbumsRelationshipUpdateOperationPayloadData.md)
  - [TracksAlbumsResourceIdentifier](docs/TracksAlbumsResourceIdentifier.md)
  - [TracksAlbumsResourceIdentifierMeta](docs/TracksAlbumsResourceIdentifierMeta.md)
+ - [TracksAlbumsUpdateMultiDataRelationship400ResponseBody](docs/TracksAlbumsUpdateMultiDataRelationship400ResponseBody.md)
+ - [TracksAlbumsUpdateMultiDataRelationship403ResponseBody](docs/TracksAlbumsUpdateMultiDataRelationship403ResponseBody.md)
  - [TracksArtistsMultiRelationshipDataDocument](docs/TracksArtistsMultiRelationshipDataDocument.md)
  - [TracksArtistsMultiRelationshipObject](docs/TracksArtistsMultiRelationshipObject.md)
  - [TracksArtistsRelationshipUpdateOperationPayload](docs/TracksArtistsRelationshipUpdateOperationPayload.md)
  - [TracksArtistsRelationshipUpdateOperationPayloadData](docs/TracksArtistsRelationshipUpdateOperationPayloadData.md)
+ - [TracksArtistsUpdateMultiDataRelationship400ResponseBody](docs/TracksArtistsUpdateMultiDataRelationship400ResponseBody.md)
+ - [TracksArtistsUpdateMultiDataRelationship403ResponseBody](docs/TracksArtistsUpdateMultiDataRelationship403ResponseBody.md)
  - [TracksAttributes](docs/TracksAttributes.md)
  - [TracksCreateOperationPayload](docs/TracksCreateOperationPayload.md)
  - [TracksCreateOperationPayloadData](docs/TracksCreateOperationPayloadData.md)
@@ -1898,9 +1990,13 @@ Class | Method | HTTP request | Description
  - [TracksCreateOperationPayloadDataRelationshipsArtistsData](docs/TracksCreateOperationPayloadDataRelationshipsArtistsData.md)
  - [TracksCreateOperationPayloadDataRelationshipsGenres](docs/TracksCreateOperationPayloadDataRelationshipsGenres.md)
  - [TracksCreateOperationPayloadDataRelationshipsGenresData](docs/TracksCreateOperationPayloadDataRelationshipsGenresData.md)
+ - [TracksCreateResource400ResponseBody](docs/TracksCreateResource400ResponseBody.md)
+ - [TracksCreateResource403ResponseBody](docs/TracksCreateResource403ResponseBody.md)
  - [TracksCreateSingleResourceDataDocument](docs/TracksCreateSingleResourceDataDocument.md)
  - [TracksCreditsMultiRelationshipDataDocument](docs/TracksCreditsMultiRelationshipDataDocument.md)
  - [TracksCreditsMultiRelationshipObject](docs/TracksCreditsMultiRelationshipObject.md)
+ - [TracksDeleteResource400ResponseBody](docs/TracksDeleteResource400ResponseBody.md)
+ - [TracksDeleteResource403ResponseBody](docs/TracksDeleteResource403ResponseBody.md)
  - [TracksDownloadSingleRelationshipDataDocument](docs/TracksDownloadSingleRelationshipDataDocument.md)
  - [TracksDownloadSingleRelationshipObject](docs/TracksDownloadSingleRelationshipObject.md)
  - [TracksGenresMultiRelationshipDataDocument](docs/TracksGenresMultiRelationshipDataDocument.md)
@@ -1948,6 +2044,9 @@ Class | Method | HTTP request | Description
  - [TracksUpdateOperationPayloadDataRelationships](docs/TracksUpdateOperationPayloadDataRelationships.md)
  - [TracksUpdateOperationPayloadDataRelationshipsGenres](docs/TracksUpdateOperationPayloadDataRelationshipsGenres.md)
  - [TracksUpdateOperationPayloadDataRelationshipsGenresData](docs/TracksUpdateOperationPayloadDataRelationshipsGenresData.md)
+ - [TracksUpdateResource400ResponseBody](docs/TracksUpdateResource400ResponseBody.md)
+ - [TracksUpdateResource400ResponseBodyErrorsInner](docs/TracksUpdateResource400ResponseBodyErrorsInner.md)
+ - [TracksUpdateResource403ResponseBody](docs/TracksUpdateResource403ResponseBody.md)
  - [TracksUsageRulesSingleRelationshipDataDocument](docs/TracksUsageRulesSingleRelationshipDataDocument.md)
  - [TracksUsageRulesSingleRelationshipObject](docs/TracksUsageRulesSingleRelationshipObject.md)
  - [UsageRulesAttributes](docs/UsageRulesAttributes.md)
@@ -1957,8 +2056,8 @@ Class | Method | HTTP request | Description
  - [UsageRulesCreateOperationPayloadDataRelationships](docs/UsageRulesCreateOperationPayloadDataRelationships.md)
  - [UsageRulesCreateOperationPayloadDataRelationshipsSubject](docs/UsageRulesCreateOperationPayloadDataRelationshipsSubject.md)
  - [UsageRulesCreateOperationPayloadSubject](docs/UsageRulesCreateOperationPayloadSubject.md)
+ - [UsageRulesCreateResource400ResponseBody](docs/UsageRulesCreateResource400ResponseBody.md)
  - [UsageRulesCreateResource403ResponseBody](docs/UsageRulesCreateResource403ResponseBody.md)
- - [UsageRulesCreateResource403ResponseBodyErrorsInner](docs/UsageRulesCreateResource403ResponseBodyErrorsInner.md)
  - [UsageRulesCreateSingleResourceDataDocument](docs/UsageRulesCreateSingleResourceDataDocument.md)
  - [UsageRulesResourceObject](docs/UsageRulesResourceObject.md)
  - [UsageRulesSingleResourceDataDocument](docs/UsageRulesSingleResourceDataDocument.md)
@@ -1973,7 +2072,6 @@ Class | Method | HTTP request | Description
  - [UserCollectionAlbumsItemsMultiRelationshipDataDocument](docs/UserCollectionAlbumsItemsMultiRelationshipDataDocument.md)
  - [UserCollectionAlbumsItemsMultiRelationshipObject](docs/UserCollectionAlbumsItemsMultiRelationshipObject.md)
  - [UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBody](docs/UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBody.md)
- - [UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner](docs/UserCollectionAlbumsItemsReadMultiDataRelationship403ResponseBodyErrorsInner.md)
  - [UserCollectionAlbumsItemsRelationshipAddOperationPayload](docs/UserCollectionAlbumsItemsRelationshipAddOperationPayload.md)
  - [UserCollectionAlbumsItemsRelationshipAddOperationPayloadData](docs/UserCollectionAlbumsItemsRelationshipAddOperationPayloadData.md)
  - [UserCollectionAlbumsItemsRelationshipAddOperationPayloadDataMeta](docs/UserCollectionAlbumsItemsRelationshipAddOperationPayloadDataMeta.md)
@@ -2162,6 +2260,7 @@ Class | Method | HTTP request | Description
  - [UserFeedItemArtistFollowedDetails](docs/UserFeedItemArtistFollowedDetails.md)
  - [UserFeedItemCommentRepliedDetails](docs/UserFeedItemCommentRepliedDetails.md)
  - [UserFeedItemCopyrightFlaggedDetails](docs/UserFeedItemCopyrightFlaggedDetails.md)
+ - [UserFeedItemFolderJoinedDetails](docs/UserFeedItemFolderJoinedDetails.md)
  - [UserFeedItemHistoryMixReadyDetails](docs/UserFeedItemHistoryMixReadyDetails.md)
  - [UserFeedItemPlaylistUpdatedDetails](docs/UserFeedItemPlaylistUpdatedDetails.md)
  - [UserFeedItemTrackFavouritedDetails](docs/UserFeedItemTrackFavouritedDetails.md)
@@ -2368,6 +2467,7 @@ Authentication schemes defined for the API:
  - **recommendations.read**: Read access to a user’s personal recommendations.
  - **search.read**: Required to read personalized search results.
  - **search.write**: Required to update personalized search results, e.g. delete search history.
+ - **switch_client**: Switch Client
  - **user.read**: Read access to a user's account information, such as country and email address.
  - **w_usr**: Write user
 

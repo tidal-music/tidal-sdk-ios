@@ -12,18 +12,26 @@ import AnyCodable
 
 public struct AtomicOperations415ResponseBodyErrorsInner: Codable, Hashable {
 
+    public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
+        case unsupportedMediaType = "UNSUPPORTED_MEDIA_TYPE"
+        case unknownDefaultOpenApi = "unknown_default_open_api"
+    }
+    public var code: Code
     public var detail: String?
     public var status: String
 
     public init(
+        code: Code,
         detail: String? = nil,
         status: String
     ) {
+        self.code = code
         self.detail = detail
         self.status = status
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case code
         case detail
         case status
     }
@@ -32,6 +40,7 @@ public struct AtomicOperations415ResponseBodyErrorsInner: Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(code, forKey: .code)
         try container.encodeIfPresent(detail, forKey: .detail)
         try container.encode(status, forKey: .status)
     }
