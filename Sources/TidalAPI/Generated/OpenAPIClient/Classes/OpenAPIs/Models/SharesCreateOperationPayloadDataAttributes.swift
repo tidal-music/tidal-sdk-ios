@@ -19,9 +19,9 @@ public struct SharesCreateOperationPayloadDataAttributes: Codable, Hashable {
     }
     public static let maxUsesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
     public static let passwordRule = StringRule(minLength: 6, maxLength: 128, pattern: "^[\\x20-\\x7E]*$")
-    /** Time bearer access and acceptance expire; must be in the future and at most a year away. Defaults to seven days after creation when omitted or null. */
+    /** Time bearer access and acceptance expire; must be in the future and at most a year away. Defaults to seven days after creation. */
     public var expiresAt: Date?
-    /** Number of saves the share permits. Every save counts as a use, and a used-up share also stops bearer access. Omit or send null for unlimited saves. */
+    /** Number of saves the share permits. Every save counts as a use, and a used-up share also stops bearer access. Omit for unlimited saves. */
     public var maxUses: Int?
     /** Password a user must send to save the share. Never returned. Must be printable ASCII characters. A protected share permits no bearer access. A password on a playlist share is rejected with 400. */
     public var password: String?

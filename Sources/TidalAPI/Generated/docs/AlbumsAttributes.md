@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ai** | **Bool** | Whether the album is AI-generated | [optional] 
 **albumType** | **String** | Album type | 
 **availability** | **[String]** | Available usage for this album. Deprecated: use &#39;usageRules&#39; instead. This field will be removed in a future version. | [optional] 
-**barcodeId** | **String** |  | 
+**barcodeId** | **String** |  | [optional] 
 **copyright** | [**Copyright**](Copyright.md) |  | [optional] 
 **createdAt** | **Date** | Datetime of album creation (ISO 8601) | [optional] 
 **duration** | **String** | Duration (ISO 8601) | 

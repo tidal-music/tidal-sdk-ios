@@ -19,16 +19,21 @@ public struct StudioHomeMerchTilesAttributes: Codable, Hashable {
         case tidalConnectDeveloper = "TIDAL_CONNECT_DEVELOPER"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    /** Whether the seller's Square connection grants every scope needed to manage merch. */
+    public var hasRequiredMerchScopes: Bool
     /** Terms types the seller must accept before managing merch; empty when none are missing. */
     public var requiredTerms: [RequiredTerms]
 
     public init(
+        hasRequiredMerchScopes: Bool,
         requiredTerms: [RequiredTerms]
     ) {
+        self.hasRequiredMerchScopes = hasRequiredMerchScopes
         self.requiredTerms = requiredTerms
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case hasRequiredMerchScopes
         case requiredTerms
     }
 
@@ -36,6 +41,7 @@ public struct StudioHomeMerchTilesAttributes: Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(hasRequiredMerchScopes, forKey: .hasRequiredMerchScopes)
         try container.encode(requiredTerms, forKey: .requiredTerms)
     }
 }

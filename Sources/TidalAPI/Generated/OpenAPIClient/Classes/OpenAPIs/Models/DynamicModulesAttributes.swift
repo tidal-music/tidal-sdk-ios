@@ -20,8 +20,8 @@ public struct DynamicModulesAttributes: Codable, Hashable {
     public enum PreviewLayout: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case grid = "GRID"
         case list = "LIST"
-        case shortcut = "SHORTCUT"
-        case tab = "TAB"
+        case compact = "COMPACT"
+        case tabs = "TABS"
         case unknown = "UNKNOWN"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
@@ -33,7 +33,7 @@ public struct DynamicModulesAttributes: Codable, Hashable {
     }
     /** Actions available in the module header. SPOTLIGHT_INFO opens information about TIDAL Spotlight. Clients choose the presentation and ignore unsupported actions, including UNKNOWN. */
     public var headerActions: [HeaderActions]
-    /** Presentation intent for the items in a dynamic module preview; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, SHORTCUT compact quick-access items, TAB one tab per item presenting the selected item, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
+    /** Presentation intent for the items in a dynamic module preview; clients own the concrete rendering. GRID means artwork-forward tiles or cards, LIST detail-forward rows, COMPACT small, dense items, TABS one tab per item presenting the selected item, and UNKNOWN an unsupported layout: skip the module or use a safe default. */
     public var previewLayout: PreviewLayout
     /** Subtitle of the module */
     public var subtitle: String?

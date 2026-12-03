@@ -105,7 +105,7 @@ public struct TracksAttributes: Codable, Hashable {
         duration: String,
         explicit: Bool,
         externalLinks: [ExternalLink]? = nil,
-        isrc: String?,
+        isrc: String? = nil,
         key: Key,
         keyScale: KeyScale,
         mediaTags: [String],
@@ -169,7 +169,7 @@ public struct TracksAttributes: Codable, Hashable {
         try container.encode(duration, forKey: .duration)
         try container.encode(explicit, forKey: .explicit)
         try container.encodeIfPresent(externalLinks, forKey: .externalLinks)
-        try container.encode(isrc, forKey: .isrc)
+        try container.encodeIfPresent(isrc, forKey: .isrc)
         try container.encode(key, forKey: .key)
         try container.encode(keyScale, forKey: .keyScale)
         try container.encode(mediaTags, forKey: .mediaTags)

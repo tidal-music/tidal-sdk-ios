@@ -18,6 +18,7 @@ public enum UserFeedItemActivityDetails: Codable, JSONEncodable, Hashable {
     case userFeedItemArtistFollowedDetails(UserFeedItemArtistFollowedDetails)
     case userFeedItemCommentRepliedDetails(UserFeedItemCommentRepliedDetails)
     case userFeedItemCopyrightFlaggedDetails(UserFeedItemCopyrightFlaggedDetails)
+    case userFeedItemFolderJoinedDetails(UserFeedItemFolderJoinedDetails)
     case userFeedItemHistoryMixReadyDetails(UserFeedItemHistoryMixReadyDetails)
     case userFeedItemPlaylistUpdatedDetails(UserFeedItemPlaylistUpdatedDetails)
     case userFeedItemTrackFavouritedDetails(UserFeedItemTrackFavouritedDetails)
@@ -40,6 +41,8 @@ public enum UserFeedItemActivityDetails: Codable, JSONEncodable, Hashable {
         case .userFeedItemCommentRepliedDetails(let value):
             try container.encode(value)
         case .userFeedItemCopyrightFlaggedDetails(let value):
+            try container.encode(value)
+        case .userFeedItemFolderJoinedDetails(let value):
             try container.encode(value)
         case .userFeedItemHistoryMixReadyDetails(let value):
             try container.encode(value)
@@ -85,6 +88,9 @@ public enum UserFeedItemActivityDetails: Codable, JSONEncodable, Hashable {
         case "COPYRIGHT_FLAGGED":
             let value = try UserFeedItemCopyrightFlaggedDetails(from: decoder)
             self = .userFeedItemCopyrightFlaggedDetails(value)
+        case "FOLDER_JOINED":
+            let value = try UserFeedItemFolderJoinedDetails(from: decoder)
+            self = .userFeedItemFolderJoinedDetails(value)
         case "HISTORY_MIX_READY":
             let value = try UserFeedItemHistoryMixReadyDetails(from: decoder)
             self = .userFeedItemHistoryMixReadyDetails(value)
