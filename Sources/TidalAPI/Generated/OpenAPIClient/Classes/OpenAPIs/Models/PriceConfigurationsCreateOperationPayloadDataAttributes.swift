@@ -16,8 +16,8 @@ public struct PriceConfigurationsCreateOperationPayloadDataAttributes: Codable, 
         case usd = "USD"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    public static let currencyRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let priceRule = StringRule(minLength: nil, maxLength: nil, pattern: "^\\+?(?=[0-9.]*[1-9])(?:[0-9]+(?:\\.[0-9]{0,2})?|\\.[0-9]{1,2})$(?![\\s\\S])")
-    /** Currency code (ISO 4217) */
     public var currency: Currency
     /** Amount in the currency's major units */
     public var price: String

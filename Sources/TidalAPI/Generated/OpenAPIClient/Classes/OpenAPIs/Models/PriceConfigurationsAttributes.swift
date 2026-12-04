@@ -12,34 +12,48 @@ import AnyCodable
 
 public struct PriceConfigurationsAttributes: Codable, Hashable {
 
-    public enum Currency: String, Codable, CaseIterable, CaseIterableDefaultsLast {
-        case usd = "USD"
-        case unknownDefaultOpenApi = "unknown_default_open_api"
-    }
+    public static let countryCodeRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let currencyRule = StringRule(minLength: 1, maxLength: nil, pattern: "^[A-Z]{3}$")
     public static let priceRule = StringRule(minLength: nil, maxLength: nil, pattern: "^\\+?(?=[0-9.]*[1-9])(?:[0-9]+(?:\\.[0-9]{0,2})?|\\.[0-9]{1,2})$(?![\\s\\S])")
-    /** Currency code (ISO 4217) */
-    public var currency: Currency
+    public var billing: PriceBilling
+    /** Market the price applies to; WW for a price that applies in every market */
+    public var countryCode: String
+    public var currency: String
     /** Amount in the currency's major units */
     public var price: String
+    /** Whether the price includes the market's consumption tax */
+    public var taxIncluded: Bool
 
     public init(
-        currency: Currency,
-        price: String
+        billing: PriceBilling,
+        countryCode: String,
+        currency: String,
+        price: String,
+        taxIncluded: Bool
     ) {
+        self.billing = billing
+        self.countryCode = countryCode
         self.currency = currency
         self.price = price
+        self.taxIncluded = taxIncluded
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case billing
+        case countryCode
         case currency
         case price
+        case taxIncluded
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(billing, forKey: .billing)
+        try container.encode(countryCode, forKey: .countryCode)
         try container.encode(currency, forKey: .currency)
         try container.encode(price, forKey: .price)
+        try container.encode(taxIncluded, forKey: .taxIncluded)
     }
 }

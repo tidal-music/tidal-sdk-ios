@@ -19,9 +19,9 @@ public enum PriceConfigurationsAPITidal {
      
      - returns: PriceConfigurationsMultiResourceDataDocument
      */
-	public static func priceConfigurationsGet(filterId: [String]) async throws -> PriceConfigurationsMultiResourceDataDocument {
+	public static func priceConfigurationsGet(filterId: [String], countryCode: String? = nil) async throws -> PriceConfigurationsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PriceConfigurationsAPI.priceConfigurationsGetWithRequestBuilder(filterId: filterId)
+			PriceConfigurationsAPI.priceConfigurationsGetWithRequestBuilder(filterId: filterId, countryCode: countryCode)
 		}
 	}
 
@@ -31,9 +31,9 @@ public enum PriceConfigurationsAPITidal {
      
      - returns: PriceConfigurationsSingleResourceDataDocument
      */
-	public static func priceConfigurationsIdGet(id: String) async throws -> PriceConfigurationsSingleResourceDataDocument {
+	public static func priceConfigurationsIdGet(id: String, countryCode: String? = nil) async throws -> PriceConfigurationsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PriceConfigurationsAPI.priceConfigurationsIdGetWithRequestBuilder(id: id)
+			PriceConfigurationsAPI.priceConfigurationsIdGetWithRequestBuilder(id: id, countryCode: countryCode)
 		}
 	}
 
