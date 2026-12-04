@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **priceConfigurationsGet**
 ```swift
-    open class func priceConfigurationsGet(filterId: [String]) async throws -> PriceConfigurationsMultiResourceDataDocument
+    open class func priceConfigurationsGet(filterId: [String], countryCode: String? = nil) async throws -> PriceConfigurationsMultiResourceDataDocument
 ```
 
 Get multiple priceConfigurations.
@@ -24,10 +24,11 @@ Retrieves multiple priceConfigurations by available filters, or without if appli
 import OpenAPIClient
 
 let filterId = ["inner_example"] // [String] | List of price configurations IDs (e.g. `3suohewWQFbLbNrEzU3xzB2Ead`)
+let countryCode = "countryCode_example" // String | Market of requested subscription prices; required for subscription reads. (optional)
 
 // Get multiple priceConfigurations.
 do {
-    let response = try await PriceConfigurationsAPI.priceConfigurationsGet(filterId: filterId)
+    let response = try await PriceConfigurationsAPI.priceConfigurationsGet(filterId: filterId, countryCode: countryCode)
     dump(response)
 } catch {
     print(error)
@@ -39,6 +40,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterId** | [**[String]**](String.md) | List of price configurations IDs (e.g. &#x60;3suohewWQFbLbNrEzU3xzB2Ead&#x60;) | 
+ **countryCode** | **String** | Market of requested subscription prices; required for subscription reads. | [optional] 
 
 ### Return type
 
@@ -57,7 +59,7 @@ Name | Type | Description  | Notes
 
 # **priceConfigurationsIdGet**
 ```swift
-    open class func priceConfigurationsIdGet(id: String) async throws -> PriceConfigurationsSingleResourceDataDocument
+    open class func priceConfigurationsIdGet(id: String, countryCode: String? = nil) async throws -> PriceConfigurationsSingleResourceDataDocument
 ```
 
 Get single priceConfiguration.
@@ -69,11 +71,12 @@ Retrieves single priceConfiguration by id.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let id = "id_example" // String | Price configuration id
+let id = "id_example" // String | Price configuration identifier
+let countryCode = "countryCode_example" // String | Market of requested subscription prices; required for subscription reads. (optional)
 
 // Get single priceConfiguration.
 do {
-    let response = try await PriceConfigurationsAPI.priceConfigurationsIdGet(id: id)
+    let response = try await PriceConfigurationsAPI.priceConfigurationsIdGet(id: id, countryCode: countryCode)
     dump(response)
 } catch {
     print(error)
@@ -84,7 +87,8 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **String** | Price configuration id | 
+ **id** | **String** | Price configuration identifier | 
+ **countryCode** | **String** | Market of requested subscription prices; required for subscription reads. | [optional] 
 
 ### Return type
 

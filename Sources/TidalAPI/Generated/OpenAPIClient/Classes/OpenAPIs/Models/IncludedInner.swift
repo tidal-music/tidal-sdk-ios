@@ -24,6 +24,7 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
     case artistsResourceObject(ArtistsResourceObject)
     case artworkLibrariesResourceObject(ArtworkLibrariesResourceObject)
     case artworksResourceObject(ArtworksResourceObject)
+    case catalogSubscriptionProductsResourceObject(CatalogSubscriptionProductsResourceObject)
     case changeEventStreamsResourceObject(ChangeEventStreamsResourceObject)
     case clientCertificatesResourceObject(ClientCertificatesResourceObject)
     case clientsResourceObject(ClientsResourceObject)
@@ -139,6 +140,8 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case .artworkLibrariesResourceObject(let value):
             try container.encode(value)
         case .artworksResourceObject(let value):
+            try container.encode(value)
+        case .catalogSubscriptionProductsResourceObject(let value):
             try container.encode(value)
         case .changeEventStreamsResourceObject(let value):
             try container.encode(value)
@@ -363,6 +366,9 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case "artworks":
             let value = try ArtworksResourceObject(from: decoder)
             self = .artworksResourceObject(value)
+        case "catalogSubscriptionProducts":
+            let value = try CatalogSubscriptionProductsResourceObject(from: decoder)
+            self = .catalogSubscriptionProductsResourceObject(value)
         case "changeEventStreams":
             let value = try ChangeEventStreamsResourceObject(from: decoder)
             self = .changeEventStreamsResourceObject(value)
@@ -641,6 +647,7 @@ extension IncludedInner: Identifiable {
         case .artistsResourceObject(let value): return value.id
         case .artworkLibrariesResourceObject(let value): return value.id
         case .artworksResourceObject(let value): return value.id
+        case .catalogSubscriptionProductsResourceObject(let value): return value.id
         case .changeEventStreamsResourceObject(let value): return value.id
         case .clientCertificatesResourceObject(let value): return value.id
         case .clientsResourceObject(let value): return value.id

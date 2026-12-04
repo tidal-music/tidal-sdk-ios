@@ -16,12 +16,13 @@ internal class PriceConfigurationsAPI {
      Get multiple priceConfigurations.
      
      - parameter filterId: (query) List of price configurations IDs (e.g. &#x60;3suohewWQFbLbNrEzU3xzB2Ead&#x60;) 
+     - parameter countryCode: (query) Market of requested subscription prices; required for subscription reads. (optional)
      - returns: PriceConfigurationsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func priceConfigurationsGet(filterId: [String]) async throws -> PriceConfigurationsMultiResourceDataDocument {
+    internal class func priceConfigurationsGet(filterId: [String], countryCode: String? = nil) async throws -> PriceConfigurationsMultiResourceDataDocument {
         do {
-            return try await priceConfigurationsGetWithRequestBuilder(filterId: filterId).execute().body
+            return try await priceConfigurationsGetWithRequestBuilder(filterId: filterId, countryCode: countryCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -39,9 +40,10 @@ internal class PriceConfigurationsAPI {
        - type: oauth2
        - name: Client_Credentials
      - parameter filterId: (query) List of price configurations IDs (e.g. &#x60;3suohewWQFbLbNrEzU3xzB2Ead&#x60;) 
+     - parameter countryCode: (query) Market of requested subscription prices; required for subscription reads. (optional)
      - returns: RequestBuilder<PriceConfigurationsMultiResourceDataDocument> 
      */
-    internal class func priceConfigurationsGetWithRequestBuilder(filterId: [String]) -> RequestBuilder<PriceConfigurationsMultiResourceDataDocument> {
+    internal class func priceConfigurationsGetWithRequestBuilder(filterId: [String], countryCode: String? = nil) -> RequestBuilder<PriceConfigurationsMultiResourceDataDocument> {
         let localVariablePath = "/priceConfigurations"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -49,6 +51,7 @@ internal class PriceConfigurationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "filter[id]": (wrappedValue: filterId.encodeToJSON(), isExplode: true),
+            "countryCode": (wrappedValue: countryCode?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -65,13 +68,14 @@ internal class PriceConfigurationsAPI {
     /**
      Get single priceConfiguration.
      
-     - parameter id: (path) Price configuration id 
+     - parameter id: (path) Price configuration identifier 
+     - parameter countryCode: (query) Market of requested subscription prices; required for subscription reads. (optional)
      - returns: PriceConfigurationsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func priceConfigurationsIdGet(id: String) async throws -> PriceConfigurationsSingleResourceDataDocument {
+    internal class func priceConfigurationsIdGet(id: String, countryCode: String? = nil) async throws -> PriceConfigurationsSingleResourceDataDocument {
         do {
-            return try await priceConfigurationsIdGetWithRequestBuilder(id: id).execute().body
+            return try await priceConfigurationsIdGetWithRequestBuilder(id: id, countryCode: countryCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -88,10 +92,11 @@ internal class PriceConfigurationsAPI {
      - OAuth:
        - type: oauth2
        - name: Client_Credentials
-     - parameter id: (path) Price configuration id 
+     - parameter id: (path) Price configuration identifier 
+     - parameter countryCode: (query) Market of requested subscription prices; required for subscription reads. (optional)
      - returns: RequestBuilder<PriceConfigurationsSingleResourceDataDocument> 
      */
-    internal class func priceConfigurationsIdGetWithRequestBuilder(id: String) -> RequestBuilder<PriceConfigurationsSingleResourceDataDocument> {
+    internal class func priceConfigurationsIdGetWithRequestBuilder(id: String, countryCode: String? = nil) -> RequestBuilder<PriceConfigurationsSingleResourceDataDocument> {
         var localVariablePath = "/priceConfigurations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -99,7 +104,10 @@ internal class PriceConfigurationsAPI {
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "countryCode": (wrappedValue: countryCode?.encodeToJSON(), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: Any?] = [
             :
