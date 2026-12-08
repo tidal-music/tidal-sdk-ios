@@ -105,6 +105,7 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
     case userPlaybackStatesResourceObject(UserPlaybackStatesResourceObject)
     case userRecommendationBlocksResourceObject(UserRecommendationBlocksResourceObject)
     case userReportsResourceObject(UserReportsResourceObject)
+    case userRewindsResourceObject(UserRewindsResourceObject)
     case userSubscriptionPriceChangesResourceObject(UserSubscriptionPriceChangesResourceObject)
     case usersResourceObject(UsersResourceObject)
     case videoManifestsResourceObject(VideoManifestsResourceObject)
@@ -302,6 +303,8 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case .userRecommendationBlocksResourceObject(let value):
             try container.encode(value)
         case .userReportsResourceObject(let value):
+            try container.encode(value)
+        case .userRewindsResourceObject(let value):
             try container.encode(value)
         case .userSubscriptionPriceChangesResourceObject(let value):
             try container.encode(value)
@@ -609,6 +612,9 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case "userReports":
             let value = try UserReportsResourceObject(from: decoder)
             self = .userReportsResourceObject(value)
+        case "userRewinds":
+            let value = try UserRewindsResourceObject(from: decoder)
+            self = .userRewindsResourceObject(value)
         case "userSubscriptionPriceChanges":
             let value = try UserSubscriptionPriceChangesResourceObject(from: decoder)
             self = .userSubscriptionPriceChangesResourceObject(value)
@@ -728,6 +734,7 @@ extension IncludedInner: Identifiable {
         case .userPlaybackStatesResourceObject(let value): return value.id
         case .userRecommendationBlocksResourceObject(let value): return value.id
         case .userReportsResourceObject(let value): return value.id
+        case .userRewindsResourceObject(let value): return value.id
         case .userSubscriptionPriceChangesResourceObject(let value): return value.id
         case .usersResourceObject(let value): return value.id
         case .videoManifestsResourceObject(let value): return value.id
