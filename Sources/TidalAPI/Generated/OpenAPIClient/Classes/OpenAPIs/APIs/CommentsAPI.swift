@@ -325,12 +325,13 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - returns: CommentsCommentSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -346,9 +347,10 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - returns: RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/commentSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -359,6 +361,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -432,12 +435,13 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - returns: CommentsReactionSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -453,9 +457,10 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - returns: RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/reactionSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -466,6 +471,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -484,12 +490,13 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: rootSubject (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track (optional)
      - returns: CommentsRootSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -505,9 +512,10 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: rootSubject (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track (optional)
      - returns: RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/rootSubject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -518,6 +526,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -536,7 +545,7 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: CommentsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -558,7 +567,7 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: RequestBuilder<CommentsSubjectSingleRelationshipDataDocument> 
      */
     internal class func commentsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsSubjectSingleRelationshipDataDocument> {

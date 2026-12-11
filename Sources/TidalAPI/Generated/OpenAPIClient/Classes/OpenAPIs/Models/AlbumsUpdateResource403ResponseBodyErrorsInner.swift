@@ -16,6 +16,7 @@ public struct AlbumsUpdateResource403ResponseBodyErrorsInner: Codable, Hashable 
         case genericRequestError = "GENERIC_REQUEST_ERROR"
         case notAcceptable = "NOT_ACCEPTABLE"
         case paidUsageNotAllowedForAi = "PAID_USAGE_NOT_ALLOWED_FOR_AI"
+        case publishNotAllowedForAi = "PUBLISH_NOT_ALLOWED_FOR_AI"
         case quotaExceeded = "QUOTA_EXCEEDED"
         case unauthorized = "UNAUTHORIZED"
         case unknownDefaultOpenApi = "unknown_default_open_api"

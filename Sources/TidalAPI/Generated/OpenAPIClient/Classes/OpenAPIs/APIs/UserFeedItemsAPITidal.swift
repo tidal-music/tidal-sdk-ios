@@ -34,11 +34,13 @@ public enum UserFeedItemsAPITidal {
 	 */
 	public enum IncludeLinkage_userFeedItemsGet: String, CaseIterable {
 		case actors = "actors"
+		case comment = "comment"
 		case subject = "subject"
 
 		func toUserFeedItemsAPIEnum() -> UserFeedItemsAPI.IncludeLinkage_userFeedItemsGet {
 			switch self {
 			case .actors: return .actors
+			case .comment: return .comment
 			case .subject: return .subject
 			}
 		}
@@ -64,6 +66,18 @@ public enum UserFeedItemsAPITidal {
 	public static func userFeedItemsIdRelationshipsActorsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsActorsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
 			UserFeedItemsAPI.userFeedItemsIdRelationshipsActorsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+		}
+	}
+
+
+	/**
+     Get comment relationship (\&quot;to-one\&quot;).
+     
+     - returns: UserFeedItemsCommentSingleRelationshipDataDocument
+     */
+	public static func userFeedItemsIdRelationshipsCommentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsCommentSingleRelationshipDataDocument {
+		return try await RequestHelper.createRequest {
+			UserFeedItemsAPI.userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
 		}
 	}
 

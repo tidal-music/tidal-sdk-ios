@@ -15,21 +15,25 @@ public struct TrackSourceFilesRelationships: Codable, Hashable {
     public var commentSummary: TrackSourceFilesCommentSummarySingleRelationshipObject?
     public var owners: TrackSourceFilesOwnersMultiRelationshipObject?
     public var reactionSummary: TrackSourceFilesReactionSummarySingleRelationshipObject?
+    public var track: TrackSourceFilesTrackSingleRelationshipObject?
 
     public init(
         commentSummary: TrackSourceFilesCommentSummarySingleRelationshipObject? = nil,
         owners: TrackSourceFilesOwnersMultiRelationshipObject? = nil,
-        reactionSummary: TrackSourceFilesReactionSummarySingleRelationshipObject? = nil
+        reactionSummary: TrackSourceFilesReactionSummarySingleRelationshipObject? = nil,
+        track: TrackSourceFilesTrackSingleRelationshipObject? = nil
     ) {
         self.commentSummary = commentSummary
         self.owners = owners
         self.reactionSummary = reactionSummary
+        self.track = track
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case commentSummary
         case owners
         case reactionSummary
+        case track
     }
 
     // Encodable protocol methods
@@ -39,5 +43,6 @@ public struct TrackSourceFilesRelationships: Codable, Hashable {
         try container.encodeIfPresent(commentSummary, forKey: .commentSummary)
         try container.encodeIfPresent(owners, forKey: .owners)
         try container.encodeIfPresent(reactionSummary, forKey: .reactionSummary)
+        try container.encodeIfPresent(track, forKey: .track)
     }
 }

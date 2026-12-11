@@ -19,7 +19,7 @@ public struct PlayQueuesUpdateOperationCurrentMeta: Codable, Hashable {
     }
     /** Queue item identifier; required for ITEM. */
     public var itemId: String?
-    /** FIRST_FUTURE_ITEM follows shuffle/repeat; no-op when future is empty. */
+    /** Determines how the current queue item is selected. */
     public var mode: Mode
 
     public init(

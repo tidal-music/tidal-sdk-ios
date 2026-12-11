@@ -24,6 +24,7 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
     case artistsResourceObject(ArtistsResourceObject)
     case artworkLibrariesResourceObject(ArtworkLibrariesResourceObject)
     case artworksResourceObject(ArtworksResourceObject)
+    case catalogSubscriptionProductsResourceObject(CatalogSubscriptionProductsResourceObject)
     case changeEventStreamsResourceObject(ChangeEventStreamsResourceObject)
     case clientCertificatesResourceObject(ClientCertificatesResourceObject)
     case clientsResourceObject(ClientsResourceObject)
@@ -37,6 +38,7 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
     case dspSharingLinksResourceObject(DspSharingLinksResourceObject)
     case dynamicModulesResourceObject(DynamicModulesResourceObject)
     case dynamicPagesResourceObject(DynamicPagesResourceObject)
+    case editorialPromotionsResourceObject(EditorialPromotionsResourceObject)
     case folderItemsResourceObject(FolderItemsResourceObject)
     case foldersResourceObject(FoldersResourceObject)
     case genresResourceObject(GenresResourceObject)
@@ -104,6 +106,7 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
     case userPlaybackStatesResourceObject(UserPlaybackStatesResourceObject)
     case userRecommendationBlocksResourceObject(UserRecommendationBlocksResourceObject)
     case userReportsResourceObject(UserReportsResourceObject)
+    case userRewindsResourceObject(UserRewindsResourceObject)
     case userSubscriptionPriceChangesResourceObject(UserSubscriptionPriceChangesResourceObject)
     case usersResourceObject(UsersResourceObject)
     case videoManifestsResourceObject(VideoManifestsResourceObject)
@@ -140,6 +143,8 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
             try container.encode(value)
         case .artworksResourceObject(let value):
             try container.encode(value)
+        case .catalogSubscriptionProductsResourceObject(let value):
+            try container.encode(value)
         case .changeEventStreamsResourceObject(let value):
             try container.encode(value)
         case .clientCertificatesResourceObject(let value):
@@ -165,6 +170,8 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case .dynamicModulesResourceObject(let value):
             try container.encode(value)
         case .dynamicPagesResourceObject(let value):
+            try container.encode(value)
+        case .editorialPromotionsResourceObject(let value):
             try container.encode(value)
         case .folderItemsResourceObject(let value):
             try container.encode(value)
@@ -300,6 +307,8 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
             try container.encode(value)
         case .userReportsResourceObject(let value):
             try container.encode(value)
+        case .userRewindsResourceObject(let value):
+            try container.encode(value)
         case .userSubscriptionPriceChangesResourceObject(let value):
             try container.encode(value)
         case .usersResourceObject(let value):
@@ -363,6 +372,9 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case "artworks":
             let value = try ArtworksResourceObject(from: decoder)
             self = .artworksResourceObject(value)
+        case "catalogSubscriptionProducts":
+            let value = try CatalogSubscriptionProductsResourceObject(from: decoder)
+            self = .catalogSubscriptionProductsResourceObject(value)
         case "changeEventStreams":
             let value = try ChangeEventStreamsResourceObject(from: decoder)
             self = .changeEventStreamsResourceObject(value)
@@ -402,6 +414,9 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case "dynamicPages":
             let value = try DynamicPagesResourceObject(from: decoder)
             self = .dynamicPagesResourceObject(value)
+        case "editorialPromotions":
+            let value = try EditorialPromotionsResourceObject(from: decoder)
+            self = .editorialPromotionsResourceObject(value)
         case "folderItems":
             let value = try FolderItemsResourceObject(from: decoder)
             self = .folderItemsResourceObject(value)
@@ -603,6 +618,9 @@ public enum IncludedInner: Codable, JSONEncodable, Hashable {
         case "userReports":
             let value = try UserReportsResourceObject(from: decoder)
             self = .userReportsResourceObject(value)
+        case "userRewinds":
+            let value = try UserRewindsResourceObject(from: decoder)
+            self = .userRewindsResourceObject(value)
         case "userSubscriptionPriceChanges":
             let value = try UserSubscriptionPriceChangesResourceObject(from: decoder)
             self = .userSubscriptionPriceChangesResourceObject(value)
@@ -641,6 +659,7 @@ extension IncludedInner: Identifiable {
         case .artistsResourceObject(let value): return value.id
         case .artworkLibrariesResourceObject(let value): return value.id
         case .artworksResourceObject(let value): return value.id
+        case .catalogSubscriptionProductsResourceObject(let value): return value.id
         case .changeEventStreamsResourceObject(let value): return value.id
         case .clientCertificatesResourceObject(let value): return value.id
         case .clientsResourceObject(let value): return value.id
@@ -654,6 +673,7 @@ extension IncludedInner: Identifiable {
         case .dspSharingLinksResourceObject(let value): return value.id
         case .dynamicModulesResourceObject(let value): return value.id
         case .dynamicPagesResourceObject(let value): return value.id
+        case .editorialPromotionsResourceObject(let value): return value.id
         case .folderItemsResourceObject(let value): return value.id
         case .foldersResourceObject(let value): return value.id
         case .genresResourceObject(let value): return value.id
@@ -721,6 +741,7 @@ extension IncludedInner: Identifiable {
         case .userPlaybackStatesResourceObject(let value): return value.id
         case .userRecommendationBlocksResourceObject(let value): return value.id
         case .userReportsResourceObject(let value): return value.id
+        case .userRewindsResourceObject(let value): return value.id
         case .userSubscriptionPriceChangesResourceObject(let value): return value.id
         case .usersResourceObject(let value): return value.id
         case .videoManifestsResourceObject(let value): return value.id

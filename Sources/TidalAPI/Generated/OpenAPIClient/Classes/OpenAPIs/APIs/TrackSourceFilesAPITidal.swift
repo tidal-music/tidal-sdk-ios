@@ -21,12 +21,14 @@ public enum TrackSourceFilesAPITidal {
 		case commentsummary = "commentSummary"
 		case owners = "owners"
 		case reactionsummary = "reactionSummary"
+		case track = "track"
 
 		func toTrackSourceFilesAPIEnum() -> TrackSourceFilesAPI.IncludeLinkage_trackSourceFilesIdGet {
 			switch self {
 			case .commentsummary: return .commentsummary
 			case .owners: return .owners
 			case .reactionsummary: return .reactionsummary
+			case .track: return .track
 			}
 		}
 	}
@@ -36,9 +38,9 @@ public enum TrackSourceFilesAPITidal {
      
      - returns: TrackSourceFilesSingleResourceDataDocument
      */
-	public static func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [TrackSourceFilesAPITidal.IncludeLinkage_trackSourceFilesIdGet]? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument {
+	public static func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [TrackSourceFilesAPITidal.IncludeLinkage_trackSourceFilesIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			TrackSourceFilesAPI.trackSourceFilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toTrackSourceFilesAPIEnum() }, shareCode: shareCode)
+			TrackSourceFilesAPI.trackSourceFilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toTrackSourceFilesAPIEnum() }, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -48,9 +50,9 @@ public enum TrackSourceFilesAPITidal {
      
      - returns: TrackSourceFilesCommentSummarySingleRelationshipDataDocument
      */
-	public static func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument {
+	public static func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TrackSourceFilesAPI.trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			TrackSourceFilesAPI.trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -72,9 +74,21 @@ public enum TrackSourceFilesAPITidal {
      
      - returns: TrackSourceFilesReactionSummarySingleRelationshipDataDocument
      */
-	public static func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument {
+	public static func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TrackSourceFilesAPI.trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			TrackSourceFilesAPI.trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+		}
+	}
+
+
+	/**
+     Get track relationship (\&quot;to-one\&quot;).
+     
+     - returns: TrackSourceFilesTrackSingleRelationshipDataDocument
+     */
+	public static func trackSourceFilesIdRelationshipsTrackGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesTrackSingleRelationshipDataDocument {
+		return try await RequestHelper.createRequest {
+			TrackSourceFilesAPI.trackSourceFilesIdRelationshipsTrackGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 

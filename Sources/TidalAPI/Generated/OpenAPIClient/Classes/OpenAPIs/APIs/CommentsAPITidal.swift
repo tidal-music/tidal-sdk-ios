@@ -140,9 +140,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsCommentSummarySingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include)
+			CommentsAPI.commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -164,9 +164,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsReactionSummarySingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include)
+			CommentsAPI.commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -176,9 +176,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsRootSubjectSingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include)
+			CommentsAPI.commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
 		}
 	}
 

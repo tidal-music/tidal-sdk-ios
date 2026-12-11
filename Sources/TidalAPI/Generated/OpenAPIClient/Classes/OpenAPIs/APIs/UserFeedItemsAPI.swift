@@ -25,6 +25,7 @@ internal class UserFeedItemsAPI {
      */
     public enum IncludeLinkage_userFeedItemsGet: String, CaseIterable {
         case actors = "actors"
+        case comment = "comment"
         case subject = "subject"
     }
 
@@ -33,7 +34,7 @@ internal class UserFeedItemsAPI {
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter filterSurface: (query) Feed surface to read (e.g. &#x60;INBOX&#x60;) 
-     - parameter include: (query) Include related resources. Available relationships: actors, subject (optional)
+     - parameter include: (query) Include related resources. Available relationships: actors, comment, subject (optional)
      - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
@@ -58,7 +59,7 @@ internal class UserFeedItemsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter filterSurface: (query) Feed surface to read (e.g. &#x60;INBOX&#x60;) 
-     - parameter include: (query) Include related resources. Available relationships: actors, subject (optional)
+     - parameter include: (query) Include related resources. Available relationships: actors, comment, subject (optional)
      - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
@@ -144,6 +145,61 @@ internal class UserFeedItemsAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<UserFeedItemsActorsMultiRelationshipDataDocument>.Type = OpenAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Get comment relationship (\"to-one\").
+     
+     - parameter id: (path) Opaque identifier of a user feed item. 
+     - parameter include: (query) Include related resources. Available relationships: comment (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comment.author.albums (optional)
+     - returns: UserFeedItemsCommentSingleRelationshipDataDocument
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    internal class func userFeedItemsIdRelationshipsCommentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsCommentSingleRelationshipDataDocument {
+        do {
+            return try await userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+        } catch let httpError as HTTPErrorResponse {
+            throw ErrorResponse.fromHTTPError(httpError)
+        }
+        // URLError and other errors propagate as-is
+    }
+
+    /**
+     Get comment relationship (\"to-one\").
+     - GET /userFeedItems/{id}/relationships/comment
+     - The newest comment the activity counts. Empty for every activity type except `TRACK_SOURCE_FILE_COMMENTED`, and when that comment is unavailable.
+     - OAuth:
+       - type: oauth2
+       - name: Authorization_Code_PKCE
+     - parameter id: (path) Opaque identifier of a user feed item. 
+     - parameter include: (query) Include related resources. Available relationships: comment (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comment.author.albums (optional)
+     - returns: RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument> 
+     */
+    internal class func userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument> {
+        var localVariablePath = "/userFeedItems/{id}/relationships/comment"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument>.Type = OpenAPIClientAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
