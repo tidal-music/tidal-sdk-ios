@@ -275,7 +275,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsCommentSummaryGet**
 ```swift
-    open class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument
+    open class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument
 ```
 
 Get commentSummary relationship (\"to-one\").
@@ -289,10 +289,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: commentSummary (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: commentSummary.subject.track (optional)
 
 // Get commentSummary relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsCommentSummaryGet(id: id, include: include)
+    let response = try await CommentsAPI.commentsIdRelationshipsCommentSummaryGet(id: id, include: include, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -305,6 +306,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: commentSummary | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track | [optional] 
 
 ### Return type
 
@@ -373,7 +375,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsReactionSummaryGet**
 ```swift
-    open class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument
+    open class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument
 ```
 
 Get reactionSummary relationship (\"to-one\").
@@ -387,10 +389,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: reactionSummary (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: reactionSummary.subject.track (optional)
 
 // Get reactionSummary relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsReactionSummaryGet(id: id, include: include)
+    let response = try await CommentsAPI.commentsIdRelationshipsReactionSummaryGet(id: id, include: include, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -403,6 +406,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: reactionSummary | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track | [optional] 
 
 ### Return type
 
@@ -421,7 +425,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsRootSubjectGet**
 ```swift
-    open class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument
+    open class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument
 ```
 
 Get rootSubject relationship (\"to-one\").
@@ -435,10 +439,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: rootSubject (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: rootSubject.track (optional)
 
 // Get rootSubject relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsRootSubjectGet(id: id, include: include)
+    let response = try await CommentsAPI.commentsIdRelationshipsRootSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -451,6 +456,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: rootSubject | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track | [optional] 
 
 ### Return type
 
@@ -483,7 +489,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
-let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject.author.albums (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject.track (optional)
 
 // Get subject relationship (\"to-one\").
 do {
@@ -500,7 +506,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
- **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track | [optional] 
 
 ### Return type
 

@@ -247,7 +247,7 @@ internal class ReactionsAPI {
      
      - parameter id: (path) Reaction Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: ReactionsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -269,7 +269,7 @@ internal class ReactionsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Reaction Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: RequestBuilder<ReactionsSubjectSingleRelationshipDataDocument> 
      */
     internal class func reactionsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ReactionsSubjectSingleRelationshipDataDocument> {

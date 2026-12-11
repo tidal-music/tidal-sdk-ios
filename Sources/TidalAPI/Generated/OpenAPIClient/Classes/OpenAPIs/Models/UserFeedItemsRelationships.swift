@@ -13,18 +13,22 @@ import AnyCodable
 public struct UserFeedItemsRelationships: Codable, Hashable {
 
     public var actors: UserFeedItemsActorsMultiRelationshipObject?
+    public var comment: UserFeedItemsCommentSingleRelationshipObject?
     public var subject: UserFeedItemsSubjectSingleRelationshipObject?
 
     public init(
         actors: UserFeedItemsActorsMultiRelationshipObject? = nil,
+        comment: UserFeedItemsCommentSingleRelationshipObject? = nil,
         subject: UserFeedItemsSubjectSingleRelationshipObject? = nil
     ) {
         self.actors = actors
+        self.comment = comment
         self.subject = subject
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case actors
+        case comment
         case subject
     }
 
@@ -33,6 +37,7 @@ public struct UserFeedItemsRelationships: Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(actors, forKey: .actors)
+        try container.encodeIfPresent(comment, forKey: .comment)
         try container.encodeIfPresent(subject, forKey: .subject)
     }
 }

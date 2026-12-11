@@ -372,9 +372,9 @@ public enum TracksAPITidal {
      
      - returns: TracksSourceFileSingleRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument {
+	public static func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsSourceFileGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsSourceFileGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 

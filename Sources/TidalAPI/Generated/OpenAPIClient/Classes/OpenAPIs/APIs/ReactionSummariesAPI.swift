@@ -26,7 +26,7 @@ internal class ReactionSummariesAPI {
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
      - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: ReactionSummariesMultiResourceDataDocument
      */
@@ -51,7 +51,7 @@ internal class ReactionSummariesAPI {
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
      - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<ReactionSummariesMultiResourceDataDocument> 
      */
@@ -86,7 +86,7 @@ internal class ReactionSummariesAPI {
      
      - parameter id: (path) Opaque identifier of one subject&#39;s current summary 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: ReactionSummariesSubjectSingleRelationshipDataDocument
      */
@@ -109,7 +109,7 @@ internal class ReactionSummariesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one subject&#39;s current summary 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.author.albums (optional)
+     - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<ReactionSummariesSubjectSingleRelationshipDataDocument> 
      */

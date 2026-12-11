@@ -1109,7 +1109,7 @@ Name | Type | Description  | Notes
 
 # **tracksIdRelationshipsSourceFileGet**
 ```swift
-    open class func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument
+    open class func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument
 ```
 
 Get sourceFile relationship (\"to-one\").
@@ -1123,11 +1123,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: sourceFile (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: sourceFile.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get sourceFile relationship (\"to-one\").
 do {
-    let response = try await TracksAPI.tracksIdRelationshipsSourceFileGet(id: id, include: include, shareCode: shareCode)
+    let response = try await TracksAPI.tracksIdRelationshipsSourceFileGet(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -1140,6 +1141,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: sourceFile | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: sourceFile.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
 ### Return type

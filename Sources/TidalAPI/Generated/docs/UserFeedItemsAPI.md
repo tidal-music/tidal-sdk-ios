@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**userFeedItemsGet**](UserFeedItemsAPI.md#userfeeditemsget) | **GET** /userFeedItems | Get multiple userFeedItems.
 [**userFeedItemsIdRelationshipsActorsGet**](UserFeedItemsAPI.md#userfeeditemsidrelationshipsactorsget) | **GET** /userFeedItems/{id}/relationships/actors | Get actors relationship (\&quot;to-many\&quot;).
+[**userFeedItemsIdRelationshipsCommentGet**](UserFeedItemsAPI.md#userfeeditemsidrelationshipscommentget) | **GET** /userFeedItems/{id}/relationships/comment | Get comment relationship (\&quot;to-one\&quot;).
 [**userFeedItemsIdRelationshipsSubjectGet**](UserFeedItemsAPI.md#userfeeditemsidrelationshipssubjectget) | **GET** /userFeedItems/{id}/relationships/subject | Get subject relationship (\&quot;to-one\&quot;).
 
 
@@ -25,7 +26,7 @@ import OpenAPIClient
 
 let filterOwnersId = ["inner_example"] // [String] | User id. Also accepts `me`.
 let filterSurface = "filterSurface_example" // String | Feed surface to read (e.g. `INBOX`)
-let include = ["inner_example"] // [String] | Include related resources. Available relationships: actors, subject (optional)
+let include = ["inner_example"] // [String] | Include related resources. Available relationships: actors, comment, subject (optional)
 let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: actors.albums (optional)
@@ -45,7 +46,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterOwnersId** | [**[String]**](String.md) | User id. Also accepts &#x60;me&#x60;. | 
  **filterSurface** | **String** | Feed surface to read (e.g. &#x60;INBOX&#x60;) | 
- **include** | [**[String]**](String.md) | Include related resources. Available relationships: actors, subject | [optional] 
+ **include** | [**[String]**](String.md) | Include related resources. Available relationships: actors, comment, subject | [optional] 
  **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums | [optional] 
@@ -105,6 +106,56 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UserFeedItemsActorsMultiRelationshipDataDocument**](UserFeedItemsActorsMultiRelationshipDataDocument.md)
+
+### Authorization
+
+[Authorization_Code_PKCE](../README.md#Authorization_Code_PKCE)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/vnd.api+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **userFeedItemsIdRelationshipsCommentGet**
+```swift
+    open class func userFeedItemsIdRelationshipsCommentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsCommentSingleRelationshipDataDocument
+```
+
+Get comment relationship (\"to-one\").
+
+The newest comment the activity counts. Empty for every activity type except `TRACK_SOURCE_FILE_COMMENTED`, and when that comment is unavailable.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+let id = "id_example" // String | Opaque identifier of a user feed item.
+let include = ["inner_example"] // [String] | Include related resources. Available relationships: comment (optional)
+let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: comment.author.albums (optional)
+
+// Get comment relationship (\"to-one\").
+do {
+    let response = try await UserFeedItemsAPI.userFeedItemsIdRelationshipsCommentGet(id: id, include: include, replaceMedia: replaceMedia)
+    dump(response)
+} catch {
+    print(error)
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | Opaque identifier of a user feed item. | 
+ **include** | [**[String]**](String.md) | Include related resources. Available relationships: comment | [optional] 
+ **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comment.author.albums | [optional] 
+
+### Return type
+
+[**UserFeedItemsCommentSingleRelationshipDataDocument**](UserFeedItemsCommentSingleRelationshipDataDocument.md)
 
 ### Authorization
 
