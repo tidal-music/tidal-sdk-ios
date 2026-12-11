@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-11
+
+### Added
+- `catalogSubscriptionProducts` resource and `CatalogSubscriptionProductsAPI`, with a `priceConfigurations` relationship (TidalAPI)
+- `editorialPromotions` resource and `EditorialPromotionsAPI`, with `subject` and `coverArt` relationships (TidalAPI)
+- `userRewinds` resource type (TidalAPI)
+- `track` relationship on `trackSourceFiles` and `comment` relationship on `userFeedItems` (TidalAPI)
+- Optional `replaceMedia` parameter on comment, track source file and track relationship endpoints (TidalAPI)
+- Optional `countryCode` parameter on `priceConfigurations` endpoints (TidalAPI)
+
+### Changed
+- `PriceConfigurationsAttributes` now has `billing` (`PriceBilling`: one-time or recurring), `countryCode` and `taxIncluded`, and `currency` is now an ISO 4217 `String` instead of an enum (TidalAPI)
+- Generated API code using spec version 2026.12.10.1 (TidalAPI)
+
 ## [0.18.0] - 2026-12-03
 
 ### Added
