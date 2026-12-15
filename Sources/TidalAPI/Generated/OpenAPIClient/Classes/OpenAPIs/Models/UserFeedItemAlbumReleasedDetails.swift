@@ -10,6 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
+/** An album was released. The item&#39;s actors are the album&#39;s artists, with the ones the listener follows first */
 public struct UserFeedItemAlbumReleasedDetails: Codable, Hashable {
 
     public enum ActivityType: String, Codable, CaseIterable, CaseIterableDefaultsLast {

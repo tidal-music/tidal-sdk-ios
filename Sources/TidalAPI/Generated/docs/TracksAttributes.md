@@ -13,8 +13,8 @@ Name | Type | Description | Notes
 **explicit** | **Bool** | Explicit content | 
 **externalLinks** | [ExternalLink] | Track links external to TIDAL API | [optional] 
 **isrc** | **String** | International Standard Recording Code (ISRC) | [optional] 
-**key** | **String** | Key | 
-**keyScale** | **String** | The scale of the key | 
+**key** | **String** | Key | [optional] 
+**keyScale** | **String** | The scale of the key | [optional] 
 **mediaTags** | **[String]** |  | 
 **popularity** | **Double** | Popularity (0.0 - 1.0) | 
 **spotlighted** | **Bool** | Is the track spotlighted? | [optional] 
