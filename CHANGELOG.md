@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- A playback info 404 with the generic `NOT_FOUND` error code maps to `PENotAllowed`, the same as `CONTENT_NOT_FOUND`. Before, it mapped to `EUnexpected` (Player)
+
 ## [0.19.0] - 2026-12-11
 
 ### Added
