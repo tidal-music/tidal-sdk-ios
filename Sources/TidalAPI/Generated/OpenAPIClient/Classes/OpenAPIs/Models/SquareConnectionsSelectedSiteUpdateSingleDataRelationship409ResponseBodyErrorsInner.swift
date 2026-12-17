@@ -14,6 +14,7 @@ public struct SquareConnectionsSelectedSiteUpdateSingleDataRelationship409Respon
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case missingSitesScope = "MISSING_SITES_SCOPE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }

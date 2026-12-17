@@ -91,7 +91,7 @@ internal class SharesAPI {
      Delete single share.
      
      - parameter id: (path) Share id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter revokeGrants: (query) Also revoke the access granted to everyone who saved this share; access from other sources stays. Defaults to false. Not supported for playlist shares or for owners not yet on the access store; there true is rejected with 400. (optional)
      - returns: MutationResponseDocument
      */
@@ -114,7 +114,7 @@ internal class SharesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Share id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter revokeGrants: (query) Also revoke the access granted to everyone who saved this share; access from other sources stays. Defaults to false. Not supported for playlist shares or for owners not yet on the access store; there true is rejected with 400. (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
@@ -218,7 +218,7 @@ internal class SharesAPI {
      Update single share.
      
      - parameter id: (path) Share id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter sharesUpdateOperationPayload: (body)  (optional)
      - returns: SharesUpdateSingleResourceDataDocument
      */
@@ -241,7 +241,7 @@ internal class SharesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Share id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter sharesUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<SharesUpdateSingleResourceDataDocument> 
      */
@@ -392,7 +392,7 @@ internal class SharesAPI {
     /**
      Create single share.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter sharesCreateOperationPayload: (body)  (optional)
      - returns: SharesCreateSingleResourceDataDocument
      */
@@ -414,7 +414,7 @@ internal class SharesAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter sharesCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<SharesCreateSingleResourceDataDocument> 
      */

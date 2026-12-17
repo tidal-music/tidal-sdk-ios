@@ -63,7 +63,7 @@ internal class SquareItemVariationsAPI {
      Delete single squareItemVariation.
      
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - returns: MutationResponseDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -84,7 +84,7 @@ internal class SquareItemVariationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - returns: RequestBuilder<MutationResponseDocument> 
      */
     internal class func squareItemVariationsIdDeleteWithRequestBuilder(id: String, idempotencyKey: String) -> RequestBuilder<MutationResponseDocument> {
@@ -175,7 +175,7 @@ internal class SquareItemVariationsAPI {
      Update single squareItemVariation.
      
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsUpdateOperationPayload: (body)  (optional)
      - returns: SquareItemVariationsUpdateSingleResourceDataDocument
      */
@@ -197,7 +197,7 @@ internal class SquareItemVariationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<SquareItemVariationsUpdateSingleResourceDataDocument> 
      */
@@ -282,7 +282,7 @@ internal class SquareItemVariationsAPI {
      Update artworks relationship (\"to-many\").
      
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsArtworksRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: SquareItemVariationsArtworksUpdateMultiRelationshipDataDocument
      */
@@ -304,7 +304,7 @@ internal class SquareItemVariationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsArtworksRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<SquareItemVariationsArtworksUpdateMultiRelationshipDataDocument> 
      */
@@ -388,7 +388,7 @@ internal class SquareItemVariationsAPI {
     /**
      Create single squareItemVariation.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsCreateOperationPayload: (body)  (optional)
      - returns: SquareItemVariationsCreateSingleResourceDataDocument
      */
@@ -409,7 +409,7 @@ internal class SquareItemVariationsAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. 
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. 
      - parameter squareItemVariationsCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<SquareItemVariationsCreateSingleResourceDataDocument> 
      */

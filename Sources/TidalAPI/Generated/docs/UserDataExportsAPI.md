@@ -176,7 +176,7 @@ Requests an export of the selected data types of the authenticated user's data, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let userDataExportsCreateOperationPayload = UserDataExportsCreateOperation_Payload(data: UserDataExportsCreateOperation_Payload_Data(attributes: UserDataExportsCreateOperation_Payload_Data_Attributes(dataTypes: ["dataTypes_example"]), type: "type_example"), meta: UserDataExportsCreateOperation_Payload_Meta(locale: "locale_example")) // UserDataExportsCreateOperationPayload |  (optional)
 
 // Create single userDataExport.
@@ -192,7 +192,7 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **userDataExportsCreateOperationPayload** | [**UserDataExportsCreateOperationPayload**](UserDataExportsCreateOperationPayload.md) |  | [optional] 
 
 ### Return type

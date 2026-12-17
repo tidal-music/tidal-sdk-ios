@@ -77,7 +77,7 @@ Deletes this variation by ID without a revision precondition, preserving its sib
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 
 // Delete single squareItemVariation.
 do {
@@ -93,7 +93,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
 
 ### Return type
 
@@ -175,7 +175,7 @@ Updates the variation's global name or its price and stock tracking at the selec
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsUpdateOperationPayload = SquareItemVariationsUpdateOperation_Payload(data: SquareItemVariationsUpdateOperation_Payload_Data(attributes: SquareItemVariationsUpdateOperation_Payload_Data_Attributes(name: "name_example", price: "price_example", stockTracked: false), id: "id_example", type: "type_example"), meta: SquareItemVariationsUpdateOperation_Payload_Meta(expectedRevision: 123)) // SquareItemVariationsUpdateOperationPayload |  (optional)
 
 // Update single squareItemVariation.
@@ -192,7 +192,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsUpdateOperationPayload** | [**SquareItemVariationsUpdateOperationPayload**](SquareItemVariationsUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -275,7 +275,7 @@ Replaces the variation's photos with the complete ordered list. Omitted photos a
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsArtworksRelationshipUpdateOperationPayload = SquareItemVariationsArtworksRelationshipUpdateOperation_Payload(data: [Artwork(id: "id_example", type: "type_example")], meta: SquareItemVariationsArtworksRelationshipUpdateOperation_Payload_meta(expectedRevision: 123, mode: "mode_example")) // SquareItemVariationsArtworksRelationshipUpdateOperationPayload |  (optional)
 
 // Update artworks relationship (\"to-many\").
@@ -292,7 +292,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsArtworksRelationshipUpdateOperationPayload** | [**SquareItemVariationsArtworksRelationshipUpdateOperationPayload**](SquareItemVariationsArtworksRelationshipUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -374,7 +374,7 @@ Adds a fixed-price variation at the end of the item's display order, preserving 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsCreateOperationPayload = SquareItemVariationsCreateOperation_Payload(data: SquareItemVariationsCreateOperation_Payload_Data(attributes: SquareItemVariationsCreateOperation_Payload_Data_Attributes(name: "name_example", price: "price_example", stockTracked: false), relationships: SquareItemVariationsCreateOperation_Payload_Data_Relationships(items: SquareItemVariationsCreateOperation_Payload_Data_Relationships_Items(data: [Item(id: "id_example", type: "type_example")])), type: "type_example"), meta: SquareItemVariations_ExpectedItemRevision(expectedItemRevision: 123)) // SquareItemVariationsCreateOperationPayload |  (optional)
 
 // Create single squareItemVariation.
@@ -390,7 +390,7 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsCreateOperationPayload** | [**SquareItemVariationsCreateOperationPayload**](SquareItemVariationsCreateOperationPayload.md) |  | [optional] 
 
 ### Return type

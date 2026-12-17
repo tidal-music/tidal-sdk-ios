@@ -89,7 +89,7 @@ Deletes existing resourceGrant.
 import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 
 // Delete single resourceGrant.
 do {
@@ -105,7 +105,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
 
 ### Return type
 
@@ -189,7 +189,7 @@ Updates existing resourceGrant.
 import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let resourceGrantsUpdateOperationPayload = ResourceGrantsUpdateOperation_Payload(data: ResourceGrantsUpdateOperation_Payload_Data(attributes: ResourceGrantsUpdateOperation_Payload_Data_Attributes(role: "role_example"), id: "id_example", type: "type_example")) // ResourceGrantsUpdateOperationPayload |  (optional)
 
 // Update single resourceGrant.
@@ -206,7 +206,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **resourceGrantsUpdateOperationPayload** | [**ResourceGrantsUpdateOperationPayload**](ResourceGrantsUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -388,7 +388,7 @@ Create a direct grant from `role`, `subject` and `grantee`. Alternatively, redee
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let resourceGrantsCreateOperationPayload = ResourceGrantsCreateOperation_Payload(data: ResourceGrantsCreateOperation_Payload_Data(attributes: ResourceGrantsCreateOperation_Payload_Data_Attributes(role: "role_example"), relationships: ResourceGrantsCreateOperation_Payload_Data_Relationships(grantee: ResourceGrantsGranteeLinkage(data: ResourceGrantsGrantee(id: "id_example", type: "type_example")), invitation: ResourceGrantsInvitationLinkage(data: ResourceGrantsInvitation(id: "id_example", type: "type_example")), subject: ResourceGrantsSubjectLinkage(data: ResourceGrantsSubject(id: "id_example", type: "type_example"))), type: "type_example"), meta: ResourceGrantsCreateOperation_Payload_Meta(password: "password_example")) // ResourceGrantsCreateOperationPayload |  (optional)
 
 // Create single resourceGrant.
@@ -404,7 +404,7 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **resourceGrantsCreateOperationPayload** | [**ResourceGrantsCreateOperationPayload**](ResourceGrantsCreateOperationPayload.md) |  | [optional] 
 
 ### Return type

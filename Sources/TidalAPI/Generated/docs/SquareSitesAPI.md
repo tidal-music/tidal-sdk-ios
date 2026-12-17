@@ -24,7 +24,7 @@ Removes the items from the site; they stay in the catalog. Items not published a
 import OpenAPIClient
 
 let id = "id_example" // String | Square Online site id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let squareSitesItemsRelationshipRemoveOperationPayload = SquareSitesItemsRelationshipRemoveOperation_Payload(data: [SquareSitesItemsRelationshipRemoveOperation_Payload_Data(id: "id_example", type: "type_example")]) // SquareSitesItemsRelationshipRemoveOperationPayload |  (optional)
 
 // Delete from items relationship (\"to-many\").
@@ -41,7 +41,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square Online site id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **squareSitesItemsRelationshipRemoveOperationPayload** | [**SquareSitesItemsRelationshipRemoveOperationPayload**](SquareSitesItemsRelationshipRemoveOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -124,7 +124,7 @@ Publishes the items in the site. Items already published and repeated items are 
 import OpenAPIClient
 
 let id = "id_example" // String | Square Online site id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let squareSitesItemsRelationshipAddOperationPayload = SquareSitesItemsRelationshipAddOperation_Payload(data: [SquareSitesItemsRelationshipAddOperation_Payload_Data(id: "id_example", type: "type_example")]) // SquareSitesItemsRelationshipAddOperationPayload |  (optional)
 
 // Add to items relationship (\"to-many\").
@@ -141,7 +141,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square Online site id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **squareSitesItemsRelationshipAddOperationPayload** | [**SquareSitesItemsRelationshipAddOperationPayload**](SquareSitesItemsRelationshipAddOperationPayload.md) |  | [optional] 
 
 ### Return type

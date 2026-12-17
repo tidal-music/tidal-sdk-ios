@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct PlaylistGenerationSchedulesCreateResource409ResponseBody: Codable, Hashable {
 
-    public var errors: [AcceptedTermsCreateResource409ResponseBodyErrorsInner]
+    public var errors: [FolderItemsCreateResource409ResponseBodyErrorsInner]
 
     public init(
-        errors: [AcceptedTermsCreateResource409ResponseBodyErrorsInner]
+        errors: [FolderItemsCreateResource409ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

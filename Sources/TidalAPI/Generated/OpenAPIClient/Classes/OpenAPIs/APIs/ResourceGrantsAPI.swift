@@ -102,7 +102,7 @@ internal class ResourceGrantsAPI {
      Delete single resourceGrant.
      
      - parameter id: (path) Opaque resource grant ID 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - returns: MutationResponseDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -123,7 +123,7 @@ internal class ResourceGrantsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque resource grant ID 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
     internal class func resourceGrantsIdDeleteWithRequestBuilder(id: String, idempotencyKey: String? = nil) -> RequestBuilder<MutationResponseDocument> {
@@ -221,7 +221,7 @@ internal class ResourceGrantsAPI {
      Update single resourceGrant.
      
      - parameter id: (path) Opaque resource grant ID 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter resourceGrantsUpdateOperationPayload: (body)  (optional)
      - returns: ResourceGrantsUpdateSingleResourceDataDocument
      */
@@ -243,7 +243,7 @@ internal class ResourceGrantsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque resource grant ID 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter resourceGrantsUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<ResourceGrantsUpdateSingleResourceDataDocument> 
      */
@@ -437,7 +437,7 @@ internal class ResourceGrantsAPI {
     /**
      Create single resourceGrant.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter resourceGrantsCreateOperationPayload: (body)  (optional)
      - returns: ResourceGrantsCreateSingleResourceDataDocument
      */
@@ -458,7 +458,7 @@ internal class ResourceGrantsAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter resourceGrantsCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<ResourceGrantsCreateSingleResourceDataDocument> 
      */
