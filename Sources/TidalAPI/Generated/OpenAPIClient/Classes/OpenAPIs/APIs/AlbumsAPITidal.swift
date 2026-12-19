@@ -15,45 +15,6 @@ public enum AlbumsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_albumsGet: String, CaseIterable {
-		case albumstatistics = "albumStatistics"
-		case artists = "artists"
-		case coverart = "coverArt"
-		case genres = "genres"
-		case items = "items"
-		case location = "location"
-		case owners = "owners"
-		case priceconfig = "priceConfig"
-		case providers = "providers"
-		case replacement = "replacement"
-		case shares = "shares"
-		case similaralbums = "similarAlbums"
-		case suggestedcoverarts = "suggestedCoverArts"
-		case usagerules = "usageRules"
-
-		func toAlbumsAPIEnum() -> AlbumsAPI.IncludeLinkage_albumsGet {
-			switch self {
-			case .albumstatistics: return .albumstatistics
-			case .artists: return .artists
-			case .coverart: return .coverart
-			case .genres: return .genres
-			case .items: return .items
-			case .location: return .location
-			case .owners: return .owners
-			case .priceconfig: return .priceconfig
-			case .providers: return .providers
-			case .replacement: return .replacement
-			case .shares: return .shares
-			case .similaralbums: return .similaralbums
-			case .suggestedcoverarts: return .suggestedcoverarts
-			case .usagerules: return .usagerules
-			}
-		}
-	}
-
-	/**
 	 * enum for parameter sort
 	 */
 	public enum Sort_albumsGet: String, CaseIterable {
@@ -77,9 +38,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsMultiResourceDataDocument
      */
-	public static func albumsGet(countryCode: String? = nil, filterBarcodeId: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [AlbumsAPITidal.IncludeLinkage_albumsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil, sort: [AlbumsAPITidal.Sort_albumsGet]? = nil) async throws -> AlbumsMultiResourceDataDocument {
+	public static func albumsGet(countryCode: String? = nil, filterBarcodeId: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil, sort: [AlbumsAPITidal.Sort_albumsGet]? = nil) async throws -> AlbumsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsGetWithRequestBuilder(countryCode: countryCode, filterBarcodeId: filterBarcodeId, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toAlbumsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode, sort: sort?.compactMap { $0.toAlbumsAPIEnum() })
+			AlbumsAPI.albumsGetWithRequestBuilder(countryCode: countryCode, filterBarcodeId: filterBarcodeId, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode, sort: sort?.compactMap { $0.toAlbumsAPIEnum() })
 		}
 	}
 
@@ -97,52 +58,13 @@ public enum AlbumsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_albumsIdGet: String, CaseIterable {
-		case albumstatistics = "albumStatistics"
-		case artists = "artists"
-		case coverart = "coverArt"
-		case genres = "genres"
-		case items = "items"
-		case location = "location"
-		case owners = "owners"
-		case priceconfig = "priceConfig"
-		case providers = "providers"
-		case replacement = "replacement"
-		case shares = "shares"
-		case similaralbums = "similarAlbums"
-		case suggestedcoverarts = "suggestedCoverArts"
-		case usagerules = "usageRules"
-
-		func toAlbumsAPIEnum() -> AlbumsAPI.IncludeLinkage_albumsIdGet {
-			switch self {
-			case .albumstatistics: return .albumstatistics
-			case .artists: return .artists
-			case .coverart: return .coverart
-			case .genres: return .genres
-			case .items: return .items
-			case .location: return .location
-			case .owners: return .owners
-			case .priceconfig: return .priceconfig
-			case .providers: return .providers
-			case .replacement: return .replacement
-			case .shares: return .shares
-			case .similaralbums: return .similaralbums
-			case .suggestedcoverarts: return .suggestedcoverarts
-			case .usagerules: return .usagerules
-			}
-		}
-	}
-
-	/**
      Get single album.
      
      - returns: AlbumsSingleResourceDataDocument
      */
-	public static func albumsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [AlbumsAPITidal.IncludeLinkage_albumsIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSingleResourceDataDocument {
+	public static func albumsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toAlbumsAPIEnum() }, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -164,9 +86,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsAlbumStatisticsSingleRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsAlbumStatisticsGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> AlbumsAlbumStatisticsSingleRelationshipDataDocument {
+	public static func albumsIdRelationshipsAlbumStatisticsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, shareCode: String? = nil) async throws -> AlbumsAlbumStatisticsSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsAlbumStatisticsGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsAlbumStatisticsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, shareCode: shareCode)
 		}
 	}
 
@@ -176,9 +98,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsArtistsMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsArtistsMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -200,9 +122,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsCoverArtMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsCoverArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsCoverArtMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsCoverArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsCoverArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
 		}
 	}
 
@@ -236,9 +158,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsItemsMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsItemsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsItemsMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsItemsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsItemsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsItemsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -260,9 +182,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsLocationSingleRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsLocationGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsLocationSingleRelationshipDataDocument {
+	public static func albumsIdRelationshipsLocationGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsLocationSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsLocationGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsLocationGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -272,9 +194,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsOwnersMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsOwnersMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
 		}
 	}
 
@@ -308,9 +230,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsReplacementSingleRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsReplacementGet(id: String, countryCode: String? = nil, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsReplacementSingleRelationshipDataDocument {
+	public static func albumsIdRelationshipsReplacementGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsReplacementSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsReplacementGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsReplacementGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -320,9 +242,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsSharesMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsSharesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSharesMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsSharesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSharesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsSharesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsSharesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -332,9 +254,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsSimilarAlbumsMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsSimilarAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSimilarAlbumsMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsSimilarAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> AlbumsSimilarAlbumsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsSimilarAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsSimilarAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -344,9 +266,9 @@ public enum AlbumsAPITidal {
      
      - returns: AlbumsSuggestedCoverArtsMultiRelationshipDataDocument
      */
-	public static func albumsIdRelationshipsSuggestedCoverArtsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsSuggestedCoverArtsMultiRelationshipDataDocument {
+	public static func albumsIdRelationshipsSuggestedCoverArtsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> AlbumsSuggestedCoverArtsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumsAPI.albumsIdRelationshipsSuggestedCoverArtsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode)
+			AlbumsAPI.albumsIdRelationshipsSuggestedCoverArtsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
 		}
 	}
 

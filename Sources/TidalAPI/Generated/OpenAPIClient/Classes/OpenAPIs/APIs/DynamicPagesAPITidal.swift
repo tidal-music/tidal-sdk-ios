@@ -92,28 +92,13 @@ public enum DynamicPagesAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_dynamicPagesGet: String, CaseIterable {
-		case modules = "modules"
-		case subject = "subject"
-
-		func toDynamicPagesAPIEnum() -> DynamicPagesAPI.IncludeLinkage_dynamicPagesGet {
-			switch self {
-			case .modules: return .modules
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple dynamicPages.
      
      - returns: DynamicPagesMultiResourceDataDocument
      */
-	public static func dynamicPagesGet(clientVersion: String, deviceType: DynamicPagesAPITidal.DeviceType_dynamicPagesGet, filterPageType: [DynamicPagesAPITidal.FilterPageType_dynamicPagesGet], systemType: DynamicPagesAPITidal.SystemType_dynamicPagesGet, countryCode: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [DynamicPagesAPITidal.IncludeLinkage_dynamicPagesGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesMultiResourceDataDocument {
+	public static func dynamicPagesGet(clientVersion: String, deviceType: DynamicPagesAPITidal.DeviceType_dynamicPagesGet, filterPageType: [DynamicPagesAPITidal.FilterPageType_dynamicPagesGet], systemType: DynamicPagesAPITidal.SystemType_dynamicPagesGet, countryCode: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicPagesAPI.dynamicPagesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicPagesAPIEnum(), filterPageType: filterPageType.compactMap { $0.toDynamicPagesAPIEnum() }, systemType: systemType.toDynamicPagesAPIEnum(), countryCode: countryCode, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage?.compactMap { $0.toDynamicPagesAPIEnum() }, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicPagesAPI.dynamicPagesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicPagesAPIEnum(), filterPageType: filterPageType.compactMap { $0.toDynamicPagesAPIEnum() }, systemType: systemType.toDynamicPagesAPIEnum(), countryCode: countryCode, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -167,9 +152,9 @@ public enum DynamicPagesAPITidal {
      
      - returns: DynamicPagesModulesMultiRelationshipDataDocument
      */
-	public static func dynamicPagesIdRelationshipsModulesGet(clientVersion: String, deviceType: DynamicPagesAPITidal.DeviceType_dynamicPagesIdRelationshipsModulesGet, id: String, systemType: DynamicPagesAPITidal.SystemType_dynamicPagesIdRelationshipsModulesGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesModulesMultiRelationshipDataDocument {
+	public static func dynamicPagesIdRelationshipsModulesGet(clientVersion: String, deviceType: DynamicPagesAPITidal.DeviceType_dynamicPagesIdRelationshipsModulesGet, id: String, systemType: DynamicPagesAPITidal.SystemType_dynamicPagesIdRelationshipsModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesModulesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicPagesAPI.dynamicPagesIdRelationshipsModulesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicPagesAPIEnum(), id: id, systemType: systemType.toDynamicPagesAPIEnum(), countryCode: countryCode, include: include, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicPagesAPI.dynamicPagesIdRelationshipsModulesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicPagesAPIEnum(), id: id, systemType: systemType.toDynamicPagesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -179,9 +164,9 @@ public enum DynamicPagesAPITidal {
      
      - returns: DynamicPagesSubjectSingleRelationshipDataDocument
      */
-	public static func dynamicPagesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesSubjectSingleRelationshipDataDocument {
+	public static func dynamicPagesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> DynamicPagesSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicPagesAPI.dynamicPagesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			DynamicPagesAPI.dynamicPagesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 }

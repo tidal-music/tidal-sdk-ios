@@ -15,26 +15,13 @@ public enum StudioHomeInsightTilesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_studioHomeInsightTilesIdGet: String, CaseIterable {
-		case items = "items"
-
-		func toStudioHomeInsightTilesAPIEnum() -> StudioHomeInsightTilesAPI.IncludeLinkage_studioHomeInsightTilesIdGet {
-			switch self {
-			case .items: return .items
-			}
-		}
-	}
-
-	/**
      Get single studioHomeInsightTile.
      
      - returns: StudioHomeInsightTilesSingleResourceDataDocument
      */
-	public static func studioHomeInsightTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [StudioHomeInsightTilesAPITidal.IncludeLinkage_studioHomeInsightTilesIdGet]? = nil, replaceMedia: String? = nil) async throws -> StudioHomeInsightTilesSingleResourceDataDocument {
+	public static func studioHomeInsightTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> StudioHomeInsightTilesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			StudioHomeInsightTilesAPI.studioHomeInsightTilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toStudioHomeInsightTilesAPIEnum() }, replaceMedia: replaceMedia)
+			StudioHomeInsightTilesAPI.studioHomeInsightTilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum StudioHomeInsightTilesAPITidal {
      
      - returns: StudioHomeInsightTilesItemsMultiRelationshipDataDocument
      */
-	public static func studioHomeInsightTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> StudioHomeInsightTilesItemsMultiRelationshipDataDocument {
+	public static func studioHomeInsightTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> StudioHomeInsightTilesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			StudioHomeInsightTilesAPI.studioHomeInsightTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			StudioHomeInsightTilesAPI.studioHomeInsightTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 }

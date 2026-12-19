@@ -15,6 +15,7 @@ public struct SquareItemsDeleteResource409ResponseBodyErrorsInner: Codable, Hash
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case conflict = "CONFLICT"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case missingItemsScope = "MISSING_ITEMS_SCOPE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }

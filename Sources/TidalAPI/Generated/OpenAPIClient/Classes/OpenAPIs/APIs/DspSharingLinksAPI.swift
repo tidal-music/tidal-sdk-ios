@@ -22,25 +22,18 @@ internal class DspSharingLinksAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_dspSharingLinksGet: String, CaseIterable {
-        case subject = "subject"
-    }
-
-    /**
      Get multiple dspSharingLinks.
      
      - parameter filterSubjectId: (query) Deprecated: use filter[subject]. The id of the subject resource (optional)
      - parameter filterSubjectType: (query) Deprecated: use filter[subject]. The type of the subject resource (e.g. &#x60;tracks&#x60;) (optional)
      - parameter filterSubject: (query) The subject whose DSP sharing links to return. Use either subject or the deprecated subject.id and subject.type pair. (optional)
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: DspSharingLinksMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dspSharingLinksGet(filterSubjectId: [String]? = nil, filterSubjectType: [FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dspSharingLinksGet]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksMultiResourceDataDocument {
+    internal class func dspSharingLinksGet(filterSubjectId: [String]? = nil, filterSubjectType: [FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksMultiResourceDataDocument {
         do {
             return try await dspSharingLinksGetWithRequestBuilder(filterSubjectId: filterSubjectId, filterSubjectType: filterSubjectType, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -63,11 +56,11 @@ internal class DspSharingLinksAPI {
      - parameter filterSubjectType: (query) Deprecated: use filter[subject]. The type of the subject resource (e.g. &#x60;tracks&#x60;) (optional)
      - parameter filterSubject: (query) The subject whose DSP sharing links to return. Use either subject or the deprecated subject.id and subject.type pair. (optional)
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<DspSharingLinksMultiResourceDataDocument> 
      */
-    internal class func dspSharingLinksGetWithRequestBuilder(filterSubjectId: [String]? = nil, filterSubjectType: [FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dspSharingLinksGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<DspSharingLinksMultiResourceDataDocument> {
+    internal class func dspSharingLinksGetWithRequestBuilder(filterSubjectId: [String]? = nil, filterSubjectType: [FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<DspSharingLinksMultiResourceDataDocument> {
         let localVariablePath = "/dspSharingLinks"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -98,13 +91,14 @@ internal class DspSharingLinksAPI {
      
      - parameter id: (path) DspSharingLinks Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: DspSharingLinksSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dspSharingLinksIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksSubjectSingleRelationshipDataDocument {
+    internal class func dspSharingLinksIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksSubjectSingleRelationshipDataDocument {
         do {
-            return try await dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -123,10 +117,11 @@ internal class DspSharingLinksAPI {
        - name: Client_Credentials
      - parameter id: (path) DspSharingLinks Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<DspSharingLinksSubjectSingleRelationshipDataDocument> 
      */
-    internal class func dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<DspSharingLinksSubjectSingleRelationshipDataDocument> {
+    internal class func dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<DspSharingLinksSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/dspSharingLinks/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -137,6 +132,7 @@ internal class DspSharingLinksAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

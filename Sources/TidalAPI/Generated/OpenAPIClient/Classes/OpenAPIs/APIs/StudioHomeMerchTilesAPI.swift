@@ -13,23 +13,15 @@ import AnyCodable
 internal class StudioHomeMerchTilesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_studioHomeMerchTilesIdGet: String, CaseIterable {
-        case items = "items"
-        case squareconnection = "squareConnection"
-    }
-
-    /**
      Get single studioHomeMerchTile.
      
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, squareConnection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, squareConnection (optional)
      - returns: StudioHomeMerchTilesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_studioHomeMerchTilesIdGet]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument {
+    internal class func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument {
         do {
             return try await studioHomeMerchTilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -47,10 +39,10 @@ internal class StudioHomeMerchTilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, squareConnection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, squareConnection (optional)
      - returns: RequestBuilder<StudioHomeMerchTilesSingleResourceDataDocument> 
      */
-    internal class func studioHomeMerchTilesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_studioHomeMerchTilesIdGet]? = nil) -> RequestBuilder<StudioHomeMerchTilesSingleResourceDataDocument> {
+    internal class func studioHomeMerchTilesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<StudioHomeMerchTilesSingleResourceDataDocument> {
         var localVariablePath = "/studioHomeMerchTiles/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -80,13 +72,14 @@ internal class StudioHomeMerchTilesAPI {
      
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: StudioHomeMerchTilesItemsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument {
+    internal class func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument {
         do {
-            return try await studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -102,10 +95,11 @@ internal class StudioHomeMerchTilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<StudioHomeMerchTilesItemsMultiRelationshipDataDocument> 
      */
-    internal class func studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<StudioHomeMerchTilesItemsMultiRelationshipDataDocument> {
+    internal class func studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<StudioHomeMerchTilesItemsMultiRelationshipDataDocument> {
         var localVariablePath = "/studioHomeMerchTiles/{id}/relationships/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -116,6 +110,7 @@ internal class StudioHomeMerchTilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -135,12 +130,13 @@ internal class StudioHomeMerchTilesAPI {
      
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: squareConnection (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included squareConnection resources without related content. (optional)
      - returns: StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument {
+    internal class func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument {
         do {
-            return try await studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -156,9 +152,10 @@ internal class StudioHomeMerchTilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: squareConnection (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included squareConnection resources without related content. (optional)
      - returns: RequestBuilder<StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument> 
      */
-    internal class func studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument> {
+    internal class func studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument> {
         var localVariablePath = "/studioHomeMerchTiles/{id}/relationships/squareConnection"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -169,6 +166,7 @@ internal class StudioHomeMerchTilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

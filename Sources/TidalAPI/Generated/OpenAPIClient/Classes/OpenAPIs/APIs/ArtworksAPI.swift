@@ -13,23 +13,16 @@ import AnyCodable
 internal class ArtworksAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_artworksGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get multiple artworks.
      
      - parameter filterId: (query) Artwork id (e.g. &#x60;a468bee88def&#x60;) 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: ArtworksMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworksGet(filterId: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworksGet]? = nil) async throws -> ArtworksMultiResourceDataDocument {
+    internal class func artworksGet(filterId: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworksMultiResourceDataDocument {
         do {
             return try await artworksGetWithRequestBuilder(filterId: filterId, countryCode: countryCode, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -51,10 +44,10 @@ internal class ArtworksAPI {
      - parameter filterId: (query) Artwork id (e.g. &#x60;a468bee88def&#x60;) 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<ArtworksMultiResourceDataDocument> 
      */
-    internal class func artworksGetWithRequestBuilder(filterId: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworksGet]? = nil) -> RequestBuilder<ArtworksMultiResourceDataDocument> {
+    internal class func artworksGetWithRequestBuilder(filterId: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ArtworksMultiResourceDataDocument> {
         let localVariablePath = "/artworks"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -79,23 +72,16 @@ internal class ArtworksAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_artworksIdGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get single artwork.
      
      - parameter id: (path) Artwork id 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: ArtworksSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworksIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworksIdGet]? = nil) async throws -> ArtworksSingleResourceDataDocument {
+    internal class func artworksIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworksSingleResourceDataDocument {
         do {
             return try await artworksIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -117,10 +103,10 @@ internal class ArtworksAPI {
      - parameter id: (path) Artwork id 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<ArtworksSingleResourceDataDocument> 
      */
-    internal class func artworksIdGetWithRequestBuilder(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworksIdGet]? = nil) -> RequestBuilder<ArtworksSingleResourceDataDocument> {
+    internal class func artworksIdGetWithRequestBuilder(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ArtworksSingleResourceDataDocument> {
         var localVariablePath = "/artworks/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -151,13 +137,14 @@ internal class ArtworksAPI {
      
      - parameter id: (path) Artwork id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ArtworksOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworksOwnersMultiRelationshipDataDocument {
+    internal class func artworksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworksOwnersMultiRelationshipDataDocument {
         do {
-            return try await artworksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await artworksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -176,10 +163,11 @@ internal class ArtworksAPI {
        - name: Client_Credentials
      - parameter id: (path) Artwork id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ArtworksOwnersMultiRelationshipDataDocument> 
      */
-    internal class func artworksIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ArtworksOwnersMultiRelationshipDataDocument> {
+    internal class func artworksIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ArtworksOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/artworks/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -190,6 +178,7 @@ internal class ArtworksAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -207,7 +196,7 @@ internal class ArtworksAPI {
     /**
      Create single artwork.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter artworksCreateOperationPayload: (body)  (optional)
      - returns: ArtworksCreateSingleResourceDataDocument
      */
@@ -228,7 +217,7 @@ internal class ArtworksAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter artworksCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<ArtworksCreateSingleResourceDataDocument> 
      */

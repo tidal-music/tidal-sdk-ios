@@ -16,6 +16,7 @@ public struct SquareItemVariationsArtworksUpdateMultiDataRelationship409Response
         case catalogVersionMismatch = "CATALOG_VERSION_MISMATCH"
         case conflict = "CONFLICT"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case missingItemsScope = "MISSING_ITEMS_SCOPE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }

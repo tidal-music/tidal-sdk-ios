@@ -31,9 +31,9 @@ public enum SquareSitesAPITidal {
      
      - returns: SquareSitesItemsMultiRelationshipDataDocument
      */
-	public static func squareSitesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareSitesItemsMultiRelationshipDataDocument {
+	public static func squareSitesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareSitesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareSitesAPI.squareSitesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SquareSitesAPI.squareSitesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

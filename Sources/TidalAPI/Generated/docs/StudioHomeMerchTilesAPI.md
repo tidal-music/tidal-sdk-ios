@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **studioHomeMerchTilesIdGet**
 ```swift
-    open class func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_studioHomeMerchTilesIdGet]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument
+    open class func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument
 ```
 
 Get single studioHomeMerchTile.
@@ -25,7 +25,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Studio Home merch tile id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: items, squareConnection (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: items, squareConnection (optional)
 
 // Get single studioHomeMerchTile.
 do {
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: items, squareConnection | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: items, squareConnection | [optional] 
 
 ### Return type
 
@@ -61,7 +61,7 @@ Name | Type | Description  | Notes
 
 # **studioHomeMerchTilesIdRelationshipsItemsGet**
 ```swift
-    open class func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument
+    open class func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument
 ```
 
 Get items relationship (\"to-many\").
@@ -75,11 +75,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Studio Home merch tile id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: items (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included items resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get items relationship (\"to-many\").
 do {
-    let response = try await StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsItemsGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsItemsGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -92,6 +93,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: items | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included items resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -111,7 +113,7 @@ Name | Type | Description  | Notes
 
 # **studioHomeMerchTilesIdRelationshipsSquareConnectionGet**
 ```swift
-    open class func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument
+    open class func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument
 ```
 
 Get squareConnection relationship (\"to-one\").
@@ -125,10 +127,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Studio Home merch tile id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: squareConnection (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included squareConnection resources without related content. (optional)
 
 // Get squareConnection relationship (\"to-one\").
 do {
-    let response = try await StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: id, include: include)
+    let response = try await StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: id, include: include, includeLinkage: includeLinkage)
     dump(response)
 } catch {
     print(error)
@@ -141,6 +144,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Studio Home merch tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: squareConnection | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included squareConnection resources without related content. | [optional] 
 
 ### Return type
 

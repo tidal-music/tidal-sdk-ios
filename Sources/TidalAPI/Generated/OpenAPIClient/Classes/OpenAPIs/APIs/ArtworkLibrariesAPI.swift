@@ -13,23 +13,15 @@ import AnyCodable
 internal class ArtworkLibrariesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_artworkLibrariesGet: String, CaseIterable {
-        case artworks = "artworks"
-        case randomartwork = "randomArtwork"
-    }
-
-    /**
      Get multiple artworkLibraries.
      
      - parameter filterName: (query) Library names (e.g. &#x60;album-defaults&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: artworks, randomArtwork (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
      - returns: ArtworkLibrariesMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworkLibrariesGet(filterName: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesGet]? = nil) async throws -> ArtworkLibrariesMultiResourceDataDocument {
+    internal class func artworkLibrariesGet(filterName: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesMultiResourceDataDocument {
         do {
             return try await artworkLibrariesGetWithRequestBuilder(filterName: filterName, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -50,10 +42,10 @@ internal class ArtworkLibrariesAPI {
        - name: Client_Credentials
      - parameter filterName: (query) Library names (e.g. &#x60;album-defaults&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: artworks, randomArtwork (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
      - returns: RequestBuilder<ArtworkLibrariesMultiResourceDataDocument> 
      */
-    internal class func artworkLibrariesGetWithRequestBuilder(filterName: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesGet]? = nil) -> RequestBuilder<ArtworkLibrariesMultiResourceDataDocument> {
+    internal class func artworkLibrariesGetWithRequestBuilder(filterName: [String], include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ArtworkLibrariesMultiResourceDataDocument> {
         let localVariablePath = "/artworkLibraries"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -77,23 +69,15 @@ internal class ArtworkLibrariesAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_artworkLibrariesIdGet: String, CaseIterable {
-        case artworks = "artworks"
-        case randomartwork = "randomArtwork"
-    }
-
-    /**
      Get single artworkLibrarie.
      
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: artworks, randomArtwork (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
      - returns: ArtworkLibrariesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworkLibrariesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesIdGet]? = nil) async throws -> ArtworkLibrariesSingleResourceDataDocument {
+    internal class func artworkLibrariesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesSingleResourceDataDocument {
         do {
             return try await artworkLibrariesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -114,10 +98,10 @@ internal class ArtworkLibrariesAPI {
        - name: Client_Credentials
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: artworks, randomArtwork (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
      - returns: RequestBuilder<ArtworkLibrariesSingleResourceDataDocument> 
      */
-    internal class func artworkLibrariesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesIdGet]? = nil) -> RequestBuilder<ArtworkLibrariesSingleResourceDataDocument> {
+    internal class func artworkLibrariesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ArtworkLibrariesSingleResourceDataDocument> {
         var localVariablePath = "/artworkLibraries/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -147,13 +131,14 @@ internal class ArtworkLibrariesAPI {
      
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: artworks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artworks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ArtworkLibrariesArtworksMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworkLibrariesIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworkLibrariesArtworksMultiRelationshipDataDocument {
+    internal class func artworkLibrariesIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworkLibrariesArtworksMultiRelationshipDataDocument {
         do {
-            return try await artworkLibrariesIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await artworkLibrariesIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -172,10 +157,11 @@ internal class ArtworkLibrariesAPI {
        - name: Client_Credentials
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: artworks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artworks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ArtworkLibrariesArtworksMultiRelationshipDataDocument> 
      */
-    internal class func artworkLibrariesIdRelationshipsArtworksGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ArtworkLibrariesArtworksMultiRelationshipDataDocument> {
+    internal class func artworkLibrariesIdRelationshipsArtworksGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ArtworkLibrariesArtworksMultiRelationshipDataDocument> {
         var localVariablePath = "/artworkLibraries/{id}/relationships/artworks"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -186,6 +172,7 @@ internal class ArtworkLibrariesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -205,12 +192,13 @@ internal class ArtworkLibrariesAPI {
      
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: randomArtwork (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included randomArtwork resources without related content. (optional)
      - returns: ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artworkLibrariesIdRelationshipsRandomArtworkGet(id: String, include: [String]? = nil) async throws -> ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument {
+    internal class func artworkLibrariesIdRelationshipsRandomArtworkGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument {
         do {
-            return try await artworkLibrariesIdRelationshipsRandomArtworkGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await artworkLibrariesIdRelationshipsRandomArtworkGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -229,9 +217,10 @@ internal class ArtworkLibrariesAPI {
        - name: Client_Credentials
      - parameter id: (path) Artwork library ID 
      - parameter include: (query) Include related resources. Available relationships: randomArtwork (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included randomArtwork resources without related content. (optional)
      - returns: RequestBuilder<ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument> 
      */
-    internal class func artworkLibrariesIdRelationshipsRandomArtworkGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument> {
+    internal class func artworkLibrariesIdRelationshipsRandomArtworkGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument> {
         var localVariablePath = "/artworkLibraries/{id}/relationships/randomArtwork"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -242,6 +231,7 @@ internal class ArtworkLibrariesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

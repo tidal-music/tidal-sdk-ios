@@ -14,6 +14,7 @@ public struct Idempotency409ResponseBodyErrorsInner: Codable, Hashable {
 
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

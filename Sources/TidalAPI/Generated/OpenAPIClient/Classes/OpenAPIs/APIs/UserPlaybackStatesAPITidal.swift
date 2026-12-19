@@ -15,32 +15,13 @@ public enum UserPlaybackStatesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userPlaybackStatesIdGet: String, CaseIterable {
-		case activeplayer = "activePlayer"
-		case availableplayers = "availablePlayers"
-		case changeeventstream = "changeEventStream"
-		case playqueue = "playQueue"
-
-		func toUserPlaybackStatesAPIEnum() -> UserPlaybackStatesAPI.IncludeLinkage_userPlaybackStatesIdGet {
-			switch self {
-			case .activeplayer: return .activeplayer
-			case .availableplayers: return .availableplayers
-			case .changeeventstream: return .changeeventstream
-			case .playqueue: return .playqueue
-			}
-		}
-	}
-
-	/**
      Get single userPlaybackState.
      
      - returns: UserPlaybackStatesSingleResourceDataDocument
      */
-	public static func userPlaybackStatesIdGet(id: String, include: [String]? = nil, includeLinkage: [UserPlaybackStatesAPITidal.IncludeLinkage_userPlaybackStatesIdGet]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesSingleResourceDataDocument {
+	public static func userPlaybackStatesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserPlaybackStatesAPI.userPlaybackStatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserPlaybackStatesAPIEnum() }, replaceMedia: replaceMedia)
+			UserPlaybackStatesAPI.userPlaybackStatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -62,9 +43,9 @@ public enum UserPlaybackStatesAPITidal {
      
      - returns: UserPlaybackStatesActivePlayerSingleRelationshipDataDocument
      */
-	public static func userPlaybackStatesIdRelationshipsActivePlayerGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesActivePlayerSingleRelationshipDataDocument {
+	public static func userPlaybackStatesIdRelationshipsActivePlayerGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesActivePlayerSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -98,9 +79,9 @@ public enum UserPlaybackStatesAPITidal {
      
      - returns: UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument
      */
-	public static func userPlaybackStatesIdRelationshipsAvailablePlayersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument {
+	public static func userPlaybackStatesIdRelationshipsAvailablePlayersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -134,9 +115,9 @@ public enum UserPlaybackStatesAPITidal {
      
      - returns: UserPlaybackStatesPlayQueueSingleRelationshipDataDocument
      */
-	public static func userPlaybackStatesIdRelationshipsPlayQueueGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesPlayQueueSingleRelationshipDataDocument {
+	public static func userPlaybackStatesIdRelationshipsPlayQueueGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesPlayQueueSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			UserPlaybackStatesAPI.userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

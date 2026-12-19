@@ -13,22 +13,15 @@ import AnyCodable
 internal class DownloadsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_downloadsGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get multiple downloads.
      
      - parameter filterId: (query) Download id (e.g. &#x60;VFJBQ0tTOjEyMzQ1&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: DownloadsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func downloadsGet(filterId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsGet]? = nil) async throws -> DownloadsMultiResourceDataDocument {
+    internal class func downloadsGet(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> DownloadsMultiResourceDataDocument {
         do {
             return try await downloadsGetWithRequestBuilder(filterId: filterId, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -46,10 +39,10 @@ internal class DownloadsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterId: (query) Download id (e.g. &#x60;VFJBQ0tTOjEyMzQ1&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<DownloadsMultiResourceDataDocument> 
      */
-    internal class func downloadsGetWithRequestBuilder(filterId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsGet]? = nil) -> RequestBuilder<DownloadsMultiResourceDataDocument> {
+    internal class func downloadsGetWithRequestBuilder(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<DownloadsMultiResourceDataDocument> {
         let localVariablePath = "/downloads"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -73,22 +66,15 @@ internal class DownloadsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_downloadsIdGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get single download.
      
      - parameter id: (path) Download id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: DownloadsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func downloadsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsIdGet]? = nil) async throws -> DownloadsSingleResourceDataDocument {
+    internal class func downloadsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> DownloadsSingleResourceDataDocument {
         do {
             return try await downloadsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -106,10 +92,10 @@ internal class DownloadsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Download id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<DownloadsSingleResourceDataDocument> 
      */
-    internal class func downloadsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsIdGet]? = nil) -> RequestBuilder<DownloadsSingleResourceDataDocument> {
+    internal class func downloadsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<DownloadsSingleResourceDataDocument> {
         var localVariablePath = "/downloads/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -139,13 +125,14 @@ internal class DownloadsAPI {
      
      - parameter id: (path) Download id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: DownloadsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func downloadsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> DownloadsOwnersMultiRelationshipDataDocument {
+    internal class func downloadsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> DownloadsOwnersMultiRelationshipDataDocument {
         do {
-            return try await downloadsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await downloadsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -161,10 +148,11 @@ internal class DownloadsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Download id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<DownloadsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func downloadsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<DownloadsOwnersMultiRelationshipDataDocument> {
+    internal class func downloadsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<DownloadsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/downloads/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -175,6 +163,7 @@ internal class DownloadsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

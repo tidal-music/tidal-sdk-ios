@@ -21,27 +21,18 @@ internal class UserFeedItemsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userFeedItemsGet: String, CaseIterable {
-        case actors = "actors"
-        case comment = "comment"
-        case subject = "subject"
-    }
-
-    /**
      Get multiple userFeedItems.
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter filterSurface: (query) Feed surface to read (e.g. &#x60;INBOX&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: actors, comment, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: actors, comment, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
      - returns: UserFeedItemsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userFeedItemsGet(filterOwnersId: [String], filterSurface: FilterSurface_userFeedItemsGet, include: [String]? = nil, includeLinkage: [IncludeLinkage_userFeedItemsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsMultiResourceDataDocument {
+    internal class func userFeedItemsGet(filterOwnersId: [String], filterSurface: FilterSurface_userFeedItemsGet, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsMultiResourceDataDocument {
         do {
             return try await userFeedItemsGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterSurface: filterSurface, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -60,12 +51,12 @@ internal class UserFeedItemsAPI {
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter filterSurface: (query) Feed surface to read (e.g. &#x60;INBOX&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: actors, comment, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: actors, comment, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
      - returns: RequestBuilder<UserFeedItemsMultiResourceDataDocument> 
      */
-    internal class func userFeedItemsGetWithRequestBuilder(filterOwnersId: [String], filterSurface: FilterSurface_userFeedItemsGet, include: [String]? = nil, includeLinkage: [IncludeLinkage_userFeedItemsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsMultiResourceDataDocument> {
+    internal class func userFeedItemsGetWithRequestBuilder(filterOwnersId: [String], filterSurface: FilterSurface_userFeedItemsGet, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsMultiResourceDataDocument> {
         let localVariablePath = "/userFeedItems"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -96,14 +87,15 @@ internal class UserFeedItemsAPI {
      
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: actors (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included actors resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
      - returns: UserFeedItemsActorsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userFeedItemsIdRelationshipsActorsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsActorsMultiRelationshipDataDocument {
+    internal class func userFeedItemsIdRelationshipsActorsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsActorsMultiRelationshipDataDocument {
         do {
-            return try await userFeedItemsIdRelationshipsActorsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await userFeedItemsIdRelationshipsActorsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -113,17 +105,18 @@ internal class UserFeedItemsAPI {
     /**
      Get actors relationship (\"to-many\").
      - GET /userFeedItems/{id}/relationships/actors
-     - Artists attributed to the activity. Always empty for `ALBUM_FAVOURITED`, `TRACK_FAVOURITED` and `TRACK_PLAYLISTED`, which are counts only, and for `HISTORY_MIX_READY` and `TRACK_PLAY_MILESTONE`, which nobody else acted on.
+     - Artists attributed to the activity: for `ALBUM_RELEASED`, the album's artists, with the ones the listener follows first. Always empty for activities that are counts only or that nobody else acted on.
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: actors (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included actors resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: actors.albums (optional)
      - returns: RequestBuilder<UserFeedItemsActorsMultiRelationshipDataDocument> 
      */
-    internal class func userFeedItemsIdRelationshipsActorsGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsActorsMultiRelationshipDataDocument> {
+    internal class func userFeedItemsIdRelationshipsActorsGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsActorsMultiRelationshipDataDocument> {
         var localVariablePath = "/userFeedItems/{id}/relationships/actors"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -134,6 +127,7 @@ internal class UserFeedItemsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
@@ -154,13 +148,14 @@ internal class UserFeedItemsAPI {
      
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: comment (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included comment resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comment.author.albums (optional)
      - returns: UserFeedItemsCommentSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userFeedItemsIdRelationshipsCommentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsCommentSingleRelationshipDataDocument {
+    internal class func userFeedItemsIdRelationshipsCommentGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsCommentSingleRelationshipDataDocument {
         do {
-            return try await userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -176,10 +171,11 @@ internal class UserFeedItemsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: comment (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included comment resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comment.author.albums (optional)
      - returns: RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument> 
      */
-    internal class func userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument> {
+    internal class func userFeedItemsIdRelationshipsCommentGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsCommentSingleRelationshipDataDocument> {
         var localVariablePath = "/userFeedItems/{id}/relationships/comment"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -190,6 +186,7 @@ internal class UserFeedItemsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -209,13 +206,14 @@ internal class UserFeedItemsAPI {
      
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: UserFeedItemsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userFeedItemsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsSubjectSingleRelationshipDataDocument {
+    internal class func userFeedItemsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserFeedItemsSubjectSingleRelationshipDataDocument {
         do {
-            return try await userFeedItemsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await userFeedItemsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -231,10 +229,11 @@ internal class UserFeedItemsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of a user feed item. 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<UserFeedItemsSubjectSingleRelationshipDataDocument> 
      */
-    internal class func userFeedItemsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsSubjectSingleRelationshipDataDocument> {
+    internal class func userFeedItemsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserFeedItemsSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/userFeedItems/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -245,6 +244,7 @@ internal class UserFeedItemsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

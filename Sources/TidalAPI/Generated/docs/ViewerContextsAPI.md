@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 # **viewerContextsGet**
 ```swift
-    open class func viewerContextsGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsGet]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsMultiResourceDataDocument
+    open class func viewerContextsGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsMultiResourceDataDocument
 ```
 
 Get multiple viewerContexts.
@@ -28,7 +28,7 @@ import OpenAPIClient
 
 let filterSubject = ["inner_example"] // [String] | Original subjects to look up. Also accepts `folders:me`.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: comments.author.albums (optional)
 
 // Get multiple viewerContexts.
@@ -46,7 +46,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterSubject** | [**[String]**](String.md) | Original subjects to look up. Also accepts &#x60;folders:me&#x60;. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: comments, reactions, subject, viewer | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums | [optional] 
 
 ### Return type
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **viewerContextsIdGet**
 ```swift
-    open class func viewerContextsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSingleResourceDataDocument
+    open class func viewerContextsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSingleResourceDataDocument
 ```
 
 Get single viewerContext.
@@ -80,7 +80,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one authenticated viewer and original subject pair
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: comments.author.albums (optional)
 
 // Get single viewerContext.
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one authenticated viewer and original subject pair | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: comments, reactions, subject, viewer | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums | [optional] 
 
 ### Return type
@@ -118,7 +118,7 @@ Name | Type | Description  | Notes
 
 # **viewerContextsIdRelationshipsCommentsGet**
 ```swift
-    open class func viewerContextsIdRelationshipsCommentsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsCommentsMultiRelationshipDataDocument
+    open class func viewerContextsIdRelationshipsCommentsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsCommentsMultiRelationshipDataDocument
 ```
 
 Get comments relationship (\"to-many\").
@@ -132,12 +132,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one authenticated viewer and original subject pair
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: comments (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included comments resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: comments.author.albums (optional)
 
 // Get comments relationship (\"to-many\").
 do {
-    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsCommentsGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsCommentsGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -150,6 +151,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one authenticated viewer and original subject pair | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: comments | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included comments resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums | [optional] 
 
@@ -170,7 +172,7 @@ Name | Type | Description  | Notes
 
 # **viewerContextsIdRelationshipsReactionsGet**
 ```swift
-    open class func viewerContextsIdRelationshipsReactionsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsReactionsMultiRelationshipDataDocument
+    open class func viewerContextsIdRelationshipsReactionsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsReactionsMultiRelationshipDataDocument
 ```
 
 Get reactions relationship (\"to-many\").
@@ -184,12 +186,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one authenticated viewer and original subject pair
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: reactions (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included reactions resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: reactions.author.albums (optional)
 
 // Get reactions relationship (\"to-many\").
 do {
-    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsReactionsGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsReactionsGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -202,6 +205,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one authenticated viewer and original subject pair | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: reactions | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included reactions resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactions.author.albums | [optional] 
 
@@ -222,7 +226,7 @@ Name | Type | Description  | Notes
 
 # **viewerContextsIdRelationshipsSubjectGet**
 ```swift
-    open class func viewerContextsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSubjectSingleRelationshipDataDocument
+    open class func viewerContextsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -236,11 +240,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one authenticated viewer and original subject pair
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -253,6 +258,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one authenticated viewer and original subject pair | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject | [optional] 
 
 ### Return type
@@ -272,7 +278,7 @@ Name | Type | Description  | Notes
 
 # **viewerContextsIdRelationshipsViewerGet**
 ```swift
-    open class func viewerContextsIdRelationshipsViewerGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsViewerSingleRelationshipDataDocument
+    open class func viewerContextsIdRelationshipsViewerGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsViewerSingleRelationshipDataDocument
 ```
 
 Get viewer relationship (\"to-one\").
@@ -286,11 +292,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one authenticated viewer and original subject pair
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: viewer (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included viewer resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: viewer.artist.albums (optional)
 
 // Get viewer relationship (\"to-one\").
 do {
-    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsViewerGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ViewerContextsAPI.viewerContextsIdRelationshipsViewerGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -303,6 +310,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one authenticated viewer and original subject pair | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: viewer | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included viewer resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: viewer.artist.albums | [optional] 
 
 ### Return type

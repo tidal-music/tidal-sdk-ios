@@ -13,22 +13,15 @@ import AnyCodable
 internal class ClientCertificatesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_clientCertificatesIdGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get single clientCertificate.
      
      - parameter id: (path) TIDAL Connect client certificate identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: ClientCertificatesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientCertificatesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_clientCertificatesIdGet]? = nil) async throws -> ClientCertificatesSingleResourceDataDocument {
+    internal class func clientCertificatesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientCertificatesSingleResourceDataDocument {
         do {
             return try await clientCertificatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -46,10 +39,10 @@ internal class ClientCertificatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) TIDAL Connect client certificate identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<ClientCertificatesSingleResourceDataDocument> 
      */
-    internal class func clientCertificatesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_clientCertificatesIdGet]? = nil) -> RequestBuilder<ClientCertificatesSingleResourceDataDocument> {
+    internal class func clientCertificatesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ClientCertificatesSingleResourceDataDocument> {
         var localVariablePath = "/clientCertificates/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -79,13 +72,14 @@ internal class ClientCertificatesAPI {
      
      - parameter id: (path) TIDAL Connect client certificate identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ClientCertificatesOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientCertificatesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientCertificatesOwnersMultiRelationshipDataDocument {
+    internal class func clientCertificatesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientCertificatesOwnersMultiRelationshipDataDocument {
         do {
-            return try await clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -101,10 +95,11 @@ internal class ClientCertificatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) TIDAL Connect client certificate identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ClientCertificatesOwnersMultiRelationshipDataDocument> 
      */
-    internal class func clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientCertificatesOwnersMultiRelationshipDataDocument> {
+    internal class func clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientCertificatesOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/clientCertificates/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -115,6 +110,7 @@ internal class ClientCertificatesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -132,7 +128,7 @@ internal class ClientCertificatesAPI {
     /**
      Create single clientCertificate.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter clientCertificatesCreateOperationPayload: (body)  (optional)
      - returns: ClientCertificatesCreateSingleResourceDataDocument
      */
@@ -153,7 +149,7 @@ internal class ClientCertificatesAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter clientCertificatesCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<ClientCertificatesCreateSingleResourceDataDocument> 
      */

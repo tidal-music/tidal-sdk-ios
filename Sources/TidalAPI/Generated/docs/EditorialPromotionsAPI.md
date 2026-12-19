@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **editorialPromotionsIdRelationshipsCoverArtGet**
 ```swift
-    open class func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument
+    open class func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument
 ```
 
 Get coverArt relationship (\"to-many\").
@@ -24,11 +24,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Editorial promotion id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: coverArt (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included coverArt resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get coverArt relationship (\"to-many\").
 do {
-    let response = try await EditorialPromotionsAPI.editorialPromotionsIdRelationshipsCoverArtGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await EditorialPromotionsAPI.editorialPromotionsIdRelationshipsCoverArtGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -41,6 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Editorial promotion id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: coverArt | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included coverArt resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **editorialPromotionsIdRelationshipsSubjectGet**
 ```swift
-    open class func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument
+    open class func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -74,11 +76,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Editorial promotion id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await EditorialPromotionsAPI.editorialPromotionsIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await EditorialPromotionsAPI.editorialPromotionsIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -91,6 +94,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Editorial promotion id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject | [optional] 
 
 ### Return type

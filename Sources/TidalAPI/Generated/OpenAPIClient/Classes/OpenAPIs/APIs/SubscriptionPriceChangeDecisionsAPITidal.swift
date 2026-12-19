@@ -15,26 +15,13 @@ public enum SubscriptionPriceChangeDecisionsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_subscriptionPriceChangeDecisionsGet: String, CaseIterable {
-		case pricechange = "priceChange"
-
-		func toSubscriptionPriceChangeDecisionsAPIEnum() -> SubscriptionPriceChangeDecisionsAPI.IncludeLinkage_subscriptionPriceChangeDecisionsGet {
-			switch self {
-			case .pricechange: return .pricechange
-			}
-		}
-	}
-
-	/**
      Get multiple subscriptionPriceChangeDecisions.
      
      - returns: SubscriptionPriceChangeDecisionsMultiResourceDataDocument
      */
-	public static func subscriptionPriceChangeDecisionsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [SubscriptionPriceChangeDecisionsAPITidal.IncludeLinkage_subscriptionPriceChangeDecisionsGet]? = nil) async throws -> SubscriptionPriceChangeDecisionsMultiResourceDataDocument {
+	public static func subscriptionPriceChangeDecisionsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SubscriptionPriceChangeDecisionsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SubscriptionPriceChangeDecisionsAPI.subscriptionPriceChangeDecisionsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSubscriptionPriceChangeDecisionsAPIEnum() })
+			SubscriptionPriceChangeDecisionsAPI.subscriptionPriceChangeDecisionsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -56,9 +43,9 @@ public enum SubscriptionPriceChangeDecisionsAPITidal {
      
      - returns: SubscriptionPriceChangeDecisionsPriceChangeSingleRelationshipDataDocument
      */
-	public static func subscriptionPriceChangeDecisionsIdRelationshipsPriceChangeGet(id: String, include: [String]? = nil) async throws -> SubscriptionPriceChangeDecisionsPriceChangeSingleRelationshipDataDocument {
+	public static func subscriptionPriceChangeDecisionsIdRelationshipsPriceChangeGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SubscriptionPriceChangeDecisionsPriceChangeSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SubscriptionPriceChangeDecisionsAPI.subscriptionPriceChangeDecisionsIdRelationshipsPriceChangeGetWithRequestBuilder(id: id, include: include)
+			SubscriptionPriceChangeDecisionsAPI.subscriptionPriceChangeDecisionsIdRelationshipsPriceChangeGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 

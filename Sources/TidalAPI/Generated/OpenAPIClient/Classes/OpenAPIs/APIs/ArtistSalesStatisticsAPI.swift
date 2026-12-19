@@ -13,24 +13,16 @@ import AnyCodable
 internal class ArtistSalesStatisticsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_artistSalesStatisticsGet: String, CaseIterable {
-        case artist = "artist"
-        case topsellers = "topSellers"
-    }
-
-    /**
      Get multiple artistSalesStatistics.
      
      - parameter filterArtistId: (query) Artist ID. Every published range of the artist is returned (e.g. &#x60;1566&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: artist, topSellers (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artist, topSellers (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums (optional)
      - returns: ArtistSalesStatisticsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artistSalesStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artistSalesStatisticsGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsMultiResourceDataDocument {
+    internal class func artistSalesStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsMultiResourceDataDocument {
         do {
             return try await artistSalesStatisticsGetWithRequestBuilder(filterArtistId: filterArtistId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -48,11 +40,11 @@ internal class ArtistSalesStatisticsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterArtistId: (query) Artist ID. Every published range of the artist is returned (e.g. &#x60;1566&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: artist, topSellers (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artist, topSellers (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums (optional)
      - returns: RequestBuilder<ArtistSalesStatisticsMultiResourceDataDocument> 
      */
-    internal class func artistSalesStatisticsGetWithRequestBuilder(filterArtistId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artistSalesStatisticsGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsMultiResourceDataDocument> {
+    internal class func artistSalesStatisticsGetWithRequestBuilder(filterArtistId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsMultiResourceDataDocument> {
         let localVariablePath = "/artistSalesStatistics"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -81,13 +73,14 @@ internal class ArtistSalesStatisticsAPI {
      
      - parameter id: (path) Artist sales statistics id 
      - parameter include: (query) Include related resources. Available relationships: artist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums (optional)
      - returns: ArtistSalesStatisticsArtistSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artistSalesStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsArtistSingleRelationshipDataDocument {
+    internal class func artistSalesStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsArtistSingleRelationshipDataDocument {
         do {
-            return try await artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -103,10 +96,11 @@ internal class ArtistSalesStatisticsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Artist sales statistics id 
      - parameter include: (query) Include related resources. Available relationships: artist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums (optional)
      - returns: RequestBuilder<ArtistSalesStatisticsArtistSingleRelationshipDataDocument> 
      */
-    internal class func artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsArtistSingleRelationshipDataDocument> {
+    internal class func artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsArtistSingleRelationshipDataDocument> {
         var localVariablePath = "/artistSalesStatistics/{id}/relationships/artist"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -117,6 +111,7 @@ internal class ArtistSalesStatisticsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -136,14 +131,15 @@ internal class ArtistSalesStatisticsAPI {
      
      - parameter id: (path) Artist sales statistics id 
      - parameter include: (query) Include related resources. Available relationships: topSellers (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included topSellers resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: topSellers (optional)
      - returns: ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func artistSalesStatisticsIdRelationshipsTopSellersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument {
+    internal class func artistSalesStatisticsIdRelationshipsTopSellersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument {
         do {
-            return try await artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -159,11 +155,12 @@ internal class ArtistSalesStatisticsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Artist sales statistics id 
      - parameter include: (query) Include related resources. Available relationships: topSellers (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included topSellers resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: topSellers (optional)
      - returns: RequestBuilder<ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument> 
      */
-    internal class func artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument> {
+    internal class func artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument> {
         var localVariablePath = "/artistSalesStatistics/{id}/relationships/topSellers"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -174,6 +171,7 @@ internal class ArtistSalesStatisticsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])

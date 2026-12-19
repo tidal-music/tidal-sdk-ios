@@ -81,9 +81,9 @@ public struct TracksAttributes: Codable, Hashable {
     /** International Standard Recording Code (ISRC) */
     public var isrc: String?
     /** Key */
-    public var key: Key
+    public var key: Key?
     /** The scale of the key */
-    public var keyScale: KeyScale
+    public var keyScale: KeyScale?
     public var mediaTags: [String]
     /** Popularity (0.0 - 1.0) */
     public var popularity: Double
@@ -106,8 +106,8 @@ public struct TracksAttributes: Codable, Hashable {
         explicit: Bool,
         externalLinks: [ExternalLink]? = nil,
         isrc: String? = nil,
-        key: Key,
-        keyScale: KeyScale,
+        key: Key? = nil,
+        keyScale: KeyScale? = nil,
         mediaTags: [String],
         popularity: Double,
         spotlighted: Bool? = nil,
@@ -170,8 +170,8 @@ public struct TracksAttributes: Codable, Hashable {
         try container.encode(explicit, forKey: .explicit)
         try container.encodeIfPresent(externalLinks, forKey: .externalLinks)
         try container.encodeIfPresent(isrc, forKey: .isrc)
-        try container.encode(key, forKey: .key)
-        try container.encode(keyScale, forKey: .keyScale)
+        try container.encodeIfPresent(key, forKey: .key)
+        try container.encodeIfPresent(keyScale, forKey: .keyScale)
         try container.encode(mediaTags, forKey: .mediaTags)
         try container.encode(popularity, forKey: .popularity)
         try container.encodeIfPresent(spotlighted, forKey: .spotlighted)

@@ -12,16 +12,28 @@ import AnyCodable
 
 public struct TracksAlbumsResourceIdentifierMeta: Codable, Hashable {
 
+    public static let trackNumberRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let volumeNumberRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public var replacement: ReplacementProvenance?
+    /** Track number within its volume */
+    public var trackNumber: Int
+    /** Volume number on the album */
+    public var volumeNumber: Int
 
     public init(
-        replacement: ReplacementProvenance? = nil
+        replacement: ReplacementProvenance? = nil,
+        trackNumber: Int,
+        volumeNumber: Int
     ) {
         self.replacement = replacement
+        self.trackNumber = trackNumber
+        self.volumeNumber = volumeNumber
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case replacement
+        case trackNumber
+        case volumeNumber
     }
 
     // Encodable protocol methods
@@ -29,5 +41,7 @@ public struct TracksAlbumsResourceIdentifierMeta: Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(replacement, forKey: .replacement)
+        try container.encode(trackNumber, forKey: .trackNumber)
+        try container.encode(volumeNumber, forKey: .volumeNumber)
     }
 }

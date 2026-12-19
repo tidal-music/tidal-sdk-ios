@@ -37,6 +37,8 @@ public struct AlbumsAttributes: Codable, Hashable {
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let barcodeIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let numberOfTrackItemsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let numberOfVideoItemsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let titleRule = StringRule(minLength: 1, maxLength: 255, pattern: nil)
     public static let versionRule = StringRule(minLength: nil, maxLength: 255, pattern: nil)
     /** Access type */
@@ -61,6 +63,10 @@ public struct AlbumsAttributes: Codable, Hashable {
     public var mediaTags: [String]
     /** Number of items in album */
     public var numberOfItems: Int
+    /** Total number of tracks in the album, independent of the entries returned by the items relationship. */
+    public var numberOfTrackItems: Int
+    /** Total number of videos in the album, independent of the entries returned by the items relationship. */
+    public var numberOfVideoItems: Int
     /** Number of volumes */
     public var numberOfVolumes: Int
     /** Popularity (0.0 - 1.0) */
@@ -90,6 +96,8 @@ public struct AlbumsAttributes: Codable, Hashable {
         externalLinks: [ExternalLink]? = nil,
         mediaTags: [String],
         numberOfItems: Int,
+        numberOfTrackItems: Int,
+        numberOfVideoItems: Int,
         numberOfVolumes: Int,
         popularity: Double,
         published: Bool? = nil,
@@ -110,6 +118,8 @@ public struct AlbumsAttributes: Codable, Hashable {
         self.externalLinks = externalLinks
         self.mediaTags = mediaTags
         self.numberOfItems = numberOfItems
+        self.numberOfTrackItems = numberOfTrackItems
+        self.numberOfVideoItems = numberOfVideoItems
         self.numberOfVolumes = numberOfVolumes
         self.popularity = popularity
         self.published = published
@@ -132,6 +142,8 @@ public struct AlbumsAttributes: Codable, Hashable {
         case externalLinks
         case mediaTags
         case numberOfItems
+        case numberOfTrackItems
+        case numberOfVideoItems
         case numberOfVolumes
         case popularity
         case published
@@ -157,6 +169,8 @@ public struct AlbumsAttributes: Codable, Hashable {
         try container.encodeIfPresent(externalLinks, forKey: .externalLinks)
         try container.encode(mediaTags, forKey: .mediaTags)
         try container.encode(numberOfItems, forKey: .numberOfItems)
+        try container.encode(numberOfTrackItems, forKey: .numberOfTrackItems)
+        try container.encode(numberOfVideoItems, forKey: .numberOfVideoItems)
         try container.encode(numberOfVolumes, forKey: .numberOfVolumes)
         try container.encode(popularity, forKey: .popularity)
         try container.encodeIfPresent(published, forKey: .published)

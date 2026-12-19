@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 # **offlineTasksGet**
 ```swift
-    open class func offlineTasksGet(filterInstallationId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_offlineTasksGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksMultiResourceDataDocument
+    open class func offlineTasksGet(filterInstallationId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksMultiResourceDataDocument
 ```
 
 Get multiple offlineTasks.
@@ -28,7 +28,7 @@ import OpenAPIClient
 
 let filterInstallationId = ["inner_example"] // [String] | List of offline task IDs (e.g. `a468bee88def`)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: collection, item, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: collection, item, owners (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: collection (optional)
 
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterInstallationId** | [**[String]**](String.md) | List of offline task IDs (e.g. &#x60;a468bee88def&#x60;) | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: collection, item, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: collection, item, owners | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: collection | [optional] 
 
@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 # **offlineTasksIdGet**
 ```swift
-    open class func offlineTasksIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_offlineTasksIdGet]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksSingleResourceDataDocument
+    open class func offlineTasksIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksSingleResourceDataDocument
 ```
 
 Get single offlineTask.
@@ -82,7 +82,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Offline task id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: collection, item, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: collection, item, owners (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: collection (optional)
 
 // Get single offlineTask.
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Offline task id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: collection, item, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: collection, item, owners | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: collection | [optional] 
 
 ### Return type
@@ -133,7 +133,7 @@ Updates existing offlineTask.
 import OpenAPIClient
 
 let id = "id_example" // String | Offline task id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let offlineTasksUpdateOperationPayload = OfflineTasksUpdateOperation_Payload(data: OfflineTasksUpdateOperation_Payload_Data(attributes: OfflineTasksUpdateOperation_Payload_Data_Attributes(state: "state_example"), id: "id_example", type: "type_example")) // OfflineTasksUpdateOperationPayload |  (optional)
 
 // Update single offlineTask.
@@ -150,7 +150,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Offline task id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **offlineTasksUpdateOperationPayload** | [**OfflineTasksUpdateOperationPayload**](OfflineTasksUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 
 # **offlineTasksIdRelationshipsCollectionGet**
 ```swift
-    open class func offlineTasksIdRelationshipsCollectionGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksCollectionSingleRelationshipDataDocument
+    open class func offlineTasksIdRelationshipsCollectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksCollectionSingleRelationshipDataDocument
 ```
 
 Get collection relationship (\"to-one\").
@@ -184,11 +184,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Offline task id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: collection (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included collection resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: collection (optional)
 
 // Get collection relationship (\"to-one\").
 do {
-    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsCollectionGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsCollectionGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -201,6 +202,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Offline task id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: collection | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included collection resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: collection | [optional] 
 
 ### Return type
@@ -220,7 +222,7 @@ Name | Type | Description  | Notes
 
 # **offlineTasksIdRelationshipsItemGet**
 ```swift
-    open class func offlineTasksIdRelationshipsItemGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksItemSingleRelationshipDataDocument
+    open class func offlineTasksIdRelationshipsItemGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> OfflineTasksItemSingleRelationshipDataDocument
 ```
 
 Get item relationship (\"to-one\").
@@ -234,11 +236,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Offline task id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: item (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included item resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: item (optional)
 
 // Get item relationship (\"to-one\").
 do {
-    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsItemGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsItemGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -251,6 +254,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Offline task id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: item | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included item resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: item | [optional] 
 
 ### Return type
@@ -270,7 +274,7 @@ Name | Type | Description  | Notes
 
 # **offlineTasksIdRelationshipsOwnersGet**
 ```swift
-    open class func offlineTasksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> OfflineTasksOwnersMultiRelationshipDataDocument
+    open class func offlineTasksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> OfflineTasksOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -284,11 +288,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Offline task id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await OfflineTasksAPI.offlineTasksIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -301,6 +306,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Offline task id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

@@ -13,25 +13,17 @@ import AnyCodable
 internal class UserCollectionArtistsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userCollectionArtistsIdGet: String, CaseIterable {
-        case items = "items"
-        case owners = "owners"
-    }
-
-    /**
      Get single userCollectionArtist.
      
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.albums (optional)
      - returns: UserCollectionArtistsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionArtistsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionArtistsIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionArtistsSingleResourceDataDocument {
+    internal class func userCollectionArtistsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionArtistsSingleResourceDataDocument {
         do {
             return try await userCollectionArtistsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -49,12 +41,12 @@ internal class UserCollectionArtistsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.albums (optional)
      - returns: RequestBuilder<UserCollectionArtistsSingleResourceDataDocument> 
      */
-    internal class func userCollectionArtistsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionArtistsIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionArtistsSingleResourceDataDocument> {
+    internal class func userCollectionArtistsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionArtistsSingleResourceDataDocument> {
         var localVariablePath = "/userCollectionArtists/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -85,7 +77,7 @@ internal class UserCollectionArtistsAPI {
      Delete from items relationship (\"to-many\").
      
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionArtistsItemsRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: MutationResponseDocument
      */
@@ -107,7 +99,7 @@ internal class UserCollectionArtistsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionArtistsItemsRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
@@ -149,6 +141,7 @@ internal class UserCollectionArtistsAPI {
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter filterSelfMatchesQuery: (query) Filter artists by a free-text query matched against the artist name. Internal clients only (e.g. &#x60;love&#x60;) (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.albums (optional)
@@ -156,9 +149,9 @@ internal class UserCollectionArtistsAPI {
      - returns: UserCollectionArtistsItemsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionArtistsIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionArtistsIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionArtistsItemsMultiRelationshipDataDocument {
+    internal class func userCollectionArtistsIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionArtistsIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionArtistsItemsMultiRelationshipDataDocument {
         do {
-            return try await userCollectionArtistsIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
+            return try await userCollectionArtistsIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -175,13 +168,14 @@ internal class UserCollectionArtistsAPI {
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter filterSelfMatchesQuery: (query) Filter artists by a free-text query matched against the artist name. Internal clients only (e.g. &#x60;love&#x60;) (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.albums (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: RequestBuilder<UserCollectionArtistsItemsMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionArtistsIdRelationshipsItemsGetWithRequestBuilder(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionArtistsIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionArtistsItemsMultiRelationshipDataDocument> {
+    internal class func userCollectionArtistsIdRelationshipsItemsGetWithRequestBuilder(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionArtistsIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionArtistsItemsMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionArtists/{id}/relationships/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -193,6 +187,7 @@ internal class UserCollectionArtistsAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "filter[self][matchesQuery]": (wrappedValue: filterSelfMatchesQuery?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "locale": (wrappedValue: locale?.encodeToJSON(), isExplode: true),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
@@ -214,7 +209,7 @@ internal class UserCollectionArtistsAPI {
      Add to items relationship (\"to-many\").
      
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionArtistsItemsRelationshipAddOperationPayload: (body)  (optional)
      - returns: UserCollectionArtistsItemsAddMultiRelationshipDataDocument
      */
@@ -236,7 +231,7 @@ internal class UserCollectionArtistsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionArtistsItemsRelationshipAddOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserCollectionArtistsItemsAddMultiRelationshipDataDocument> 
      */
@@ -267,13 +262,14 @@ internal class UserCollectionArtistsAPI {
      
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: UserCollectionArtistsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionArtistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionArtistsOwnersMultiRelationshipDataDocument {
+    internal class func userCollectionArtistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionArtistsOwnersMultiRelationshipDataDocument {
         do {
-            return try await userCollectionArtistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await userCollectionArtistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -289,10 +285,11 @@ internal class UserCollectionArtistsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection artists id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<UserCollectionArtistsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionArtistsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionArtistsOwnersMultiRelationshipDataDocument> {
+    internal class func userCollectionArtistsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionArtistsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionArtists/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -303,6 +300,7 @@ internal class UserCollectionArtistsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

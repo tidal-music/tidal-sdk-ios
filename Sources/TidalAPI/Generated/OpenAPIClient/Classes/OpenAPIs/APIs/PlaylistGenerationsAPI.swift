@@ -21,26 +21,17 @@ internal class PlaylistGenerationsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_playlistGenerationsGet: String, CaseIterable {
-        case basegeneration = "baseGeneration"
-        case playlist = "playlist"
-        case trackpreferences = "trackPreferences"
-    }
-
-    /**
      Get multiple playlistGenerations.
      
      - parameter filterPlaylistId: (query) Playlist id (e.g. &#x60;550e8400-e29b-41d4-a716-446655440000&#x60;) 
      - parameter generationView: (query) CURRENT selects the committed generation. LATEST selects the newest accepted attempt, regardless of status. New values may be added at any time. (optional, default to .current)
      - parameter include: (query) Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: PlaylistGenerationsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func playlistGenerationsGet(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument {
+    internal class func playlistGenerationsGet(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument {
         do {
             return try await playlistGenerationsGetWithRequestBuilder(filterPlaylistId: filterPlaylistId, generationView: generationView, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -59,11 +50,11 @@ internal class PlaylistGenerationsAPI {
      - parameter filterPlaylistId: (query) Playlist id (e.g. &#x60;550e8400-e29b-41d4-a716-446655440000&#x60;) 
      - parameter generationView: (query) CURRENT selects the committed generation. LATEST selects the newest accepted attempt, regardless of status. New values may be added at any time. (optional, default to .current)
      - parameter include: (query) Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: RequestBuilder<PlaylistGenerationsMultiResourceDataDocument> 
      */
-    internal class func playlistGenerationsGetWithRequestBuilder(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsMultiResourceDataDocument> {
+    internal class func playlistGenerationsGetWithRequestBuilder(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsMultiResourceDataDocument> {
         let localVariablePath = "/playlistGenerations"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -89,25 +80,16 @@ internal class PlaylistGenerationsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_playlistGenerationsIdGet: String, CaseIterable {
-        case basegeneration = "baseGeneration"
-        case playlist = "playlist"
-        case trackpreferences = "trackPreferences"
-    }
-
-    /**
      Get single playlistGeneration.
      
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: PlaylistGenerationsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument {
+    internal class func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument {
         do {
             return try await playlistGenerationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -125,11 +107,11 @@ internal class PlaylistGenerationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: RequestBuilder<PlaylistGenerationsSingleResourceDataDocument> 
      */
-    internal class func playlistGenerationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsSingleResourceDataDocument> {
+    internal class func playlistGenerationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsSingleResourceDataDocument> {
         var localVariablePath = "/playlistGenerations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -160,13 +142,14 @@ internal class PlaylistGenerationsAPI {
      
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: baseGeneration (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included baseGeneration resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument {
+    internal class func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument {
         do {
-            return try await playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -182,10 +165,11 @@ internal class PlaylistGenerationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: baseGeneration (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included baseGeneration resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences (optional)
      - returns: RequestBuilder<PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument> 
      */
-    internal class func playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument> {
+    internal class func playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument> {
         var localVariablePath = "/playlistGenerations/{id}/relationships/baseGeneration"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -196,6 +180,7 @@ internal class PlaylistGenerationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -215,13 +200,14 @@ internal class PlaylistGenerationsAPI {
      
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: playlist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playlist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playlist.items (optional)
      - returns: PlaylistGenerationsPlaylistSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument {
+    internal class func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument {
         do {
-            return try await playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -237,10 +223,11 @@ internal class PlaylistGenerationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: playlist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playlist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playlist.items (optional)
      - returns: RequestBuilder<PlaylistGenerationsPlaylistSingleRelationshipDataDocument> 
      */
-    internal class func playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsPlaylistSingleRelationshipDataDocument> {
+    internal class func playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsPlaylistSingleRelationshipDataDocument> {
         var localVariablePath = "/playlistGenerations/{id}/relationships/playlist"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -251,6 +238,7 @@ internal class PlaylistGenerationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -269,7 +257,7 @@ internal class PlaylistGenerationsAPI {
      Delete from trackPreferences relationship (\"to-many\").
      
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: MutationResponseDocument
      */
@@ -291,7 +279,7 @@ internal class PlaylistGenerationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
@@ -322,14 +310,15 @@ internal class PlaylistGenerationsAPI {
      
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: trackPreferences (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included trackPreferences resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: trackPreferences (optional)
      - returns: PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument {
+    internal class func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument {
         do {
-            return try await playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -345,11 +334,12 @@ internal class PlaylistGenerationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
      - parameter include: (query) Include related resources. Available relationships: trackPreferences (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included trackPreferences resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: trackPreferences (optional)
      - returns: RequestBuilder<PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument> 
      */
-    internal class func playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument> {
+    internal class func playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument> {
         var localVariablePath = "/playlistGenerations/{id}/relationships/trackPreferences"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -360,6 +350,7 @@ internal class PlaylistGenerationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
@@ -379,7 +370,7 @@ internal class PlaylistGenerationsAPI {
      Update trackPreferences relationship (\"to-many\").
      
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: PlaylistGenerationsTrackPreferencesUpdateMultiRelationshipDataDocument
      */
@@ -401,7 +392,7 @@ internal class PlaylistGenerationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<PlaylistGenerationsTrackPreferencesUpdateMultiRelationshipDataDocument> 
      */
@@ -431,7 +422,7 @@ internal class PlaylistGenerationsAPI {
      Add to trackPreferences relationship (\"to-many\").
      
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipAddOperationPayload: (body)  (optional)
      - returns: PlaylistGenerationsTrackPreferencesAddMultiRelationshipDataDocument
      */
@@ -453,7 +444,7 @@ internal class PlaylistGenerationsAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) Playlist generation id 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsTrackPreferencesRelationshipAddOperationPayload: (body)  (optional)
      - returns: RequestBuilder<PlaylistGenerationsTrackPreferencesAddMultiRelationshipDataDocument> 
      */
@@ -482,7 +473,7 @@ internal class PlaylistGenerationsAPI {
     /**
      Create single playlistGeneration.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsCreateOperationPayload: (body)  (optional)
      - returns: PlaylistGenerationsCreateSingleResourceDataDocument
      */
@@ -503,7 +494,7 @@ internal class PlaylistGenerationsAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter playlistGenerationsCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<PlaylistGenerationsCreateSingleResourceDataDocument> 
      */

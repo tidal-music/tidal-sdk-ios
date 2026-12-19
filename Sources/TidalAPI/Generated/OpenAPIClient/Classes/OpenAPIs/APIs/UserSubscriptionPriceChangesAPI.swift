@@ -13,22 +13,15 @@ import AnyCodable
 internal class UserSubscriptionPriceChangesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userSubscriptionPriceChangesGet: String, CaseIterable {
-        case decision = "decision"
-    }
-
-    /**
      Get multiple userSubscriptionPriceChanges.
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: decision (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: decision (optional)
      - returns: UserSubscriptionPriceChangesMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userSubscriptionPriceChangesGet]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument {
+    internal class func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument {
         do {
             return try await userSubscriptionPriceChangesGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -46,10 +39,10 @@ internal class UserSubscriptionPriceChangesAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: decision (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: decision (optional)
      - returns: RequestBuilder<UserSubscriptionPriceChangesMultiResourceDataDocument> 
      */
-    internal class func userSubscriptionPriceChangesGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userSubscriptionPriceChangesGet]? = nil) -> RequestBuilder<UserSubscriptionPriceChangesMultiResourceDataDocument> {
+    internal class func userSubscriptionPriceChangesGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<UserSubscriptionPriceChangesMultiResourceDataDocument> {
         let localVariablePath = "/userSubscriptionPriceChanges"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -77,12 +70,13 @@ internal class UserSubscriptionPriceChangesAPI {
      
      - parameter id: (path) Price change id 
      - parameter include: (query) Include related resources. Available relationships: decision (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included decision resources without related content. (optional)
      - returns: UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument {
+    internal class func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument {
         do {
-            return try await userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -98,9 +92,10 @@ internal class UserSubscriptionPriceChangesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Price change id 
      - parameter include: (query) Include related resources. Available relationships: decision (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included decision resources without related content. (optional)
      - returns: RequestBuilder<UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument> 
      */
-    internal class func userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument> {
+    internal class func userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument> {
         var localVariablePath = "/userSubscriptionPriceChanges/{id}/relationships/decision"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -111,6 +106,7 @@ internal class UserSubscriptionPriceChangesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [

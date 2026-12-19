@@ -53,29 +53,6 @@ public enum SearchResultsAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_searchResultsGet: String, CaseIterable {
-		case albums = "albums"
-		case artists = "artists"
-		case playlists = "playlists"
-		case tophits = "topHits"
-		case tracks = "tracks"
-		case videos = "videos"
-
-		func toSearchResultsAPIEnum() -> SearchResultsAPI.IncludeLinkage_searchResultsGet {
-			switch self {
-			case .albums: return .albums
-			case .artists: return .artists
-			case .playlists: return .playlists
-			case .tophits: return .tophits
-			case .tracks: return .tracks
-			case .videos: return .videos
-			}
-		}
-	}
-
-	/**
 	 * enum for parameter systemType
 	 */
 	public enum SystemType_searchResultsGet: String, CaseIterable {
@@ -101,9 +78,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsMultiResourceDataDocument
      */
-	public static func searchResultsGet(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [SearchResultsAPITidal.IncludeLinkage_searchResultsGet]? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsGet? = nil) async throws -> SearchResultsMultiResourceDataDocument {
+	public static func searchResultsGet(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsGet? = nil) async throws -> SearchResultsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsGetWithRequestBuilder(filterQuery: filterQuery, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage?.compactMap { $0.toSearchResultsAPIEnum() }, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsGetWithRequestBuilder(filterQuery: filterQuery, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -172,9 +149,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsAlbumsMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsAlbumsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) async throws -> SearchResultsAlbumsMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsAlbumsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) async throws -> SearchResultsAlbumsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -243,9 +220,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsArtistsMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsArtistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsArtistsGet? = nil) async throws -> SearchResultsArtistsMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsArtistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsArtistsGet? = nil) async throws -> SearchResultsArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -314,9 +291,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsPlaylistsMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsPlaylistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) async throws -> SearchResultsPlaylistsMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsPlaylistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) async throws -> SearchResultsPlaylistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -385,9 +362,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsTopHitsMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsTopHitsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) async throws -> SearchResultsTopHitsMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsTopHitsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) async throws -> SearchResultsTopHitsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -456,9 +433,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsTracksMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsTracksGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsTracksGet? = nil) async throws -> SearchResultsTracksMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsTracksGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsTracksGet? = nil) async throws -> SearchResultsTracksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 
@@ -527,9 +504,9 @@ public enum SearchResultsAPITidal {
      
      - returns: SearchResultsVideosMultiRelationshipDataDocument
      */
-	public static func searchResultsIdRelationshipsVideosGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsVideosGet? = nil) async throws -> SearchResultsVideosMultiRelationshipDataDocument {
+	public static func searchResultsIdRelationshipsVideosGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: SearchResultsAPITidal.DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: SearchResultsAPITidal.ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SearchResultsAPITidal.SystemType_searchResultsIdRelationshipsVideosGet? = nil) async throws -> SearchResultsVideosMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchResultsAPI.searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
+			SearchResultsAPI.searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType?.toSearchResultsAPIEnum(), explicitFilter: explicitFilter?.toSearchResultsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType?.toSearchResultsAPIEnum())
 		}
 	}
 }

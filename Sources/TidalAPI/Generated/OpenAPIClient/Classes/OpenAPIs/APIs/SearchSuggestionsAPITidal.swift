@@ -30,28 +30,13 @@ public enum SearchSuggestionsAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_searchSuggestionsGet: String, CaseIterable {
-		case directhits = "directHits"
-		case history = "history"
-
-		func toSearchSuggestionsAPIEnum() -> SearchSuggestionsAPI.IncludeLinkage_searchSuggestionsGet {
-			switch self {
-			case .directhits: return .directhits
-			case .history: return .history
-			}
-		}
-	}
-
-	/**
      Get search suggestions by query.
      
      - returns: SearchSuggestionsMultiResourceDataDocument
      */
-	public static func searchSuggestionsGet(filterQuery: String, countryCode: String? = nil, explicitFilter: SearchSuggestionsAPITidal.ExplicitFilter_searchSuggestionsGet? = nil, include: [String]? = nil, includeLinkage: [SearchSuggestionsAPITidal.IncludeLinkage_searchSuggestionsGet]? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsMultiResourceDataDocument {
+	public static func searchSuggestionsGet(filterQuery: String, countryCode: String? = nil, explicitFilter: SearchSuggestionsAPITidal.ExplicitFilter_searchSuggestionsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchSuggestionsAPI.searchSuggestionsGetWithRequestBuilder(filterQuery: filterQuery, countryCode: countryCode, explicitFilter: explicitFilter?.toSearchSuggestionsAPIEnum(), include: include, includeLinkage: includeLinkage?.compactMap { $0.toSearchSuggestionsAPIEnum() }, replaceMedia: replaceMedia)
+			SearchSuggestionsAPI.searchSuggestionsGetWithRequestBuilder(filterQuery: filterQuery, countryCode: countryCode, explicitFilter: explicitFilter?.toSearchSuggestionsAPIEnum(), include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -76,9 +61,9 @@ public enum SearchSuggestionsAPITidal {
      
      - returns: SearchSuggestionsDirectHitsMultiRelationshipDataDocument
      */
-	public static func searchSuggestionsIdRelationshipsDirectHitsGet(id: String, countryCode: String? = nil, explicitFilter: SearchSuggestionsAPITidal.ExplicitFilter_searchSuggestionsIdRelationshipsDirectHitsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsDirectHitsMultiRelationshipDataDocument {
+	public static func searchSuggestionsIdRelationshipsDirectHitsGet(id: String, countryCode: String? = nil, explicitFilter: SearchSuggestionsAPITidal.ExplicitFilter_searchSuggestionsIdRelationshipsDirectHitsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsDirectHitsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SearchSuggestionsAPI.searchSuggestionsIdRelationshipsDirectHitsGetWithRequestBuilder(id: id, countryCode: countryCode, explicitFilter: explicitFilter?.toSearchSuggestionsAPIEnum(), include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			SearchSuggestionsAPI.searchSuggestionsIdRelationshipsDirectHitsGetWithRequestBuilder(id: id, countryCode: countryCode, explicitFilter: explicitFilter?.toSearchSuggestionsAPIEnum(), include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

@@ -15,7 +15,8 @@ public struct PlaylistsItemsAddMultiDataRelationshipWithResponse409ResponseBodyE
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case duplicateItemsInPlaylist = "DUPLICATE_ITEMS_IN_PLAYLIST"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
-        case tooManyItemsInPlaylist = "TOO_MANY_ITEMS_IN_PLAYLIST"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
+        case quotaExceeded = "QUOTA_EXCEEDED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

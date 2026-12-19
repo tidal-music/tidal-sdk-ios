@@ -15,26 +15,13 @@ public enum AlbumStatisticsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_albumStatisticsIdGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toAlbumStatisticsAPIEnum() -> AlbumStatisticsAPI.IncludeLinkage_albumStatisticsIdGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single albumStatistic.
      
      - returns: AlbumStatisticsSingleResourceDataDocument
      */
-	public static func albumStatisticsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [AlbumStatisticsAPITidal.IncludeLinkage_albumStatisticsIdGet]? = nil) async throws -> AlbumStatisticsSingleResourceDataDocument {
+	public static func albumStatisticsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> AlbumStatisticsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumStatisticsAPI.albumStatisticsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toAlbumStatisticsAPIEnum() })
+			AlbumStatisticsAPI.albumStatisticsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum AlbumStatisticsAPITidal {
      
      - returns: AlbumStatisticsOwnersMultiRelationshipDataDocument
      */
-	public static func albumStatisticsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> AlbumStatisticsOwnersMultiRelationshipDataDocument {
+	public static func albumStatisticsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> AlbumStatisticsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AlbumStatisticsAPI.albumStatisticsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			AlbumStatisticsAPI.albumStatisticsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 }

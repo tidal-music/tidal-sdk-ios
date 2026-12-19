@@ -13,22 +13,15 @@ import AnyCodable
 internal class StripeDashboardLinksAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_stripeDashboardLinksGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get multiple stripeDashboardLinks.
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: StripeDashboardLinksMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func stripeDashboardLinksGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_stripeDashboardLinksGet]? = nil) async throws -> StripeDashboardLinksMultiResourceDataDocument {
+    internal class func stripeDashboardLinksGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StripeDashboardLinksMultiResourceDataDocument {
         do {
             return try await stripeDashboardLinksGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -46,10 +39,10 @@ internal class StripeDashboardLinksAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<StripeDashboardLinksMultiResourceDataDocument> 
      */
-    internal class func stripeDashboardLinksGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_stripeDashboardLinksGet]? = nil) -> RequestBuilder<StripeDashboardLinksMultiResourceDataDocument> {
+    internal class func stripeDashboardLinksGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<StripeDashboardLinksMultiResourceDataDocument> {
         let localVariablePath = "/stripeDashboardLinks"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -77,13 +70,14 @@ internal class StripeDashboardLinksAPI {
      
      - parameter id: (path) Stripe dashboard link id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: StripeDashboardLinksOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func stripeDashboardLinksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StripeDashboardLinksOwnersMultiRelationshipDataDocument {
+    internal class func stripeDashboardLinksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StripeDashboardLinksOwnersMultiRelationshipDataDocument {
         do {
-            return try await stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -99,10 +93,11 @@ internal class StripeDashboardLinksAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Stripe dashboard link id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<StripeDashboardLinksOwnersMultiRelationshipDataDocument> 
      */
-    internal class func stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<StripeDashboardLinksOwnersMultiRelationshipDataDocument> {
+    internal class func stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<StripeDashboardLinksOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/stripeDashboardLinks/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -113,6 +108,7 @@ internal class StripeDashboardLinksAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

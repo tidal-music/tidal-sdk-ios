@@ -15,32 +15,13 @@ public enum UserRecommendationBlocksAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userRecommendationBlocksIdGet: String, CaseIterable {
-		case artists = "artists"
-		case owners = "owners"
-		case tracks = "tracks"
-		case videos = "videos"
-
-		func toUserRecommendationBlocksAPIEnum() -> UserRecommendationBlocksAPI.IncludeLinkage_userRecommendationBlocksIdGet {
-			switch self {
-			case .artists: return .artists
-			case .owners: return .owners
-			case .tracks: return .tracks
-			case .videos: return .videos
-			}
-		}
-	}
-
-	/**
      Get single userRecommendationBlock.
      
      - returns: UserRecommendationBlocksSingleResourceDataDocument
      */
-	public static func userRecommendationBlocksIdGet(id: String, include: [String]? = nil, includeLinkage: [UserRecommendationBlocksAPITidal.IncludeLinkage_userRecommendationBlocksIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksSingleResourceDataDocument {
+	public static func userRecommendationBlocksIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserRecommendationBlocksAPI.userRecommendationBlocksIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserRecommendationBlocksAPIEnum() }, locale: locale, replaceMedia: replaceMedia)
+			UserRecommendationBlocksAPI.userRecommendationBlocksIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -62,9 +43,9 @@ public enum UserRecommendationBlocksAPITidal {
      
      - returns: UserRecommendationBlocksArtistsMultiRelationshipDataDocument
      */
-	public static func userRecommendationBlocksIdRelationshipsArtistsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksArtistsMultiRelationshipDataDocument {
+	public static func userRecommendationBlocksIdRelationshipsArtistsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsArtistsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsArtistsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -86,9 +67,9 @@ public enum UserRecommendationBlocksAPITidal {
      
      - returns: UserRecommendationBlocksOwnersMultiRelationshipDataDocument
      */
-	public static func userRecommendationBlocksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserRecommendationBlocksOwnersMultiRelationshipDataDocument {
+	public static func userRecommendationBlocksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserRecommendationBlocksOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -110,9 +91,9 @@ public enum UserRecommendationBlocksAPITidal {
      
      - returns: UserRecommendationBlocksTracksMultiRelationshipDataDocument
      */
-	public static func userRecommendationBlocksIdRelationshipsTracksGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksTracksMultiRelationshipDataDocument {
+	public static func userRecommendationBlocksIdRelationshipsTracksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksTracksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsTracksGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsTracksGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -146,9 +127,9 @@ public enum UserRecommendationBlocksAPITidal {
      
      - returns: UserRecommendationBlocksVideosMultiRelationshipDataDocument
      */
-	public static func userRecommendationBlocksIdRelationshipsVideosGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksVideosMultiRelationshipDataDocument {
+	public static func userRecommendationBlocksIdRelationshipsVideosGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserRecommendationBlocksVideosMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsVideosGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserRecommendationBlocksAPI.userRecommendationBlocksIdRelationshipsVideosGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

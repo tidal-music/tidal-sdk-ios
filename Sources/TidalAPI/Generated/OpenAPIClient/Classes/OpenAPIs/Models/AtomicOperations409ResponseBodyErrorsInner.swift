@@ -15,6 +15,7 @@ public struct AtomicOperations409ResponseBodyErrorsInner: Codable, Hashable {
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case conflict = "CONFLICT"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case missingItemsScope = "MISSING_ITEMS_SCOPE"
         case siteNotSelected = "SITE_NOT_SELECTED"
         case unknownDefaultOpenApi = "unknown_default_open_api"

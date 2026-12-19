@@ -15,30 +15,13 @@ public enum ReactionsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_reactionsGet: String, CaseIterable {
-		case author = "author"
-		case owners = "owners"
-		case subject = "subject"
-
-		func toReactionsAPIEnum() -> ReactionsAPI.IncludeLinkage_reactionsGet {
-			switch self {
-			case .author: return .author
-			case .owners: return .owners
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple reactions.
      
      - returns: ReactionsMultiResourceDataDocument
      */
-	public static func reactionsGet(filterSubject: String, filterEmoji: [String]? = nil, include: [String]? = nil, includeLinkage: [ReactionsAPITidal.IncludeLinkage_reactionsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ReactionsMultiResourceDataDocument {
+	public static func reactionsGet(filterSubject: String, filterEmoji: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ReactionsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ReactionsAPI.reactionsGetWithRequestBuilder(filterSubject: filterSubject, filterEmoji: filterEmoji, include: include, includeLinkage: includeLinkage?.compactMap { $0.toReactionsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ReactionsAPI.reactionsGetWithRequestBuilder(filterSubject: filterSubject, filterEmoji: filterEmoji, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -60,9 +43,9 @@ public enum ReactionsAPITidal {
      
      - returns: ReactionsAuthorSingleRelationshipDataDocument
      */
-	public static func reactionsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ReactionsAuthorSingleRelationshipDataDocument {
+	public static func reactionsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ReactionsAuthorSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ReactionsAPI.reactionsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			ReactionsAPI.reactionsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -72,9 +55,9 @@ public enum ReactionsAPITidal {
      
      - returns: ReactionsOwnersMultiRelationshipDataDocument
      */
-	public static func reactionsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ReactionsOwnersMultiRelationshipDataDocument {
+	public static func reactionsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ReactionsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ReactionsAPI.reactionsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ReactionsAPI.reactionsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -84,9 +67,9 @@ public enum ReactionsAPITidal {
      
      - returns: ReactionsSubjectSingleRelationshipDataDocument
      */
-	public static func reactionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ReactionsSubjectSingleRelationshipDataDocument {
+	public static func reactionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ReactionsSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ReactionsAPI.reactionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			ReactionsAPI.reactionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

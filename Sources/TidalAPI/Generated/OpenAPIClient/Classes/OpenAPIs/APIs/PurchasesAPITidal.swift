@@ -30,28 +30,13 @@ public enum PurchasesAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_purchasesGet: String, CaseIterable {
-		case owners = "owners"
-		case subject = "subject"
-
-		func toPurchasesAPIEnum() -> PurchasesAPI.IncludeLinkage_purchasesGet {
-			switch self {
-			case .owners: return .owners
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple purchases.
      
      - returns: PurchasesMultiResourceDataDocument
      */
-	public static func purchasesGet(filterOwnersId: [String], filterSubjectType: [PurchasesAPITidal.FilterSubjectType_purchasesGet], include: [String]? = nil, includeLinkage: [PurchasesAPITidal.IncludeLinkage_purchasesGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PurchasesMultiResourceDataDocument {
+	public static func purchasesGet(filterOwnersId: [String], filterSubjectType: [PurchasesAPITidal.FilterSubjectType_purchasesGet], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PurchasesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PurchasesAPI.purchasesGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterSubjectType: filterSubjectType.compactMap { $0.toPurchasesAPIEnum() }, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPurchasesAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PurchasesAPI.purchasesGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterSubjectType: filterSubjectType.compactMap { $0.toPurchasesAPIEnum() }, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -61,9 +46,9 @@ public enum PurchasesAPITidal {
      
      - returns: PurchasesOwnersMultiRelationshipDataDocument
      */
-	public static func purchasesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PurchasesOwnersMultiRelationshipDataDocument {
+	public static func purchasesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PurchasesOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PurchasesAPI.purchasesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PurchasesAPI.purchasesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -73,9 +58,9 @@ public enum PurchasesAPITidal {
      
      - returns: PurchasesSubjectSingleRelationshipDataDocument
      */
-	public static func purchasesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PurchasesSubjectSingleRelationshipDataDocument {
+	public static func purchasesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PurchasesSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PurchasesAPI.purchasesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			PurchasesAPI.purchasesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 }

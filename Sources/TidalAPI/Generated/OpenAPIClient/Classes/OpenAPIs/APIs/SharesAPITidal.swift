@@ -15,28 +15,13 @@ public enum SharesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_sharesGet: String, CaseIterable {
-		case owners = "owners"
-		case sharedresources = "sharedResources"
-
-		func toSharesAPIEnum() -> SharesAPI.IncludeLinkage_sharesGet {
-			switch self {
-			case .owners: return .owners
-			case .sharedresources: return .sharedresources
-			}
-		}
-	}
-
-	/**
      Get multiple shares.
      
      - returns: SharesMultiResourceDataDocument
      */
-	public static func sharesGet(filterCode: [String]? = nil, filterSelfAppliesTo: String? = nil, include: [String]? = nil, includeLinkage: [SharesAPITidal.IncludeLinkage_sharesGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SharesMultiResourceDataDocument {
+	public static func sharesGet(filterCode: [String]? = nil, filterSelfAppliesTo: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SharesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SharesAPI.sharesGetWithRequestBuilder(filterCode: filterCode, filterSelfAppliesTo: filterSelfAppliesTo, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSharesAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			SharesAPI.sharesGetWithRequestBuilder(filterCode: filterCode, filterSelfAppliesTo: filterSelfAppliesTo, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -54,28 +39,13 @@ public enum SharesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_sharesIdGet: String, CaseIterable {
-		case owners = "owners"
-		case sharedresources = "sharedResources"
-
-		func toSharesAPIEnum() -> SharesAPI.IncludeLinkage_sharesIdGet {
-			switch self {
-			case .owners: return .owners
-			case .sharedresources: return .sharedresources
-			}
-		}
-	}
-
-	/**
      Get single share.
      
      - returns: SharesSingleResourceDataDocument
      */
-	public static func sharesIdGet(id: String, include: [String]? = nil, includeLinkage: [SharesAPITidal.IncludeLinkage_sharesIdGet]? = nil, replaceMedia: String? = nil) async throws -> SharesSingleResourceDataDocument {
+	public static func sharesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SharesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SharesAPI.sharesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSharesAPIEnum() }, replaceMedia: replaceMedia)
+			SharesAPI.sharesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -97,9 +67,9 @@ public enum SharesAPITidal {
      
      - returns: SharesOwnersMultiRelationshipDataDocument
      */
-	public static func sharesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SharesOwnersMultiRelationshipDataDocument {
+	public static func sharesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SharesOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SharesAPI.sharesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SharesAPI.sharesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -109,9 +79,9 @@ public enum SharesAPITidal {
      
      - returns: SharesSharedResourcesMultiRelationshipDataDocument
      */
-	public static func sharesIdRelationshipsSharedResourcesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SharesSharedResourcesMultiRelationshipDataDocument {
+	public static func sharesIdRelationshipsSharedResourcesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SharesSharedResourcesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SharesAPI.sharesIdRelationshipsSharedResourcesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			SharesAPI.sharesIdRelationshipsSharedResourcesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

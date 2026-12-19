@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **userSubscriptionPriceChangesGet**
 ```swift
-    open class func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userSubscriptionPriceChangesGet]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument
+    open class func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument
 ```
 
 Get multiple userSubscriptionPriceChanges.
@@ -24,7 +24,7 @@ import OpenAPIClient
 
 let filterOwnersId = ["inner_example"] // [String] | User id. Also accepts `me`.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: decision (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: decision (optional)
 
 // Get multiple userSubscriptionPriceChanges.
 do {
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterOwnersId** | [**[String]**](String.md) | User id. Also accepts &#x60;me&#x60;. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: decision | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: decision | [optional] 
 
 ### Return type
 
@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 # **userSubscriptionPriceChangesIdRelationshipsDecisionGet**
 ```swift
-    open class func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument
+    open class func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument
 ```
 
 Get decision relationship (\"to-one\").
@@ -74,10 +74,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Price change id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: decision (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included decision resources without related content. (optional)
 
 // Get decision relationship (\"to-one\").
 do {
-    let response = try await UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: id, include: include)
+    let response = try await UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: id, include: include, includeLinkage: includeLinkage)
     dump(response)
 } catch {
     print(error)
@@ -90,6 +91,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Price change id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: decision | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included decision resources without related content. | [optional] 
 
 ### Return type
 

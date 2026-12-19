@@ -30,59 +30,25 @@ public enum PlaylistGenerationsAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playlistGenerationsGet: String, CaseIterable {
-		case basegeneration = "baseGeneration"
-		case playlist = "playlist"
-		case trackpreferences = "trackPreferences"
-
-		func toPlaylistGenerationsAPIEnum() -> PlaylistGenerationsAPI.IncludeLinkage_playlistGenerationsGet {
-			switch self {
-			case .basegeneration: return .basegeneration
-			case .playlist: return .playlist
-			case .trackpreferences: return .trackpreferences
-			}
-		}
-	}
-
-	/**
      Get multiple playlistGenerations.
      
      - returns: PlaylistGenerationsMultiResourceDataDocument
      */
-	public static func playlistGenerationsGet(filterPlaylistId: [String], generationView: PlaylistGenerationsAPITidal.GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [PlaylistGenerationsAPITidal.IncludeLinkage_playlistGenerationsGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument {
+	public static func playlistGenerationsGet(filterPlaylistId: [String], generationView: PlaylistGenerationsAPITidal.GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistGenerationsAPI.playlistGenerationsGetWithRequestBuilder(filterPlaylistId: filterPlaylistId, generationView: generationView?.toPlaylistGenerationsAPIEnum(), include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlaylistGenerationsAPIEnum() }, replaceMedia: replaceMedia)
+			PlaylistGenerationsAPI.playlistGenerationsGetWithRequestBuilder(filterPlaylistId: filterPlaylistId, generationView: generationView?.toPlaylistGenerationsAPIEnum(), include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
-
-	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playlistGenerationsIdGet: String, CaseIterable {
-		case basegeneration = "baseGeneration"
-		case playlist = "playlist"
-		case trackpreferences = "trackPreferences"
-
-		func toPlaylistGenerationsAPIEnum() -> PlaylistGenerationsAPI.IncludeLinkage_playlistGenerationsIdGet {
-			switch self {
-			case .basegeneration: return .basegeneration
-			case .playlist: return .playlist
-			case .trackpreferences: return .trackpreferences
-			}
-		}
-	}
 
 	/**
      Get single playlistGeneration.
      
      - returns: PlaylistGenerationsSingleResourceDataDocument
      */
-	public static func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [PlaylistGenerationsAPITidal.IncludeLinkage_playlistGenerationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument {
+	public static func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistGenerationsAPI.playlistGenerationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlaylistGenerationsAPIEnum() }, replaceMedia: replaceMedia)
+			PlaylistGenerationsAPI.playlistGenerationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -92,9 +58,9 @@ public enum PlaylistGenerationsAPITidal {
      
      - returns: PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument
      */
-	public static func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument {
+	public static func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsBaseGenerationGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -104,9 +70,9 @@ public enum PlaylistGenerationsAPITidal {
      
      - returns: PlaylistGenerationsPlaylistSingleRelationshipDataDocument
      */
-	public static func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument {
+	public static func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsPlaylistGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -128,9 +94,9 @@ public enum PlaylistGenerationsAPITidal {
      
      - returns: PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument
      */
-	public static func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument {
+	public static func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsTrackPreferencesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
