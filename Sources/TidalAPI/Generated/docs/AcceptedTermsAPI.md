@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **acceptedTermsGet**
 ```swift
-    open class func acceptedTermsGet(filterOwnersId: [String], filterTermsTermsType: [FilterTermsTermsType_acceptedTermsGet], filterTermsIsLatestVersion: [String]? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_acceptedTermsGet]? = nil) async throws -> AcceptedTermsMultiResourceDataDocument
+    open class func acceptedTermsGet(filterOwnersId: [String], filterTermsTermsType: [FilterTermsTermsType_acceptedTermsGet], filterTermsIsLatestVersion: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> AcceptedTermsMultiResourceDataDocument
 ```
 
 Get multiple acceptedTerms.
@@ -28,7 +28,7 @@ let filterOwnersId = ["inner_example"] // [String] | User id. Also accepts `me`.
 let filterTermsTermsType = ["filterTermsTermsType_example"] // [String] | One of: DEVELOPER, UPLOAD_MARKETPLACE, MERCH_GUIDELINES, TIDAL_CONNECT_DEVELOPER (e.g. `DEVELOPER`)
 let filterTermsIsLatestVersion = ["inner_example"] // [String] | Filter by terms.isLatestVersion (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners, terms (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: owners, terms (optional)
 
 // Get multiple acceptedTerms.
 do {
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
  **filterTermsTermsType** | [**[String]**](String.md) | One of: DEVELOPER, UPLOAD_MARKETPLACE, MERCH_GUIDELINES, TIDAL_CONNECT_DEVELOPER (e.g. &#x60;DEVELOPER&#x60;) | 
  **filterTermsIsLatestVersion** | [**[String]**](String.md) | Filter by terms.isLatestVersion | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners, terms | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: owners, terms | [optional] 
 
 ### Return type
 
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **acceptedTermsIdRelationshipsOwnersGet**
 ```swift
-    open class func acceptedTermsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> AcceptedTermsOwnersMultiRelationshipDataDocument
+    open class func acceptedTermsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> AcceptedTermsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -80,11 +80,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Accepted terms id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await AcceptedTermsAPI.acceptedTermsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await AcceptedTermsAPI.acceptedTermsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -97,6 +98,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Accepted terms id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

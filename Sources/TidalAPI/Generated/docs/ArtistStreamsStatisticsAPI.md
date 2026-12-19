@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **artistStreamsStatisticsGet**
 ```swift
-    open class func artistStreamsStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artistStreamsStatisticsGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsMultiResourceDataDocument
+    open class func artistStreamsStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsMultiResourceDataDocument
 ```
 
 Get multiple artistStreamsStatistics.
@@ -25,7 +25,7 @@ import OpenAPIClient
 
 let filterArtistId = ["inner_example"] // [String] | Artist ID. Every published range of the artist is returned (e.g. `1566`)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artist, topTracks (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artist, topTracks (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: artist.albums (optional)
 
 // Get multiple artistStreamsStatistics.
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterArtistId** | [**[String]**](String.md) | Artist ID. Every published range of the artist is returned (e.g. &#x60;1566&#x60;) | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artist, topTracks | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artist, topTracks | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums | [optional] 
 
 ### Return type
@@ -63,7 +63,7 @@ Name | Type | Description  | Notes
 
 # **artistStreamsStatisticsIdRelationshipsArtistGet**
 ```swift
-    open class func artistStreamsStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsArtistSingleRelationshipDataDocument
+    open class func artistStreamsStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsArtistSingleRelationshipDataDocument
 ```
 
 Get artist relationship (\"to-one\").
@@ -77,11 +77,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Artist streams statistics id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artist (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artist resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: artist.albums (optional)
 
 // Get artist relationship (\"to-one\").
 do {
-    let response = try await ArtistStreamsStatisticsAPI.artistStreamsStatisticsIdRelationshipsArtistGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ArtistStreamsStatisticsAPI.artistStreamsStatisticsIdRelationshipsArtistGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -94,6 +95,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Artist streams statistics id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artist | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artist resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums | [optional] 
 
 ### Return type
@@ -113,7 +115,7 @@ Name | Type | Description  | Notes
 
 # **artistStreamsStatisticsIdRelationshipsTopTracksGet**
 ```swift
-    open class func artistStreamsStatisticsIdRelationshipsTopTracksGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsTopTracksMultiRelationshipDataDocument
+    open class func artistStreamsStatisticsIdRelationshipsTopTracksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistStreamsStatisticsTopTracksMultiRelationshipDataDocument
 ```
 
 Get topTracks relationship (\"to-many\").
@@ -127,12 +129,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Artist streams statistics id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: topTracks (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included topTracks resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: topTracks (optional)
 
 // Get topTracks relationship (\"to-many\").
 do {
-    let response = try await ArtistStreamsStatisticsAPI.artistStreamsStatisticsIdRelationshipsTopTracksGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await ArtistStreamsStatisticsAPI.artistStreamsStatisticsIdRelationshipsTopTracksGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -145,6 +148,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Artist streams statistics id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: topTracks | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included topTracks resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: topTracks | [optional] 
 

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **studioHomeMusicTilesIdGet**
 ```swift
-    open class func studioHomeMusicTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_studioHomeMusicTilesIdGet]? = nil, replaceMedia: String? = nil) async throws -> StudioHomeMusicTilesSingleResourceDataDocument
+    open class func studioHomeMusicTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> StudioHomeMusicTilesSingleResourceDataDocument
 ```
 
 Get single studioHomeMusicTile.
@@ -24,7 +24,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Studio Home music tile id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: items (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: items (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: items (optional)
 
 // Get single studioHomeMusicTile.
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Studio Home music tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: items | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: items | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items | [optional] 
 
 ### Return type
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **studioHomeMusicTilesIdRelationshipsItemsGet**
 ```swift
-    open class func studioHomeMusicTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> StudioHomeMusicTilesItemsMultiRelationshipDataDocument
+    open class func studioHomeMusicTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> StudioHomeMusicTilesItemsMultiRelationshipDataDocument
 ```
 
 Get items relationship (\"to-many\").
@@ -76,12 +76,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Studio Home music tile id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: items (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included items resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: items (optional)
 
 // Get items relationship (\"to-many\").
 do {
-    let response = try await StudioHomeMusicTilesAPI.studioHomeMusicTilesIdRelationshipsItemsGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await StudioHomeMusicTilesAPI.studioHomeMusicTilesIdRelationshipsItemsGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -94,6 +95,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Studio Home music tile id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: items | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included items resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items | [optional] 
 

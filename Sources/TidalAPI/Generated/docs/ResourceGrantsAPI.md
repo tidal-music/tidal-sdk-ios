@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 # **resourceGrantsGet**
 ```swift
-    open class func resourceGrantsGet(filterGrantee: String? = nil, filterRole: FilterRole_resourceGrantsGet? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsMultiResourceDataDocument
+    open class func resourceGrantsGet(filterGrantee: String? = nil, filterRole: FilterRole_resourceGrantsGet? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsMultiResourceDataDocument
 ```
 
 Get multiple resourceGrants.
@@ -33,7 +33,7 @@ let filterRole = "filterRole_example" // String | One of: VIEWER, COLLABORATOR, 
 let filterSelfAppliesTo = "filterSelfAppliesTo_example" // String | Album, track or folder whose grants are listed, including those on its ancestor folders and albums. Each grant keeps the subject it is stored on. Also accepts `folders:me`. (optional)
 let filterSubject = "filterSubject_example" // String | Filter by subject. Required unless `filter[self][appliesTo]` is used. The subject's owner reads all its grants; other callers read only grants made directly to them. Also accepts `folders:me`. (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: grantee, invitation, subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: grantee, invitation, subject (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: grantee.artist.albums (optional)
 
@@ -55,7 +55,7 @@ Name | Type | Description  | Notes
  **filterSelfAppliesTo** | **String** | Album, track or folder whose grants are listed, including those on its ancestor folders and albums. Each grant keeps the subject it is stored on. Also accepts &#x60;folders:me&#x60;. | [optional] 
  **filterSubject** | **String** | Filter by subject. Required unless &#x60;filter[self][appliesTo]&#x60; is used. The subject&#39;s owner reads all its grants; other callers read only grants made directly to them. Also accepts &#x60;folders:me&#x60;. | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: grantee, invitation, subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: grantee, invitation, subject | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: grantee.artist.albums | [optional] 
 
@@ -124,7 +124,7 @@ Name | Type | Description  | Notes
 
 # **resourceGrantsIdGet**
 ```swift
-    open class func resourceGrantsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsSingleResourceDataDocument
+    open class func resourceGrantsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsSingleResourceDataDocument
 ```
 
 Get single resourceGrant.
@@ -138,7 +138,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: grantee, invitation, subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: grantee, invitation, subject (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: grantee.artist.albums (optional)
 
 // Get single resourceGrant.
@@ -156,7 +156,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: grantee, invitation, subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: grantee, invitation, subject | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: grantee.artist.albums | [optional] 
 
 ### Return type
@@ -226,7 +226,7 @@ Name | Type | Description  | Notes
 
 # **resourceGrantsIdRelationshipsGranteeGet**
 ```swift
-    open class func resourceGrantsIdRelationshipsGranteeGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsGranteeSingleRelationshipDataDocument
+    open class func resourceGrantsIdRelationshipsGranteeGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsGranteeSingleRelationshipDataDocument
 ```
 
 Get grantee relationship (\"to-one\").
@@ -240,11 +240,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: grantee (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included grantee resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: grantee.artist.albums (optional)
 
 // Get grantee relationship (\"to-one\").
 do {
-    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsGranteeGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsGranteeGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -257,6 +258,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: grantee | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included grantee resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: grantee.artist.albums | [optional] 
 
 ### Return type
@@ -276,7 +278,7 @@ Name | Type | Description  | Notes
 
 # **resourceGrantsIdRelationshipsInvitationGet**
 ```swift
-    open class func resourceGrantsIdRelationshipsInvitationGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsInvitationSingleRelationshipDataDocument
+    open class func resourceGrantsIdRelationshipsInvitationGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsInvitationSingleRelationshipDataDocument
 ```
 
 Get invitation relationship (\"to-one\").
@@ -290,11 +292,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: invitation (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included invitation resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: invitation.subject (optional)
 
 // Get invitation relationship (\"to-one\").
 do {
-    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsInvitationGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsInvitationGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -307,6 +310,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: invitation | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included invitation resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: invitation.subject | [optional] 
 
 ### Return type
@@ -326,7 +330,7 @@ Name | Type | Description  | Notes
 
 # **resourceGrantsIdRelationshipsSubjectGet**
 ```swift
-    open class func resourceGrantsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsSubjectSingleRelationshipDataDocument
+    open class func resourceGrantsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantsSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -340,11 +344,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque resource grant ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await ResourceGrantsAPI.resourceGrantsIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -357,6 +362,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque resource grant ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject | [optional] 
 
 ### Return type

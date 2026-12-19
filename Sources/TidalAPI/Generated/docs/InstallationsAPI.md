@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 # **installationsGet**
 ```swift
-    open class func installationsGet(filterClientProvidedInstallationId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_installationsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsMultiResourceDataDocument
+    open class func installationsGet(filterClientProvidedInstallationId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsMultiResourceDataDocument
 ```
 
 Get multiple installations.
@@ -30,7 +30,7 @@ import OpenAPIClient
 let filterClientProvidedInstallationId = ["inner_example"] // [String] | Client-provided installation identifier to filter by (e.g. `a468bee88def`) (optional)
 let filterOwnersId = ["inner_example"] // [String] | User ID to filter by. Also accepts `me`. (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: offlineInventory, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: offlineInventory, owners (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: offlineInventory (optional)
 
@@ -50,7 +50,7 @@ Name | Type | Description  | Notes
  **filterClientProvidedInstallationId** | [**[String]**](String.md) | Client-provided installation identifier to filter by (e.g. &#x60;a468bee88def&#x60;) | [optional] 
  **filterOwnersId** | [**[String]**](String.md) | User ID to filter by. Also accepts &#x60;me&#x60;. | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: offlineInventory, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: offlineInventory, owners | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: offlineInventory | [optional] 
 
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 # **installationsIdGet**
 ```swift
-    open class func installationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_installationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> InstallationsSingleResourceDataDocument
+    open class func installationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> InstallationsSingleResourceDataDocument
 ```
 
 Get single installation.
@@ -85,7 +85,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Installation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: offlineInventory, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: offlineInventory, owners (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: offlineInventory (optional)
 
 // Get single installation.
@@ -103,7 +103,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Installation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: offlineInventory, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: offlineInventory, owners | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: offlineInventory | [optional] 
 
 ### Return type
@@ -173,7 +173,7 @@ Name | Type | Description  | Notes
 
 # **installationsIdRelationshipsOfflineInventoryGet**
 ```swift
-    open class func installationsIdRelationshipsOfflineInventoryGet(filterType: [FilterType_installationsIdRelationshipsOfflineInventoryGet], id: String, filterClientStorageState: [FilterClientStorageState_installationsIdRelationshipsOfflineInventoryGet]? = nil, filterId: [String]? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsOfflineInventoryMultiRelationshipDataDocument
+    open class func installationsIdRelationshipsOfflineInventoryGet(filterType: [FilterType_installationsIdRelationshipsOfflineInventoryGet], id: String, filterClientStorageState: [FilterClientStorageState_installationsIdRelationshipsOfflineInventoryGet]? = nil, filterId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsOfflineInventoryMultiRelationshipDataDocument
 ```
 
 Get offlineInventory relationship (\"to-many\").
@@ -190,12 +190,13 @@ let id = "id_example" // String | Installation id
 let filterClientStorageState = ["filterClientStorageState_example"] // [String] | One of: PENDING, STORED, FAILED (e.g. `PENDING`) (optional)
 let filterId = ["inner_example"] // [String] | Offline item id (e.g. `1234`) (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: offlineInventory (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included offlineInventory resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: offlineInventory (optional)
 
 // Get offlineInventory relationship (\"to-many\").
 do {
-    let response = try await InstallationsAPI.installationsIdRelationshipsOfflineInventoryGet(filterType: filterType, id: id, filterClientStorageState: filterClientStorageState, filterId: filterId, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await InstallationsAPI.installationsIdRelationshipsOfflineInventoryGet(filterType: filterType, id: id, filterClientStorageState: filterClientStorageState, filterId: filterId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -211,6 +212,7 @@ Name | Type | Description  | Notes
  **filterClientStorageState** | [**[String]**](String.md) | One of: PENDING, STORED, FAILED (e.g. &#x60;PENDING&#x60;) | [optional] 
  **filterId** | [**[String]**](String.md) | Offline item id (e.g. &#x60;1234&#x60;) | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: offlineInventory | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included offlineInventory resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: offlineInventory | [optional] 
 
@@ -281,7 +283,7 @@ Name | Type | Description  | Notes
 
 # **installationsIdRelationshipsOwnersGet**
 ```swift
-    open class func installationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> InstallationsOwnersMultiRelationshipDataDocument
+    open class func installationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> InstallationsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -295,11 +297,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Installation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await InstallationsAPI.installationsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await InstallationsAPI.installationsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -312,6 +315,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Installation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

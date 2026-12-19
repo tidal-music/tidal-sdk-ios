@@ -15,30 +15,13 @@ public enum ResourceGrantInvitationsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_resourceGrantInvitationsGet: String, CaseIterable {
-		case owners = "owners"
-		case previewgrant = "previewGrant"
-		case subject = "subject"
-
-		func toResourceGrantInvitationsAPIEnum() -> ResourceGrantInvitationsAPI.IncludeLinkage_resourceGrantInvitationsGet {
-			switch self {
-			case .owners: return .owners
-			case .previewgrant: return .previewgrant
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple resourceGrantInvitations.
      
      - returns: ResourceGrantInvitationsMultiResourceDataDocument
      */
-	public static func resourceGrantInvitationsGet(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [ResourceGrantInvitationsAPITidal.IncludeLinkage_resourceGrantInvitationsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsMultiResourceDataDocument {
+	public static func resourceGrantInvitationsGet(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ResourceGrantInvitationsAPI.resourceGrantInvitationsGetWithRequestBuilder(filterCode: filterCode, filterSelfAppliesTo: filterSelfAppliesTo, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage?.compactMap { $0.toResourceGrantInvitationsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ResourceGrantInvitationsAPI.resourceGrantInvitationsGetWithRequestBuilder(filterCode: filterCode, filterSelfAppliesTo: filterSelfAppliesTo, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -56,30 +39,13 @@ public enum ResourceGrantInvitationsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_resourceGrantInvitationsIdGet: String, CaseIterable {
-		case owners = "owners"
-		case previewgrant = "previewGrant"
-		case subject = "subject"
-
-		func toResourceGrantInvitationsAPIEnum() -> ResourceGrantInvitationsAPI.IncludeLinkage_resourceGrantInvitationsIdGet {
-			switch self {
-			case .owners: return .owners
-			case .previewgrant: return .previewgrant
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get single resourceGrantInvitation.
      
      - returns: ResourceGrantInvitationsSingleResourceDataDocument
      */
-	public static func resourceGrantInvitationsIdGet(id: String, include: [String]? = nil, includeLinkage: [ResourceGrantInvitationsAPITidal.IncludeLinkage_resourceGrantInvitationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSingleResourceDataDocument {
+	public static func resourceGrantInvitationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toResourceGrantInvitationsAPIEnum() }, replaceMedia: replaceMedia)
+			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -89,9 +55,9 @@ public enum ResourceGrantInvitationsAPITidal {
      
      - returns: ResourceGrantInvitationsOwnersMultiRelationshipDataDocument
      */
-	public static func resourceGrantInvitationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ResourceGrantInvitationsOwnersMultiRelationshipDataDocument {
+	public static func resourceGrantInvitationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ResourceGrantInvitationsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -101,9 +67,9 @@ public enum ResourceGrantInvitationsAPITidal {
      
      - returns: ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument
      */
-	public static func resourceGrantInvitationsIdRelationshipsPreviewGrantGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument {
+	public static func resourceGrantInvitationsIdRelationshipsPreviewGrantGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -113,9 +79,9 @@ public enum ResourceGrantInvitationsAPITidal {
      
      - returns: ResourceGrantInvitationsSubjectSingleRelationshipDataDocument
      */
-	public static func resourceGrantInvitationsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSubjectSingleRelationshipDataDocument {
+	public static func resourceGrantInvitationsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			ResourceGrantInvitationsAPI.resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

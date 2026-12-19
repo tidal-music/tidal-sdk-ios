@@ -13,18 +13,6 @@ import AnyCodable
 internal class CommentsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_commentsGet: String, CaseIterable {
-        case author = "author"
-        case commentsummary = "commentSummary"
-        case owners = "owners"
-        case reactionsummary = "reactionSummary"
-        case rootsubject = "rootSubject"
-        case subject = "subject"
-    }
-
-    /**
      * enum for parameter sort
      */
     public enum Sort_commentsGet: String, CaseIterable {
@@ -37,14 +25,14 @@ internal class CommentsAPI {
      
      - parameter filterSubject: (query) The immediate subject whose comments to return. 
      - parameter include: (query) Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: CommentsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument {
+    internal class func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument {
         do {
             return try await commentsGetWithRequestBuilder(filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -62,13 +50,13 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterSubject: (query) The immediate subject whose comments to return. 
      - parameter include: (query) Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: RequestBuilder<CommentsMultiResourceDataDocument> 
      */
-    internal class func commentsGetWithRequestBuilder(filterSubject: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) -> RequestBuilder<CommentsMultiResourceDataDocument> {
+    internal class func commentsGetWithRequestBuilder(filterSubject: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) -> RequestBuilder<CommentsMultiResourceDataDocument> {
         let localVariablePath = "/comments"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -144,28 +132,16 @@ internal class CommentsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_commentsIdGet: String, CaseIterable {
-        case author = "author"
-        case commentsummary = "commentSummary"
-        case owners = "owners"
-        case reactionsummary = "reactionSummary"
-        case rootsubject = "rootSubject"
-        case subject = "subject"
-    }
-
-    /**
      Get single comment.
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - returns: CommentsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsIdGet]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument {
+    internal class func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument {
         do {
             return try await commentsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -183,11 +159,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - returns: RequestBuilder<CommentsSingleResourceDataDocument> 
      */
-    internal class func commentsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsSingleResourceDataDocument> {
+    internal class func commentsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsSingleResourceDataDocument> {
         var localVariablePath = "/comments/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -270,13 +246,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: author (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included author resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - returns: CommentsAuthorSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await commentsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -292,10 +269,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: author (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included author resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums (optional)
      - returns: RequestBuilder<CommentsAuthorSingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsAuthorGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsAuthorSingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsAuthorGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsAuthorSingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/author"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -306,6 +284,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -325,13 +304,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included commentSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - returns: CommentsCommentSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -347,10 +327,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included commentSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - returns: RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsCommentSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/commentSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -361,6 +342,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -380,13 +362,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: CommentsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument {
+    internal class func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await commentsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -402,10 +385,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<CommentsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<CommentsOwnersMultiRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<CommentsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -416,6 +400,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -435,13 +420,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactionSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - returns: CommentsReactionSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -457,10 +443,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactionSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - returns: RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsReactionSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/reactionSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -471,6 +458,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -490,13 +478,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: rootSubject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included rootSubject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track (optional)
      - returns: CommentsRootSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -512,10 +501,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: rootSubject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included rootSubject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track (optional)
      - returns: RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsRootSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/rootSubject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -526,6 +516,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -545,13 +536,14 @@ internal class CommentsAPI {
      
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: CommentsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument {
+    internal class func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument {
         do {
-            return try await commentsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await commentsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -567,10 +559,11 @@ internal class CommentsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Comment Id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track (optional)
      - returns: RequestBuilder<CommentsSubjectSingleRelationshipDataDocument> 
      */
-    internal class func commentsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsSubjectSingleRelationshipDataDocument> {
+    internal class func commentsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<CommentsSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/comments/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -581,6 +574,7 @@ internal class CommentsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

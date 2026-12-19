@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 # **playQueuesGet**
 ```swift
-    open class func playQueuesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_playQueuesGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesMultiResourceDataDocument
+    open class func playQueuesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesMultiResourceDataDocument
 ```
 
 Get multiple playQueues.
@@ -36,7 +36,7 @@ import OpenAPIClient
 
 let filterOwnersId = ["inner_example"] // [String] | User id. Also accepts `me`.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: changeEventStream, current, future, owners, past (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: changeEventStream, current, future, owners, past (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: current (optional)
 
@@ -55,7 +55,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterOwnersId** | [**[String]**](String.md) | User id. Also accepts &#x60;me&#x60;. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: changeEventStream, current, future, owners, past | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: changeEventStream, current, future, owners, past | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: current | [optional] 
 
@@ -124,7 +124,7 @@ Name | Type | Description  | Notes
 
 # **playQueuesIdGet**
 ```swift
-    open class func playQueuesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_playQueuesIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesSingleResourceDataDocument
+    open class func playQueuesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesSingleResourceDataDocument
 ```
 
 Get single playQueue.
@@ -138,7 +138,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Play queue id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: changeEventStream, current, future, owners, past (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: changeEventStream, current, future, owners, past (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: current (optional)
 
 // Get single playQueue.
@@ -156,7 +156,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Play queue id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: changeEventStream, current, future, owners, past | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: changeEventStream, current, future, owners, past | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: current | [optional] 
 
 ### Return type
@@ -274,7 +274,7 @@ Name | Type | Description  | Notes
 
 # **playQueuesIdRelationshipsCurrentGet**
 ```swift
-    open class func playQueuesIdRelationshipsCurrentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesCurrentSingleRelationshipDataDocument
+    open class func playQueuesIdRelationshipsCurrentGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesCurrentSingleRelationshipDataDocument
 ```
 
 Get current relationship (\"to-one\").
@@ -288,11 +288,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Play queue id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: current (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included current resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: current (optional)
 
 // Get current relationship (\"to-one\").
 do {
-    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsCurrentGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsCurrentGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -305,6 +306,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Play queue id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: current | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included current resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: current | [optional] 
 
 ### Return type
@@ -424,7 +426,7 @@ Name | Type | Description  | Notes
 
 # **playQueuesIdRelationshipsFutureGet**
 ```swift
-    open class func playQueuesIdRelationshipsFutureGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesFutureMultiRelationshipDataDocument
+    open class func playQueuesIdRelationshipsFutureGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesFutureMultiRelationshipDataDocument
 ```
 
 Get future relationship (\"to-many\").
@@ -438,12 +440,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Play queue id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: future (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included future resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: future (optional)
 
 // Get future relationship (\"to-many\").
 do {
-    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsFutureGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsFutureGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -456,6 +459,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Play queue id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: future | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included future resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: future | [optional] 
 
@@ -576,7 +580,7 @@ Name | Type | Description  | Notes
 
 # **playQueuesIdRelationshipsOwnersGet**
 ```swift
-    open class func playQueuesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlayQueuesOwnersMultiRelationshipDataDocument
+    open class func playQueuesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlayQueuesOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -590,11 +594,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Play queue id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -607,6 +612,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Play queue id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -626,7 +632,7 @@ Name | Type | Description  | Notes
 
 # **playQueuesIdRelationshipsPastGet**
 ```swift
-    open class func playQueuesIdRelationshipsPastGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesPastMultiRelationshipDataDocument
+    open class func playQueuesIdRelationshipsPastGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesPastMultiRelationshipDataDocument
 ```
 
 Get past relationship (\"to-many\").
@@ -640,12 +646,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Play queue id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: past (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included past resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: past (optional)
 
 // Get past relationship (\"to-many\").
 do {
-    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsPastGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await PlayQueuesAPI.playQueuesIdRelationshipsPastGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -658,6 +665,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Play queue id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: past | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included past resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: past | [optional] 
 

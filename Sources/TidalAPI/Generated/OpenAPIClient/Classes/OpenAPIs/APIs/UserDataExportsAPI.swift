@@ -13,23 +13,16 @@ import AnyCodable
 internal class UserDataExportsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userDataExportsGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get multiple userDataExports.
      
      - parameter filterOwnersId: (query) The authenticated user; exports of other users are never listed. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: UserDataExportsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsGet]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument {
+    internal class func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument {
         do {
             return try await userDataExportsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -47,11 +40,11 @@ internal class UserDataExportsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) The authenticated user; exports of other users are never listed. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<UserDataExportsMultiResourceDataDocument> 
      */
-    internal class func userDataExportsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsGet]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserDataExportsMultiResourceDataDocument> {
+    internal class func userDataExportsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserDataExportsMultiResourceDataDocument> {
         let localVariablePath = "/userDataExports"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -76,22 +69,15 @@ internal class UserDataExportsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userDataExportsIdGet: String, CaseIterable {
-        case owners = "owners"
-    }
-
-    /**
      Get single userDataExport.
      
      - parameter id: (path)  
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: UserDataExportsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsIdGet]? = nil) async throws -> UserDataExportsSingleResourceDataDocument {
+    internal class func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserDataExportsSingleResourceDataDocument {
         do {
             return try await userDataExportsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -109,10 +95,10 @@ internal class UserDataExportsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path)  
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners (optional)
      - returns: RequestBuilder<UserDataExportsSingleResourceDataDocument> 
      */
-    internal class func userDataExportsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsIdGet]? = nil) -> RequestBuilder<UserDataExportsSingleResourceDataDocument> {
+    internal class func userDataExportsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<UserDataExportsSingleResourceDataDocument> {
         var localVariablePath = "/userDataExports/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -142,13 +128,14 @@ internal class UserDataExportsAPI {
      
      - parameter id: (path)  
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: UserDataExportsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument {
+    internal class func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument {
         do {
-            return try await userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -164,10 +151,11 @@ internal class UserDataExportsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path)  
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<UserDataExportsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserDataExportsOwnersMultiRelationshipDataDocument> {
+    internal class func userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserDataExportsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/userDataExports/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -178,6 +166,7 @@ internal class UserDataExportsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

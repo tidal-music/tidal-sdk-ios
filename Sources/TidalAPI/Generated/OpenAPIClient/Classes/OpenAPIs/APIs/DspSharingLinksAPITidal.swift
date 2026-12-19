@@ -32,26 +32,13 @@ public enum DspSharingLinksAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_dspSharingLinksGet: String, CaseIterable {
-		case subject = "subject"
-
-		func toDspSharingLinksAPIEnum() -> DspSharingLinksAPI.IncludeLinkage_dspSharingLinksGet {
-			switch self {
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple dspSharingLinks.
      
      - returns: DspSharingLinksMultiResourceDataDocument
      */
-	public static func dspSharingLinksGet(filterSubjectId: [String]? = nil, filterSubjectType: [DspSharingLinksAPITidal.FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [DspSharingLinksAPITidal.IncludeLinkage_dspSharingLinksGet]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksMultiResourceDataDocument {
+	public static func dspSharingLinksGet(filterSubjectId: [String]? = nil, filterSubjectType: [DspSharingLinksAPITidal.FilterSubjectType_dspSharingLinksGet]? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			DspSharingLinksAPI.dspSharingLinksGetWithRequestBuilder(filterSubjectId: filterSubjectId, filterSubjectType: filterSubjectType?.compactMap { $0.toDspSharingLinksAPIEnum() }, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage?.compactMap { $0.toDspSharingLinksAPIEnum() }, replaceMedia: replaceMedia)
+			DspSharingLinksAPI.dspSharingLinksGetWithRequestBuilder(filterSubjectId: filterSubjectId, filterSubjectType: filterSubjectType?.compactMap { $0.toDspSharingLinksAPIEnum() }, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -61,9 +48,9 @@ public enum DspSharingLinksAPITidal {
      
      - returns: DspSharingLinksSubjectSingleRelationshipDataDocument
      */
-	public static func dspSharingLinksIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksSubjectSingleRelationshipDataDocument {
+	public static func dspSharingLinksIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> DspSharingLinksSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			DspSharingLinksAPI.dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			DspSharingLinksAPI.dspSharingLinksIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 }

@@ -15,28 +15,13 @@ public enum StudioHomeMerchTilesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_studioHomeMerchTilesIdGet: String, CaseIterable {
-		case items = "items"
-		case squareconnection = "squareConnection"
-
-		func toStudioHomeMerchTilesAPIEnum() -> StudioHomeMerchTilesAPI.IncludeLinkage_studioHomeMerchTilesIdGet {
-			switch self {
-			case .items: return .items
-			case .squareconnection: return .squareconnection
-			}
-		}
-	}
-
-	/**
      Get single studioHomeMerchTile.
      
      - returns: StudioHomeMerchTilesSingleResourceDataDocument
      */
-	public static func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [StudioHomeMerchTilesAPITidal.IncludeLinkage_studioHomeMerchTilesIdGet]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument {
+	public static func studioHomeMerchTilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toStudioHomeMerchTilesAPIEnum() })
+			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -46,9 +31,9 @@ public enum StudioHomeMerchTilesAPITidal {
      
      - returns: StudioHomeMerchTilesItemsMultiRelationshipDataDocument
      */
-	public static func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument {
+	public static func studioHomeMerchTilesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StudioHomeMerchTilesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -58,9 +43,9 @@ public enum StudioHomeMerchTilesAPITidal {
      
      - returns: StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument
      */
-	public static func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument {
+	public static func studioHomeMerchTilesIdRelationshipsSquareConnectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StudioHomeMerchTilesSquareConnectionSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: id, include: include)
+			StudioHomeMerchTilesAPI.studioHomeMerchTilesIdRelationshipsSquareConnectionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 }

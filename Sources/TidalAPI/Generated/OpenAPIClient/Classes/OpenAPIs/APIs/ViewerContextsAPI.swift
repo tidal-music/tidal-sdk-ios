@@ -13,26 +13,16 @@ import AnyCodable
 internal class ViewerContextsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_viewerContextsGet: String, CaseIterable {
-        case comments = "comments"
-        case reactions = "reactions"
-        case subject = "subject"
-        case viewer = "viewer"
-    }
-
-    /**
      Get multiple viewerContexts.
      
      - parameter filterSubject: (query) Original subjects to look up. Also accepts &#x60;folders:me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: ViewerContextsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsGet]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsMultiResourceDataDocument {
+    internal class func viewerContextsGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsMultiResourceDataDocument {
         do {
             return try await viewerContextsGetWithRequestBuilder(filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -50,11 +40,11 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterSubject: (query) Original subjects to look up. Also accepts &#x60;folders:me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: RequestBuilder<ViewerContextsMultiResourceDataDocument> 
      */
-    internal class func viewerContextsGetWithRequestBuilder(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsMultiResourceDataDocument> {
+    internal class func viewerContextsGetWithRequestBuilder(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsMultiResourceDataDocument> {
         let localVariablePath = "/viewerContexts"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -79,26 +69,16 @@ internal class ViewerContextsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_viewerContextsIdGet: String, CaseIterable {
-        case comments = "comments"
-        case reactions = "reactions"
-        case subject = "subject"
-        case viewer = "viewer"
-    }
-
-    /**
      Get single viewerContext.
      
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: ViewerContextsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSingleResourceDataDocument {
+    internal class func viewerContextsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSingleResourceDataDocument {
         do {
             return try await viewerContextsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -116,11 +96,11 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: comments, reactions, subject, viewer (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: comments, reactions, subject, viewer (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: RequestBuilder<ViewerContextsSingleResourceDataDocument> 
      */
-    internal class func viewerContextsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_viewerContextsIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsSingleResourceDataDocument> {
+    internal class func viewerContextsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsSingleResourceDataDocument> {
         var localVariablePath = "/viewerContexts/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -151,14 +131,15 @@ internal class ViewerContextsAPI {
      
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: comments (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included comments resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: ViewerContextsCommentsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsIdRelationshipsCommentsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsCommentsMultiRelationshipDataDocument {
+    internal class func viewerContextsIdRelationshipsCommentsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsCommentsMultiRelationshipDataDocument {
         do {
-            return try await viewerContextsIdRelationshipsCommentsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await viewerContextsIdRelationshipsCommentsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -174,11 +155,12 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: comments (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included comments resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: comments.author.albums (optional)
      - returns: RequestBuilder<ViewerContextsCommentsMultiRelationshipDataDocument> 
      */
-    internal class func viewerContextsIdRelationshipsCommentsGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsCommentsMultiRelationshipDataDocument> {
+    internal class func viewerContextsIdRelationshipsCommentsGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsCommentsMultiRelationshipDataDocument> {
         var localVariablePath = "/viewerContexts/{id}/relationships/comments"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -189,6 +171,7 @@ internal class ViewerContextsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
@@ -209,14 +192,15 @@ internal class ViewerContextsAPI {
      
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: reactions (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactions resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactions.author.albums (optional)
      - returns: ViewerContextsReactionsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsIdRelationshipsReactionsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsReactionsMultiRelationshipDataDocument {
+    internal class func viewerContextsIdRelationshipsReactionsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsReactionsMultiRelationshipDataDocument {
         do {
-            return try await viewerContextsIdRelationshipsReactionsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await viewerContextsIdRelationshipsReactionsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -232,11 +216,12 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: reactions (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactions resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactions.author.albums (optional)
      - returns: RequestBuilder<ViewerContextsReactionsMultiRelationshipDataDocument> 
      */
-    internal class func viewerContextsIdRelationshipsReactionsGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsReactionsMultiRelationshipDataDocument> {
+    internal class func viewerContextsIdRelationshipsReactionsGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsReactionsMultiRelationshipDataDocument> {
         var localVariablePath = "/viewerContexts/{id}/relationships/reactions"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -247,6 +232,7 @@ internal class ViewerContextsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
@@ -267,13 +253,14 @@ internal class ViewerContextsAPI {
      
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: ViewerContextsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSubjectSingleRelationshipDataDocument {
+    internal class func viewerContextsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsSubjectSingleRelationshipDataDocument {
         do {
-            return try await viewerContextsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await viewerContextsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -289,10 +276,11 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<ViewerContextsSubjectSingleRelationshipDataDocument> 
      */
-    internal class func viewerContextsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsSubjectSingleRelationshipDataDocument> {
+    internal class func viewerContextsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/viewerContexts/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -303,6 +291,7 @@ internal class ViewerContextsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -322,13 +311,14 @@ internal class ViewerContextsAPI {
      
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: viewer (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included viewer resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: viewer.artist.albums (optional)
      - returns: ViewerContextsViewerSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func viewerContextsIdRelationshipsViewerGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsViewerSingleRelationshipDataDocument {
+    internal class func viewerContextsIdRelationshipsViewerGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ViewerContextsViewerSingleRelationshipDataDocument {
         do {
-            return try await viewerContextsIdRelationshipsViewerGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await viewerContextsIdRelationshipsViewerGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -344,10 +334,11 @@ internal class ViewerContextsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque identifier of one authenticated viewer and original subject pair 
      - parameter include: (query) Include related resources. Available relationships: viewer (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included viewer resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: viewer.artist.albums (optional)
      - returns: RequestBuilder<ViewerContextsViewerSingleRelationshipDataDocument> 
      */
-    internal class func viewerContextsIdRelationshipsViewerGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsViewerSingleRelationshipDataDocument> {
+    internal class func viewerContextsIdRelationshipsViewerGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ViewerContextsViewerSingleRelationshipDataDocument> {
         var localVariablePath = "/viewerContexts/{id}/relationships/viewer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -358,6 +349,7 @@ internal class ViewerContextsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

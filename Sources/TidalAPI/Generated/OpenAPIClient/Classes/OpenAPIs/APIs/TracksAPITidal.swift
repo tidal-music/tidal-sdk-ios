@@ -15,53 +15,6 @@ public enum TracksAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_tracksGet: String, CaseIterable {
-		case albums = "albums"
-		case artists = "artists"
-		case credits = "credits"
-		case download = "download"
-		case genres = "genres"
-		case lyrics = "lyrics"
-		case metadatastatus = "metadataStatus"
-		case owners = "owners"
-		case priceconfig = "priceConfig"
-		case providers = "providers"
-		case radio = "radio"
-		case replacement = "replacement"
-		case shares = "shares"
-		case similartracks = "similarTracks"
-		case sourcefile = "sourceFile"
-		case suggestedtracks = "suggestedTracks"
-		case trackstatistics = "trackStatistics"
-		case usagerules = "usageRules"
-
-		func toTracksAPIEnum() -> TracksAPI.IncludeLinkage_tracksGet {
-			switch self {
-			case .albums: return .albums
-			case .artists: return .artists
-			case .credits: return .credits
-			case .download: return .download
-			case .genres: return .genres
-			case .lyrics: return .lyrics
-			case .metadatastatus: return .metadatastatus
-			case .owners: return .owners
-			case .priceconfig: return .priceconfig
-			case .providers: return .providers
-			case .radio: return .radio
-			case .replacement: return .replacement
-			case .shares: return .shares
-			case .similartracks: return .similartracks
-			case .sourcefile: return .sourcefile
-			case .suggestedtracks: return .suggestedtracks
-			case .trackstatistics: return .trackstatistics
-			case .usagerules: return .usagerules
-			}
-		}
-	}
-
-	/**
 	 * enum for parameter sort
 	 */
 	public enum Sort_tracksGet: String, CaseIterable {
@@ -85,9 +38,9 @@ public enum TracksAPITidal {
      
      - returns: TracksMultiResourceDataDocument
      */
-	public static func tracksGet(countryCode: String? = nil, filterId: [String]? = nil, filterIsrc: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [TracksAPITidal.IncludeLinkage_tracksGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil, sort: [TracksAPITidal.Sort_tracksGet]? = nil) async throws -> TracksMultiResourceDataDocument {
+	public static func tracksGet(countryCode: String? = nil, filterId: [String]? = nil, filterIsrc: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil, sort: [TracksAPITidal.Sort_tracksGet]? = nil) async throws -> TracksMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksGetWithRequestBuilder(countryCode: countryCode, filterId: filterId, filterIsrc: filterIsrc, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toTracksAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode, sort: sort?.compactMap { $0.toTracksAPIEnum() })
+			TracksAPI.tracksGetWithRequestBuilder(countryCode: countryCode, filterId: filterId, filterIsrc: filterIsrc, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode, sort: sort?.compactMap { $0.toTracksAPIEnum() })
 		}
 	}
 
@@ -105,60 +58,13 @@ public enum TracksAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_tracksIdGet: String, CaseIterable {
-		case albums = "albums"
-		case artists = "artists"
-		case credits = "credits"
-		case download = "download"
-		case genres = "genres"
-		case lyrics = "lyrics"
-		case metadatastatus = "metadataStatus"
-		case owners = "owners"
-		case priceconfig = "priceConfig"
-		case providers = "providers"
-		case radio = "radio"
-		case replacement = "replacement"
-		case shares = "shares"
-		case similartracks = "similarTracks"
-		case sourcefile = "sourceFile"
-		case suggestedtracks = "suggestedTracks"
-		case trackstatistics = "trackStatistics"
-		case usagerules = "usageRules"
-
-		func toTracksAPIEnum() -> TracksAPI.IncludeLinkage_tracksIdGet {
-			switch self {
-			case .albums: return .albums
-			case .artists: return .artists
-			case .credits: return .credits
-			case .download: return .download
-			case .genres: return .genres
-			case .lyrics: return .lyrics
-			case .metadatastatus: return .metadatastatus
-			case .owners: return .owners
-			case .priceconfig: return .priceconfig
-			case .providers: return .providers
-			case .radio: return .radio
-			case .replacement: return .replacement
-			case .shares: return .shares
-			case .similartracks: return .similartracks
-			case .sourcefile: return .sourcefile
-			case .suggestedtracks: return .suggestedtracks
-			case .trackstatistics: return .trackstatistics
-			case .usagerules: return .usagerules
-			}
-		}
-	}
-
-	/**
      Get single track.
      
      - returns: TracksSingleResourceDataDocument
      */
-	public static func tracksIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [TracksAPITidal.IncludeLinkage_tracksIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSingleResourceDataDocument {
+	public static func tracksIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toTracksAPIEnum() }, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -180,9 +86,9 @@ public enum TracksAPITidal {
      
      - returns: TracksAlbumsMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksAlbumsMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksAlbumsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -204,9 +110,9 @@ public enum TracksAPITidal {
      
      - returns: TracksArtistsMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksArtistsMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -228,9 +134,9 @@ public enum TracksAPITidal {
      
      - returns: TracksCreditsMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsCreditsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksCreditsMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsCreditsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksCreditsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsCreditsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsCreditsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -240,9 +146,9 @@ public enum TracksAPITidal {
      
      - returns: TracksDownloadSingleRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsDownloadGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TracksDownloadSingleRelationshipDataDocument {
+	public static func tracksIdRelationshipsDownloadGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, shareCode: String? = nil) async throws -> TracksDownloadSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsDownloadGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsDownloadGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, shareCode: shareCode)
 		}
 	}
 
@@ -264,9 +170,9 @@ public enum TracksAPITidal {
      
      - returns: TracksLyricsMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsLyricsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksLyricsMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsLyricsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksLyricsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsLyricsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsLyricsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -288,9 +194,9 @@ public enum TracksAPITidal {
      
      - returns: TracksOwnersMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TracksOwnersMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TracksOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
 		}
 	}
 
@@ -324,9 +230,9 @@ public enum TracksAPITidal {
      
      - returns: TracksRadioMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsRadioGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksRadioMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsRadioGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksRadioMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsRadioGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsRadioGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -336,9 +242,9 @@ public enum TracksAPITidal {
      
      - returns: TracksReplacementSingleRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsReplacementGet(id: String, countryCode: String? = nil, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksReplacementSingleRelationshipDataDocument {
+	public static func tracksIdRelationshipsReplacementGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksReplacementSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsReplacementGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsReplacementGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -348,9 +254,9 @@ public enum TracksAPITidal {
      
      - returns: TracksSharesMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsSharesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSharesMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsSharesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSharesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsSharesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsSharesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -360,9 +266,9 @@ public enum TracksAPITidal {
      
      - returns: TracksSimilarTracksMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsSimilarTracksGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSimilarTracksMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsSimilarTracksGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSimilarTracksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsSimilarTracksGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsSimilarTracksGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -372,9 +278,9 @@ public enum TracksAPITidal {
      
      - returns: TracksSourceFileSingleRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument {
+	public static func tracksIdRelationshipsSourceFileGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSourceFileSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsSourceFileGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsSourceFileGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -384,9 +290,9 @@ public enum TracksAPITidal {
      
      - returns: TracksSuggestedTracksMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsSuggestedTracksGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSuggestedTracksMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsSuggestedTracksGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksSuggestedTracksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsSuggestedTracksGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsSuggestedTracksGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -396,9 +302,9 @@ public enum TracksAPITidal {
      
      - returns: TracksTrackStatisticsSingleRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsTrackStatisticsGet(id: String, include: [String]? = nil, shareCode: String? = nil) async throws -> TracksTrackStatisticsSingleRelationshipDataDocument {
+	public static func tracksIdRelationshipsTrackStatisticsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, shareCode: String? = nil) async throws -> TracksTrackStatisticsSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsTrackStatisticsGetWithRequestBuilder(id: id, include: include, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsTrackStatisticsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, shareCode: shareCode)
 		}
 	}
 

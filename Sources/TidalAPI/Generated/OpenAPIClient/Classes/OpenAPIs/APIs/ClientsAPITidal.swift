@@ -15,28 +15,13 @@ public enum ClientsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_clientsGet: String, CaseIterable {
-		case certificates = "certificates"
-		case owners = "owners"
-
-		func toClientsAPIEnum() -> ClientsAPI.IncludeLinkage_clientsGet {
-			switch self {
-			case .certificates: return .certificates
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get multiple clients.
      
      - returns: ClientsMultiResourceDataDocument
      */
-	public static func clientsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [ClientsAPITidal.IncludeLinkage_clientsGet]? = nil) async throws -> ClientsMultiResourceDataDocument {
+	public static func clientsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientsAPI.clientsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toClientsAPIEnum() })
+			ClientsAPI.clientsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -54,28 +39,13 @@ public enum ClientsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_clientsIdGet: String, CaseIterable {
-		case certificates = "certificates"
-		case owners = "owners"
-
-		func toClientsAPIEnum() -> ClientsAPI.IncludeLinkage_clientsIdGet {
-			switch self {
-			case .certificates: return .certificates
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single client.
      
      - returns: ClientsSingleResourceDataDocument
      */
-	public static func clientsIdGet(id: String, include: [String]? = nil, includeLinkage: [ClientsAPITidal.IncludeLinkage_clientsIdGet]? = nil) async throws -> ClientsSingleResourceDataDocument {
+	public static func clientsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientsAPI.clientsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toClientsAPIEnum() })
+			ClientsAPI.clientsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -97,9 +67,9 @@ public enum ClientsAPITidal {
      
      - returns: ClientsCertificatesMultiRelationshipDataDocument
      */
-	public static func clientsIdRelationshipsCertificatesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsCertificatesMultiRelationshipDataDocument {
+	public static func clientsIdRelationshipsCertificatesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsCertificatesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientsAPI.clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ClientsAPI.clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -109,9 +79,9 @@ public enum ClientsAPITidal {
      
      - returns: ClientsOwnersMultiRelationshipDataDocument
      */
-	public static func clientsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsOwnersMultiRelationshipDataDocument {
+	public static func clientsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientsAPI.clientsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ClientsAPI.clientsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

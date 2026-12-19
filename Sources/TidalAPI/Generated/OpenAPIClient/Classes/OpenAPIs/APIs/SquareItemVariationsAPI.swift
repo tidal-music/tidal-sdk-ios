@@ -109,23 +109,15 @@ internal class SquareItemVariationsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_squareItemVariationsIdGet: String, CaseIterable {
-        case artworks = "artworks"
-        case owners = "owners"
-    }
-
-    /**
      Get single squareItemVariation.
      
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: artworks, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, owners (optional)
      - returns: SquareItemVariationsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemVariationsIdGet]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument {
+    internal class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument {
         do {
             return try await squareItemVariationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -143,10 +135,10 @@ internal class SquareItemVariationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: artworks, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: artworks, owners (optional)
      - returns: RequestBuilder<SquareItemVariationsSingleResourceDataDocument> 
      */
-    internal class func squareItemVariationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemVariationsIdGet]? = nil) -> RequestBuilder<SquareItemVariationsSingleResourceDataDocument> {
+    internal class func squareItemVariationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<SquareItemVariationsSingleResourceDataDocument> {
         var localVariablePath = "/squareItemVariations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -228,13 +220,14 @@ internal class SquareItemVariationsAPI {
      
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: artworks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artworks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: SquareItemVariationsArtworksMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument {
+    internal class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument {
         do {
-            return try await squareItemVariationsIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await squareItemVariationsIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -250,10 +243,11 @@ internal class SquareItemVariationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: artworks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artworks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<SquareItemVariationsArtworksMultiRelationshipDataDocument> 
      */
-    internal class func squareItemVariationsIdRelationshipsArtworksGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareItemVariationsArtworksMultiRelationshipDataDocument> {
+    internal class func squareItemVariationsIdRelationshipsArtworksGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareItemVariationsArtworksMultiRelationshipDataDocument> {
         var localVariablePath = "/squareItemVariations/{id}/relationships/artworks"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -264,6 +258,7 @@ internal class SquareItemVariationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -335,13 +330,14 @@ internal class SquareItemVariationsAPI {
      
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: SquareItemVariationsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument {
+    internal class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument {
         do {
-            return try await squareItemVariationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await squareItemVariationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -357,10 +353,11 @@ internal class SquareItemVariationsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square variation id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<SquareItemVariationsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func squareItemVariationsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareItemVariationsOwnersMultiRelationshipDataDocument> {
+    internal class func squareItemVariationsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareItemVariationsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/squareItemVariations/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -371,6 +368,7 @@ internal class SquareItemVariationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

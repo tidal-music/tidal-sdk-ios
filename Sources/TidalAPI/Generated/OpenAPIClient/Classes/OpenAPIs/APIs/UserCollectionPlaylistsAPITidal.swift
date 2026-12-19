@@ -15,28 +15,13 @@ public enum UserCollectionPlaylistsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userCollectionPlaylistsIdGet: String, CaseIterable {
-		case items = "items"
-		case owners = "owners"
-
-		func toUserCollectionPlaylistsAPIEnum() -> UserCollectionPlaylistsAPI.IncludeLinkage_userCollectionPlaylistsIdGet {
-			switch self {
-			case .items: return .items
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single userCollectionPlaylist.
      
      - returns: UserCollectionPlaylistsSingleResourceDataDocument
      */
-	public static func userCollectionPlaylistsIdGet(id: String, include: [String]? = nil, includeLinkage: [UserCollectionPlaylistsAPITidal.IncludeLinkage_userCollectionPlaylistsIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionPlaylistsSingleResourceDataDocument {
+	public static func userCollectionPlaylistsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionPlaylistsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserCollectionPlaylistsAPIEnum() }, locale: locale, replaceMedia: replaceMedia)
+			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -96,9 +81,9 @@ public enum UserCollectionPlaylistsAPITidal {
      
      - returns: UserCollectionPlaylistsItemsMultiRelationshipDataDocument
      */
-	public static func userCollectionPlaylistsIdRelationshipsItemsGet(id: String, collectionView: UserCollectionPlaylistsAPITidal.CollectionView_userCollectionPlaylistsIdRelationshipsItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionPlaylistsAPITidal.Sort_userCollectionPlaylistsIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionPlaylistsItemsMultiRelationshipDataDocument {
+	public static func userCollectionPlaylistsIdRelationshipsItemsGet(id: String, collectionView: UserCollectionPlaylistsAPITidal.CollectionView_userCollectionPlaylistsIdRelationshipsItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionPlaylistsAPITidal.Sort_userCollectionPlaylistsIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionPlaylistsItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdRelationshipsItemsGetWithRequestBuilder(id: id, collectionView: collectionView?.toUserCollectionPlaylistsAPIEnum(), filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionPlaylistsAPIEnum() })
+			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdRelationshipsItemsGetWithRequestBuilder(id: id, collectionView: collectionView?.toUserCollectionPlaylistsAPIEnum(), filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionPlaylistsAPIEnum() })
 		}
 	}
 
@@ -120,9 +105,9 @@ public enum UserCollectionPlaylistsAPITidal {
      
      - returns: UserCollectionPlaylistsOwnersMultiRelationshipDataDocument
      */
-	public static func userCollectionPlaylistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionPlaylistsOwnersMultiRelationshipDataDocument {
+	public static func userCollectionPlaylistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionPlaylistsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			UserCollectionPlaylistsAPI.userCollectionPlaylistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 }

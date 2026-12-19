@@ -13,25 +13,16 @@ import AnyCodable
 internal class UserCollectionFoldersAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userCollectionFoldersGet: String, CaseIterable {
-        case items = "items"
-        case owners = "owners"
-        case usercollection = "userCollection"
-    }
-
-    /**
      Get multiple userCollectionFolders.
      
      - parameter filterId: (query) Folder Id (e.g. &#x60;CBMHXUOuJZgroV2kWpeVLL1I7xdgvF6ocDEGCXov8SZq3WVhrOcOq5pjnGawKX&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: items, owners, userCollection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners, userCollection (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - returns: UserCollectionFoldersMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionFoldersGet(filterId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionFoldersGet]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersMultiResourceDataDocument {
+    internal class func userCollectionFoldersGet(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersMultiResourceDataDocument {
         do {
             return try await userCollectionFoldersGetWithRequestBuilder(filterId: filterId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -49,11 +40,11 @@ internal class UserCollectionFoldersAPI {
        - name: Authorization_Code_PKCE
      - parameter filterId: (query) Folder Id (e.g. &#x60;CBMHXUOuJZgroV2kWpeVLL1I7xdgvF6ocDEGCXov8SZq3WVhrOcOq5pjnGawKX&#x60;) 
      - parameter include: (query) Include related resources. Available relationships: items, owners, userCollection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners, userCollection (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - returns: RequestBuilder<UserCollectionFoldersMultiResourceDataDocument> 
      */
-    internal class func userCollectionFoldersGetWithRequestBuilder(filterId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionFoldersGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersMultiResourceDataDocument> {
+    internal class func userCollectionFoldersGetWithRequestBuilder(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersMultiResourceDataDocument> {
         let localVariablePath = "/userCollectionFolders"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -127,25 +118,16 @@ internal class UserCollectionFoldersAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userCollectionFoldersIdGet: String, CaseIterable {
-        case items = "items"
-        case owners = "owners"
-        case usercollection = "userCollection"
-    }
-
-    /**
      Get single userCollectionFolder.
      
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: items, owners, userCollection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners, userCollection (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - returns: UserCollectionFoldersSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionFoldersIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionFoldersIdGet]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersSingleResourceDataDocument {
+    internal class func userCollectionFoldersIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersSingleResourceDataDocument {
         do {
             return try await userCollectionFoldersIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -163,11 +145,11 @@ internal class UserCollectionFoldersAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: items, owners, userCollection (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners, userCollection (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - returns: RequestBuilder<UserCollectionFoldersSingleResourceDataDocument> 
      */
-    internal class func userCollectionFoldersIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionFoldersIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersSingleResourceDataDocument> {
+    internal class func userCollectionFoldersIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersSingleResourceDataDocument> {
         var localVariablePath = "/userCollectionFolders/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -314,15 +296,16 @@ internal class UserCollectionFoldersAPI {
      
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: UserCollectionFoldersItemsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionFoldersIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionFoldersItemsMultiRelationshipDataDocument {
+    internal class func userCollectionFoldersIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionFoldersItemsMultiRelationshipDataDocument {
         do {
-            return try await userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
+            return try await userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -338,12 +321,13 @@ internal class UserCollectionFoldersAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items.items (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: RequestBuilder<UserCollectionFoldersItemsMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionFoldersItemsMultiRelationshipDataDocument> {
+    internal class func userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionFoldersItemsMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionFolders/{id}/relationships/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -354,6 +338,7 @@ internal class UserCollectionFoldersAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "sort": (wrappedValue: sort?.encodeToJSON(), isExplode: true),
@@ -427,13 +412,14 @@ internal class UserCollectionFoldersAPI {
      
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: UserCollectionFoldersOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionFoldersIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionFoldersOwnersMultiRelationshipDataDocument {
+    internal class func userCollectionFoldersIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionFoldersOwnersMultiRelationshipDataDocument {
         do {
-            return try await userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -449,10 +435,11 @@ internal class UserCollectionFoldersAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<UserCollectionFoldersOwnersMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionFoldersOwnersMultiRelationshipDataDocument> {
+    internal class func userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionFoldersOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionFolders/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -463,6 +450,7 @@ internal class UserCollectionFoldersAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -482,13 +470,14 @@ internal class UserCollectionFoldersAPI {
      
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: userCollection (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included userCollection resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: userCollection.items.items (optional)
      - returns: UserCollectionFoldersUserCollectionSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionFoldersIdRelationshipsUserCollectionGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersUserCollectionSingleRelationshipDataDocument {
+    internal class func userCollectionFoldersIdRelationshipsUserCollectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersUserCollectionSingleRelationshipDataDocument {
         do {
-            return try await userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -504,10 +493,11 @@ internal class UserCollectionFoldersAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Folder Id 
      - parameter include: (query) Include related resources. Available relationships: userCollection (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included userCollection resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: userCollection.items.items (optional)
      - returns: RequestBuilder<UserCollectionFoldersUserCollectionSingleRelationshipDataDocument> 
      */
-    internal class func userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersUserCollectionSingleRelationshipDataDocument> {
+    internal class func userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionFoldersUserCollectionSingleRelationshipDataDocument> {
         var localVariablePath = "/userCollectionFolders/{id}/relationships/userCollection"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -518,6 +508,7 @@ internal class UserCollectionFoldersAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

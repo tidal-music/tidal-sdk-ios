@@ -13,27 +13,17 @@ import AnyCodable
 internal class TrackSourceFilesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_trackSourceFilesIdGet: String, CaseIterable {
-        case commentsummary = "commentSummary"
-        case owners = "owners"
-        case reactionsummary = "reactionSummary"
-        case track = "track"
-    }
-
-    /**
      Get single trackSourceFile.
      
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary, owners, reactionSummary, track (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: commentSummary, owners, reactionSummary, track (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: TrackSourceFilesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_trackSourceFilesIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument {
+    internal class func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument {
         do {
             return try await trackSourceFilesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -54,12 +44,12 @@ internal class TrackSourceFilesAPI {
        - name: Client_Credentials
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary, owners, reactionSummary, track (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: commentSummary, owners, reactionSummary, track (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<TrackSourceFilesSingleResourceDataDocument> 
      */
-    internal class func trackSourceFilesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_trackSourceFilesIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesSingleResourceDataDocument> {
+    internal class func trackSourceFilesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesSingleResourceDataDocument> {
         var localVariablePath = "/trackSourceFiles/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -91,14 +81,15 @@ internal class TrackSourceFilesAPI {
      
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included commentSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: TrackSourceFilesCommentSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument {
+    internal class func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument {
         do {
-            return try await trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
+            return try await trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -114,11 +105,12 @@ internal class TrackSourceFilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: commentSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included commentSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<TrackSourceFilesCommentSummarySingleRelationshipDataDocument> 
      */
-    internal class func trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesCommentSummarySingleRelationshipDataDocument> {
+    internal class func trackSourceFilesIdRelationshipsCommentSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesCommentSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/trackSourceFiles/{id}/relationships/commentSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -129,6 +121,7 @@ internal class TrackSourceFilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "shareCode": (wrappedValue: shareCode?.encodeToJSON(), isExplode: true),
         ])
@@ -149,14 +142,15 @@ internal class TrackSourceFilesAPI {
      
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: TrackSourceFilesOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func trackSourceFilesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesOwnersMultiRelationshipDataDocument {
+    internal class func trackSourceFilesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesOwnersMultiRelationshipDataDocument {
         do {
-            return try await trackSourceFilesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode).execute().body
+            return try await trackSourceFilesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -172,11 +166,12 @@ internal class TrackSourceFilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<TrackSourceFilesOwnersMultiRelationshipDataDocument> 
      */
-    internal class func trackSourceFilesIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesOwnersMultiRelationshipDataDocument> {
+    internal class func trackSourceFilesIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/trackSourceFiles/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -187,6 +182,7 @@ internal class TrackSourceFilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "shareCode": (wrappedValue: shareCode?.encodeToJSON(), isExplode: true),
         ])
@@ -207,14 +203,15 @@ internal class TrackSourceFilesAPI {
      
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactionSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: TrackSourceFilesReactionSummarySingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument {
+    internal class func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument {
         do {
-            return try await trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
+            return try await trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -230,11 +227,12 @@ internal class TrackSourceFilesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: reactionSummary (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included reactionSummary resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<TrackSourceFilesReactionSummarySingleRelationshipDataDocument> 
      */
-    internal class func trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesReactionSummarySingleRelationshipDataDocument> {
+    internal class func trackSourceFilesIdRelationshipsReactionSummaryGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesReactionSummarySingleRelationshipDataDocument> {
         var localVariablePath = "/trackSourceFiles/{id}/relationships/reactionSummary"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -245,6 +243,7 @@ internal class TrackSourceFilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "shareCode": (wrappedValue: shareCode?.encodeToJSON(), isExplode: true),
         ])
@@ -265,14 +264,15 @@ internal class TrackSourceFilesAPI {
      
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: track (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included track resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: TrackSourceFilesTrackSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func trackSourceFilesIdRelationshipsTrackGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesTrackSingleRelationshipDataDocument {
+    internal class func trackSourceFilesIdRelationshipsTrackGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesTrackSingleRelationshipDataDocument {
         do {
-            return try await trackSourceFilesIdRelationshipsTrackGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
+            return try await trackSourceFilesIdRelationshipsTrackGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -291,11 +291,12 @@ internal class TrackSourceFilesAPI {
        - name: Client_Credentials
      - parameter id: (path) Track source file id 
      - parameter include: (query) Include related resources. Available relationships: track (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included track resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: track (optional)
      - parameter shareCode: (query) Share code used as a bearer credential for the resource. (optional)
      - returns: RequestBuilder<TrackSourceFilesTrackSingleRelationshipDataDocument> 
      */
-    internal class func trackSourceFilesIdRelationshipsTrackGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesTrackSingleRelationshipDataDocument> {
+    internal class func trackSourceFilesIdRelationshipsTrackGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) -> RequestBuilder<TrackSourceFilesTrackSingleRelationshipDataDocument> {
         var localVariablePath = "/trackSourceFiles/{id}/relationships/track"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -306,6 +307,7 @@ internal class TrackSourceFilesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "shareCode": (wrappedValue: shareCode?.encodeToJSON(), isExplode: true),
         ])
@@ -341,7 +343,7 @@ internal class TrackSourceFilesAPI {
     /**
      Create single trackSourceFile.
      - POST /trackSourceFiles
-     - Create a track source file. <p/> The response contains a upload link that must be used to upload the actual content.<p/> The headers in the upload link response must be sent doing the actual upload. 
+     - Create a track source file. <p/> The response contains an upload link that must be used to upload the actual content.<p/> The headers in the upload link response must be sent doing the actual upload. 
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE

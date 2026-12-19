@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 # **playlistGenerationsGet**
 ```swift
-    open class func playlistGenerationsGet(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument
+    open class func playlistGenerationsGet(filterPlaylistId: [String], generationView: GenerationView_playlistGenerationsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsMultiResourceDataDocument
 ```
 
 Get multiple playlistGenerations.
@@ -32,7 +32,7 @@ import OpenAPIClient
 let filterPlaylistId = ["inner_example"] // [String] | Playlist id (e.g. `550e8400-e29b-41d4-a716-446655440000`)
 let generationView = "generationView_example" // String | CURRENT selects the committed generation. LATEST selects the newest accepted attempt, regardless of status. New values may be added at any time. (optional) (default to .current)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: baseGeneration.trackPreferences (optional)
 
 // Get multiple playlistGenerations.
@@ -51,7 +51,7 @@ Name | Type | Description  | Notes
  **filterPlaylistId** | [**[String]**](String.md) | Playlist id (e.g. &#x60;550e8400-e29b-41d4-a716-446655440000&#x60;) | 
  **generationView** | **String** | CURRENT selects the committed generation. LATEST selects the newest accepted attempt, regardless of status. New values may be added at any time. | [optional] [default to .current]
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: baseGeneration, playlist, trackPreferences | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences | [optional] 
 
 ### Return type
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 # **playlistGenerationsIdGet**
 ```swift
-    open class func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_playlistGenerationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument
+    open class func playlistGenerationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsSingleResourceDataDocument
 ```
 
 Get single playlistGeneration.
@@ -85,7 +85,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Playlist generation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: baseGeneration, playlist, trackPreferences (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: baseGeneration.trackPreferences (optional)
 
 // Get single playlistGeneration.
@@ -103,7 +103,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Playlist generation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: baseGeneration, playlist, trackPreferences | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: baseGeneration, playlist, trackPreferences | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences | [optional] 
 
 ### Return type
@@ -123,7 +123,7 @@ Name | Type | Description  | Notes
 
 # **playlistGenerationsIdRelationshipsBaseGenerationGet**
 ```swift
-    open class func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument
+    open class func playlistGenerationsIdRelationshipsBaseGenerationGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsBaseGenerationSingleRelationshipDataDocument
 ```
 
 Get baseGeneration relationship (\"to-one\").
@@ -137,11 +137,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Playlist generation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: baseGeneration (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included baseGeneration resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: baseGeneration.trackPreferences (optional)
 
 // Get baseGeneration relationship (\"to-one\").
 do {
-    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsBaseGenerationGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsBaseGenerationGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -154,6 +155,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Playlist generation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: baseGeneration | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included baseGeneration resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: baseGeneration.trackPreferences | [optional] 
 
 ### Return type
@@ -173,7 +175,7 @@ Name | Type | Description  | Notes
 
 # **playlistGenerationsIdRelationshipsPlaylistGet**
 ```swift
-    open class func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument
+    open class func playlistGenerationsIdRelationshipsPlaylistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsPlaylistSingleRelationshipDataDocument
 ```
 
 Get playlist relationship (\"to-one\").
@@ -187,11 +189,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Playlist generation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: playlist (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included playlist resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: playlist.items (optional)
 
 // Get playlist relationship (\"to-one\").
 do {
-    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsPlaylistGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsPlaylistGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -204,6 +207,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Playlist generation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: playlist | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included playlist resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playlist.items | [optional] 
 
 ### Return type
@@ -273,7 +277,7 @@ Name | Type | Description  | Notes
 
 # **playlistGenerationsIdRelationshipsTrackPreferencesGet**
 ```swift
-    open class func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument
+    open class func playlistGenerationsIdRelationshipsTrackPreferencesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistGenerationsTrackPreferencesMultiRelationshipDataDocument
 ```
 
 Get trackPreferences relationship (\"to-many\").
@@ -287,12 +291,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Playlist generation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: trackPreferences (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included trackPreferences resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: trackPreferences (optional)
 
 // Get trackPreferences relationship (\"to-many\").
 do {
-    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsTrackPreferencesGet(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await PlaylistGenerationsAPI.playlistGenerationsIdRelationshipsTrackPreferencesGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -305,6 +310,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Playlist generation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: trackPreferences | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included trackPreferences resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: trackPreferences | [optional] 
 

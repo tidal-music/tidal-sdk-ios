@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **sharingSummariesGet**
 ```swift
-    open class func sharingSummariesGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_sharingSummariesGet]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesMultiResourceDataDocument
+    open class func sharingSummariesGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesMultiResourceDataDocument
 ```
 
 Get multiple sharingSummaries.
@@ -24,7 +24,7 @@ import OpenAPIClient
 
 let filterSubject = ["inner_example"] // [String] | Filter by subject. Also accepts `folders:me`.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: subject (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject (optional)
 
 // Get multiple sharingSummaries.
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterSubject** | [**[String]**](String.md) | Filter by subject. Also accepts &#x60;folders:me&#x60;. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: subject | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject | [optional] 
 
 ### Return type
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **sharingSummariesIdRelationshipsSubjectGet**
 ```swift
-    open class func sharingSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesSubjectSingleRelationshipDataDocument
+    open class func sharingSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -76,11 +76,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque sharing summary ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await SharingSummariesAPI.sharingSummariesIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await SharingSummariesAPI.sharingSummariesIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -93,6 +94,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque sharing summary ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject | [optional] 
 
 ### Return type

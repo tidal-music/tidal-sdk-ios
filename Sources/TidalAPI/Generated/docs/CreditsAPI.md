@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **creditsIdGet**
 ```swift
-    open class func creditsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_creditsIdGet]? = nil, replaceMedia: String? = nil) async throws -> CreditsSingleResourceDataDocument
+    open class func creditsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CreditsSingleResourceDataDocument
 ```
 
 Get single credit.
@@ -25,7 +25,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Credit id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artist, category (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artist, category (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: artist.albums (optional)
 
 // Get single credit.
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Credit id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artist, category | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artist, category | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums | [optional] 
 
 ### Return type
@@ -63,7 +63,7 @@ Name | Type | Description  | Notes
 
 # **creditsIdRelationshipsArtistGet**
 ```swift
-    open class func creditsIdRelationshipsArtistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CreditsArtistSingleRelationshipDataDocument
+    open class func creditsIdRelationshipsArtistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CreditsArtistSingleRelationshipDataDocument
 ```
 
 Get artist relationship (\"to-one\").
@@ -77,11 +77,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Credit id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artist (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artist resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: artist.albums (optional)
 
 // Get artist relationship (\"to-one\").
 do {
-    let response = try await CreditsAPI.creditsIdRelationshipsArtistGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CreditsAPI.creditsIdRelationshipsArtistGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -94,6 +95,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Credit id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artist | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artist resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artist.albums | [optional] 
 
 ### Return type

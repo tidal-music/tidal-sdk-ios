@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 # **trackSourceFilesIdGet**
 ```swift
-    open class func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_trackSourceFilesIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument
+    open class func trackSourceFilesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesSingleResourceDataDocument
 ```
 
 Get single trackSourceFile.
@@ -28,7 +28,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track source file id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: commentSummary, owners, reactionSummary, track (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: commentSummary, owners, reactionSummary, track (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: commentSummary.subject.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track source file id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: commentSummary, owners, reactionSummary, track | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: commentSummary, owners, reactionSummary, track | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 # **trackSourceFilesIdRelationshipsCommentSummaryGet**
 ```swift
-    open class func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument
+    open class func trackSourceFilesIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesCommentSummarySingleRelationshipDataDocument
 ```
 
 Get commentSummary relationship (\"to-one\").
@@ -82,12 +82,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track source file id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: commentSummary (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included commentSummary resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: commentSummary.subject.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get commentSummary relationship (\"to-one\").
 do {
-    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsCommentSummaryGet(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsCommentSummaryGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -100,6 +101,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track source file id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: commentSummary | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included commentSummary resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -120,7 +122,7 @@ Name | Type | Description  | Notes
 
 # **trackSourceFilesIdRelationshipsOwnersGet**
 ```swift
-    open class func trackSourceFilesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesOwnersMultiRelationshipDataDocument
+    open class func trackSourceFilesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -134,12 +136,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track source file id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode)
+    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -152,6 +155,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track source file id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -172,7 +176,7 @@ Name | Type | Description  | Notes
 
 # **trackSourceFilesIdRelationshipsReactionSummaryGet**
 ```swift
-    open class func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument
+    open class func trackSourceFilesIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesReactionSummarySingleRelationshipDataDocument
 ```
 
 Get reactionSummary relationship (\"to-one\").
@@ -186,12 +190,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track source file id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: reactionSummary (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included reactionSummary resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: reactionSummary.subject.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get reactionSummary relationship (\"to-one\").
 do {
-    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsReactionSummaryGet(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsReactionSummaryGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -204,6 +209,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track source file id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: reactionSummary | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included reactionSummary resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -224,7 +230,7 @@ Name | Type | Description  | Notes
 
 # **trackSourceFilesIdRelationshipsTrackGet**
 ```swift
-    open class func trackSourceFilesIdRelationshipsTrackGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesTrackSingleRelationshipDataDocument
+    open class func trackSourceFilesIdRelationshipsTrackGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TrackSourceFilesTrackSingleRelationshipDataDocument
 ```
 
 Get track relationship (\"to-one\").
@@ -238,12 +244,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Track source file id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: track (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included track resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get track relationship (\"to-one\").
 do {
-    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsTrackGet(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+    let response = try await TrackSourceFilesAPI.trackSourceFilesIdRelationshipsTrackGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -256,6 +263,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Track source file id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: track | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included track resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -281,7 +289,7 @@ Name | Type | Description  | Notes
 
 Create single trackSourceFile.
 
-Create a track source file. <p/> The response contains a upload link that must be used to upload the actual content.<p/> The headers in the upload link response must be sent doing the actual upload. 
+Create a track source file. <p/> The response contains an upload link that must be used to upload the actual content.<p/> The headers in the upload link response must be sent doing the actual upload. 
 
 ### Example
 ```swift

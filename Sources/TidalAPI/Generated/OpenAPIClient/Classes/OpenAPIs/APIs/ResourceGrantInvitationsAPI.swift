@@ -13,28 +13,19 @@ import AnyCodable
 internal class ResourceGrantInvitationsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_resourceGrantInvitationsGet: String, CaseIterable {
-        case owners = "owners"
-        case previewgrant = "previewGrant"
-        case subject = "subject"
-    }
-
-    /**
      Get multiple resourceGrantInvitations.
      
      - parameter filterCode: (query) Invitation code (e.g. &#x60;42179b73-6f0c-405c-b926-2fdb45363c44&#x60;) (optional)
      - parameter filterSelfAppliesTo: (query) Album, track or folder owned by the caller. Selects undeleted, unexpired invitations on the resource or its ancestors; used-up ones are included. Each keeps its own subject. Cannot be combined with other filters. Missing or non-owned resources and subjects without a live access node return no records. Ordered by expiry then ID; at most 20 invitations per page. Also accepts &#x60;folders:me&#x60;. (optional)
      - parameter filterSubject: (query) Resource the invitations offer a role on. Also accepts &#x60;folders:me&#x60;. (optional)
      - parameter include: (query) Include related resources. Available relationships: owners, previewGrant, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners, previewGrant, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: ResourceGrantInvitationsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func resourceGrantInvitationsGet(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantInvitationsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsMultiResourceDataDocument {
+    internal class func resourceGrantInvitationsGet(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsMultiResourceDataDocument {
         do {
             return try await resourceGrantInvitationsGetWithRequestBuilder(filterCode: filterCode, filterSelfAppliesTo: filterSelfAppliesTo, filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -57,12 +48,12 @@ internal class ResourceGrantInvitationsAPI {
      - parameter filterSelfAppliesTo: (query) Album, track or folder owned by the caller. Selects undeleted, unexpired invitations on the resource or its ancestors; used-up ones are included. Each keeps its own subject. Cannot be combined with other filters. Missing or non-owned resources and subjects without a live access node return no records. Ordered by expiry then ID; at most 20 invitations per page. Also accepts &#x60;folders:me&#x60;. (optional)
      - parameter filterSubject: (query) Resource the invitations offer a role on. Also accepts &#x60;folders:me&#x60;. (optional)
      - parameter include: (query) Include related resources. Available relationships: owners, previewGrant, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners, previewGrant, subject (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: RequestBuilder<ResourceGrantInvitationsMultiResourceDataDocument> 
      */
-    internal class func resourceGrantInvitationsGetWithRequestBuilder(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantInvitationsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsMultiResourceDataDocument> {
+    internal class func resourceGrantInvitationsGetWithRequestBuilder(filterCode: String? = nil, filterSelfAppliesTo: String? = nil, filterSubject: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsMultiResourceDataDocument> {
         let localVariablePath = "/resourceGrantInvitations"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -144,25 +135,16 @@ internal class ResourceGrantInvitationsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_resourceGrantInvitationsIdGet: String, CaseIterable {
-        case owners = "owners"
-        case previewgrant = "previewGrant"
-        case subject = "subject"
-    }
-
-    /**
      Get single resourceGrantInvitation.
      
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: owners, previewGrant, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners, previewGrant, subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: ResourceGrantInvitationsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func resourceGrantInvitationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantInvitationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSingleResourceDataDocument {
+    internal class func resourceGrantInvitationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSingleResourceDataDocument {
         do {
             return try await resourceGrantInvitationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -183,11 +165,11 @@ internal class ResourceGrantInvitationsAPI {
        - name: Client_Credentials
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: owners, previewGrant, subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: owners, previewGrant, subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: RequestBuilder<ResourceGrantInvitationsSingleResourceDataDocument> 
      */
-    internal class func resourceGrantInvitationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_resourceGrantInvitationsIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsSingleResourceDataDocument> {
+    internal class func resourceGrantInvitationsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsSingleResourceDataDocument> {
         var localVariablePath = "/resourceGrantInvitations/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -218,13 +200,14 @@ internal class ResourceGrantInvitationsAPI {
      
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ResourceGrantInvitationsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func resourceGrantInvitationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ResourceGrantInvitationsOwnersMultiRelationshipDataDocument {
+    internal class func resourceGrantInvitationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ResourceGrantInvitationsOwnersMultiRelationshipDataDocument {
         do {
-            return try await resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -243,10 +226,11 @@ internal class ResourceGrantInvitationsAPI {
        - name: Client_Credentials
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ResourceGrantInvitationsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ResourceGrantInvitationsOwnersMultiRelationshipDataDocument> {
+    internal class func resourceGrantInvitationsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ResourceGrantInvitationsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/resourceGrantInvitations/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -257,6 +241,7 @@ internal class ResourceGrantInvitationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -276,13 +261,14 @@ internal class ResourceGrantInvitationsAPI {
      
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: previewGrant (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included previewGrant resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func resourceGrantInvitationsIdRelationshipsPreviewGrantGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument {
+    internal class func resourceGrantInvitationsIdRelationshipsPreviewGrantGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument {
         do {
-            return try await resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -301,10 +287,11 @@ internal class ResourceGrantInvitationsAPI {
        - name: Client_Credentials
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: previewGrant (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included previewGrant resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: previewGrant.subject (optional)
      - returns: RequestBuilder<ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument> 
      */
-    internal class func resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument> {
+    internal class func resourceGrantInvitationsIdRelationshipsPreviewGrantGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsPreviewGrantSingleRelationshipDataDocument> {
         var localVariablePath = "/resourceGrantInvitations/{id}/relationships/previewGrant"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -315,6 +302,7 @@ internal class ResourceGrantInvitationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -334,13 +322,14 @@ internal class ResourceGrantInvitationsAPI {
      
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: ResourceGrantInvitationsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func resourceGrantInvitationsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSubjectSingleRelationshipDataDocument {
+    internal class func resourceGrantInvitationsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ResourceGrantInvitationsSubjectSingleRelationshipDataDocument {
         do {
-            return try await resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -359,10 +348,11 @@ internal class ResourceGrantInvitationsAPI {
        - name: Client_Credentials
      - parameter id: (path) Invitation id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<ResourceGrantInvitationsSubjectSingleRelationshipDataDocument> 
      */
-    internal class func resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsSubjectSingleRelationshipDataDocument> {
+    internal class func resourceGrantInvitationsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ResourceGrantInvitationsSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/resourceGrantInvitations/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -373,6 +363,7 @@ internal class ResourceGrantInvitationsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

@@ -15,26 +15,13 @@ public enum ClientCertificatesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_clientCertificatesIdGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toClientCertificatesAPIEnum() -> ClientCertificatesAPI.IncludeLinkage_clientCertificatesIdGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single clientCertificate.
      
      - returns: ClientCertificatesSingleResourceDataDocument
      */
-	public static func clientCertificatesIdGet(id: String, include: [String]? = nil, includeLinkage: [ClientCertificatesAPITidal.IncludeLinkage_clientCertificatesIdGet]? = nil) async throws -> ClientCertificatesSingleResourceDataDocument {
+	public static func clientCertificatesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientCertificatesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientCertificatesAPI.clientCertificatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toClientCertificatesAPIEnum() })
+			ClientCertificatesAPI.clientCertificatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum ClientCertificatesAPITidal {
      
      - returns: ClientCertificatesOwnersMultiRelationshipDataDocument
      */
-	public static func clientCertificatesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientCertificatesOwnersMultiRelationshipDataDocument {
+	public static func clientCertificatesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientCertificatesOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ClientCertificatesAPI.clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ClientCertificatesAPI.clientCertificatesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

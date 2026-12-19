@@ -15,34 +15,13 @@ public enum PlayQueuesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playQueuesGet: String, CaseIterable {
-		case changeeventstream = "changeEventStream"
-		case current = "current"
-		case future = "future"
-		case owners = "owners"
-		case past = "past"
-
-		func toPlayQueuesAPIEnum() -> PlayQueuesAPI.IncludeLinkage_playQueuesGet {
-			switch self {
-			case .changeeventstream: return .changeeventstream
-			case .current: return .current
-			case .future: return .future
-			case .owners: return .owners
-			case .past: return .past
-			}
-		}
-	}
-
-	/**
      Get multiple playQueues.
      
      - returns: PlayQueuesMultiResourceDataDocument
      */
-	public static func playQueuesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [PlayQueuesAPITidal.IncludeLinkage_playQueuesGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesMultiResourceDataDocument {
+	public static func playQueuesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlayQueuesAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PlayQueuesAPI.playQueuesGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -60,34 +39,13 @@ public enum PlayQueuesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playQueuesIdGet: String, CaseIterable {
-		case changeeventstream = "changeEventStream"
-		case current = "current"
-		case future = "future"
-		case owners = "owners"
-		case past = "past"
-
-		func toPlayQueuesAPIEnum() -> PlayQueuesAPI.IncludeLinkage_playQueuesIdGet {
-			switch self {
-			case .changeeventstream: return .changeeventstream
-			case .current: return .current
-			case .future: return .future
-			case .owners: return .owners
-			case .past: return .past
-			}
-		}
-	}
-
-	/**
      Get single playQueue.
      
      - returns: PlayQueuesSingleResourceDataDocument
      */
-	public static func playQueuesIdGet(id: String, include: [String]? = nil, includeLinkage: [PlayQueuesAPITidal.IncludeLinkage_playQueuesIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesSingleResourceDataDocument {
+	public static func playQueuesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlayQueuesAPIEnum() }, replaceMedia: replaceMedia)
+			PlayQueuesAPI.playQueuesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -121,9 +79,9 @@ public enum PlayQueuesAPITidal {
      
      - returns: PlayQueuesCurrentSingleRelationshipDataDocument
      */
-	public static func playQueuesIdRelationshipsCurrentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesCurrentSingleRelationshipDataDocument {
+	public static func playQueuesIdRelationshipsCurrentGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesCurrentSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesIdRelationshipsCurrentGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			PlayQueuesAPI.playQueuesIdRelationshipsCurrentGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -157,9 +115,9 @@ public enum PlayQueuesAPITidal {
      
      - returns: PlayQueuesFutureMultiRelationshipDataDocument
      */
-	public static func playQueuesIdRelationshipsFutureGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesFutureMultiRelationshipDataDocument {
+	public static func playQueuesIdRelationshipsFutureGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesFutureMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesIdRelationshipsFutureGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PlayQueuesAPI.playQueuesIdRelationshipsFutureGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -193,9 +151,9 @@ public enum PlayQueuesAPITidal {
      
      - returns: PlayQueuesOwnersMultiRelationshipDataDocument
      */
-	public static func playQueuesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlayQueuesOwnersMultiRelationshipDataDocument {
+	public static func playQueuesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlayQueuesOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlayQueuesAPI.playQueuesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -205,9 +163,9 @@ public enum PlayQueuesAPITidal {
      
      - returns: PlayQueuesPastMultiRelationshipDataDocument
      */
-	public static func playQueuesIdRelationshipsPastGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesPastMultiRelationshipDataDocument {
+	public static func playQueuesIdRelationshipsPastGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlayQueuesPastMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlayQueuesAPI.playQueuesIdRelationshipsPastGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PlayQueuesAPI.playQueuesIdRelationshipsPastGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

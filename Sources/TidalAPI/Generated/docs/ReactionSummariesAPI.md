@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **reactionSummariesGet**
 ```swift
-    open class func reactionSummariesGet(filterSubject: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_reactionSummariesGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> ReactionSummariesMultiResourceDataDocument
+    open class func reactionSummariesGet(filterSubject: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> ReactionSummariesMultiResourceDataDocument
 ```
 
 Get multiple reactionSummaries.
@@ -25,7 +25,7 @@ import OpenAPIClient
 let filterSubject = ["inner_example"] // [String] | Subjects whose counts to return.
 let countryCode = "countryCode_example" // String | ISO 3166-1 alpha-2 country code (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: subject (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
@@ -45,7 +45,7 @@ Name | Type | Description  | Notes
  **filterSubject** | [**[String]**](String.md) | Subjects whose counts to return. | 
  **countryCode** | **String** | ISO 3166-1 alpha-2 country code | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: subject | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **reactionSummariesIdRelationshipsSubjectGet**
 ```swift
-    open class func reactionSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> ReactionSummariesSubjectSingleRelationshipDataDocument
+    open class func reactionSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> ReactionSummariesSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -80,12 +80,13 @@ import OpenAPIClient
 
 let id = "id_example" // String | Opaque identifier of one subject's current summary
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject.track (optional)
 let shareCode = "shareCode_example" // String | Share code used as a bearer credential for the resource. (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await ReactionSummariesAPI.reactionSummariesIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+    let response = try await ReactionSummariesAPI.reactionSummariesIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
     dump(response)
 } catch {
     print(error)
@@ -98,6 +99,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Opaque identifier of one subject&#39;s current summary | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track | [optional] 
  **shareCode** | **String** | Share code used as a bearer credential for the resource. | [optional] 
 

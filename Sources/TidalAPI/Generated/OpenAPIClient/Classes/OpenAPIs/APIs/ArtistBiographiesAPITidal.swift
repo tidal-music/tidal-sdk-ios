@@ -15,26 +15,13 @@ public enum ArtistBiographiesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistBiographiesIdGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toArtistBiographiesAPIEnum() -> ArtistBiographiesAPI.IncludeLinkage_artistBiographiesIdGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single artistBiographie.
      
      - returns: ArtistBiographiesSingleResourceDataDocument
      */
-	public static func artistBiographiesIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [ArtistBiographiesAPITidal.IncludeLinkage_artistBiographiesIdGet]? = nil) async throws -> ArtistBiographiesSingleResourceDataDocument {
+	public static func artistBiographiesIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtistBiographiesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistBiographiesAPI.artistBiographiesIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistBiographiesAPIEnum() })
+			ArtistBiographiesAPI.artistBiographiesIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -56,9 +43,9 @@ public enum ArtistBiographiesAPITidal {
      
      - returns: ArtistBiographiesOwnersMultiRelationshipDataDocument
      */
-	public static func artistBiographiesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistBiographiesOwnersMultiRelationshipDataDocument {
+	public static func artistBiographiesIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistBiographiesOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistBiographiesAPI.artistBiographiesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ArtistBiographiesAPI.artistBiographiesIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 }

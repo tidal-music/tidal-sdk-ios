@@ -15,107 +15,25 @@ public enum ArtistsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistsGet: String, CaseIterable {
-		case albums = "albums"
-		case bannerart = "bannerArt"
-		case biography = "biography"
-		case claimstatus = "claimStatus"
-		case followers = "followers"
-		case following = "following"
-		case logoart = "logoArt"
-		case owners = "owners"
-		case profileart = "profileArt"
-		case radio = "radio"
-		case roles = "roles"
-		case similarartists = "similarArtists"
-		case trackproviders = "trackProviders"
-		case tracks = "tracks"
-		case videos = "videos"
-
-		func toArtistsAPIEnum() -> ArtistsAPI.IncludeLinkage_artistsGet {
-			switch self {
-			case .albums: return .albums
-			case .bannerart: return .bannerart
-			case .biography: return .biography
-			case .claimstatus: return .claimstatus
-			case .followers: return .followers
-			case .following: return .following
-			case .logoart: return .logoart
-			case .owners: return .owners
-			case .profileart: return .profileart
-			case .radio: return .radio
-			case .roles: return .roles
-			case .similarartists: return .similarartists
-			case .trackproviders: return .trackproviders
-			case .tracks: return .tracks
-			case .videos: return .videos
-			}
-		}
-	}
-
-	/**
      Get multiple artists.
      
      - returns: ArtistsMultiResourceDataDocument
      */
-	public static func artistsGet(countryCode: String? = nil, filterHandle: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [ArtistsAPITidal.IncludeLinkage_artistsGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistsMultiResourceDataDocument {
+	public static func artistsGet(countryCode: String? = nil, filterHandle: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsGetWithRequestBuilder(countryCode: countryCode, filterHandle: filterHandle, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistsAPIEnum() }, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsGetWithRequestBuilder(countryCode: countryCode, filterHandle: filterHandle, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
-
-	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistsIdGet: String, CaseIterable {
-		case albums = "albums"
-		case bannerart = "bannerArt"
-		case biography = "biography"
-		case claimstatus = "claimStatus"
-		case followers = "followers"
-		case following = "following"
-		case logoart = "logoArt"
-		case owners = "owners"
-		case profileart = "profileArt"
-		case radio = "radio"
-		case roles = "roles"
-		case similarartists = "similarArtists"
-		case trackproviders = "trackProviders"
-		case tracks = "tracks"
-		case videos = "videos"
-
-		func toArtistsAPIEnum() -> ArtistsAPI.IncludeLinkage_artistsIdGet {
-			switch self {
-			case .albums: return .albums
-			case .bannerart: return .bannerart
-			case .biography: return .biography
-			case .claimstatus: return .claimstatus
-			case .followers: return .followers
-			case .following: return .following
-			case .logoart: return .logoart
-			case .owners: return .owners
-			case .profileart: return .profileart
-			case .radio: return .radio
-			case .roles: return .roles
-			case .similarartists: return .similarartists
-			case .trackproviders: return .trackproviders
-			case .tracks: return .tracks
-			case .videos: return .videos
-			}
-		}
-	}
 
 	/**
      Get single artist.
      
      - returns: ArtistsSingleResourceDataDocument
      */
-	public static func artistsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [ArtistsAPITidal.IncludeLinkage_artistsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistsSingleResourceDataDocument {
+	public static func artistsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistsAPIEnum() }, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -137,9 +55,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsAlbumsMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsAlbumsMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsAlbumsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsAlbumsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -149,9 +67,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsBannerArtMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsBannerArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsBannerArtMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsBannerArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsBannerArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsBannerArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor)
+			ArtistsAPI.artistsIdRelationshipsBannerArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -173,9 +91,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsBiographySingleRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsBiographyGet(id: String, countryCode: String? = nil, include: [String]? = nil) async throws -> ArtistsBiographySingleRelationshipDataDocument {
+	public static func artistsIdRelationshipsBiographyGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtistsBiographySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsBiographyGetWithRequestBuilder(id: id, countryCode: countryCode, include: include)
+			ArtistsAPI.artistsIdRelationshipsBiographyGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -197,9 +115,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsFollowersMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsFollowersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, viewerContext: String? = nil) async throws -> ArtistsFollowersMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsFollowersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, viewerContext: String? = nil) async throws -> ArtistsFollowersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsFollowersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, viewerContext: viewerContext)
+			ArtistsAPI.artistsIdRelationshipsFollowersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, viewerContext: viewerContext)
 		}
 	}
 
@@ -221,9 +139,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsFollowingMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsFollowingGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, viewerContext: String? = nil) async throws -> ArtistsFollowingMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsFollowingGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, viewerContext: String? = nil) async throws -> ArtistsFollowingMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsFollowingGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, viewerContext: viewerContext)
+			ArtistsAPI.artistsIdRelationshipsFollowingGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, viewerContext: viewerContext)
 		}
 	}
 
@@ -245,9 +163,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsLogoArtMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsLogoArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsLogoArtMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsLogoArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsLogoArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsLogoArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor)
+			ArtistsAPI.artistsIdRelationshipsLogoArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -269,9 +187,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsOwnersMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsOwnersMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ArtistsAPI.artistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -281,9 +199,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsProfileArtMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsProfileArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsProfileArtMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsProfileArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistsProfileArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsProfileArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor)
+			ArtistsAPI.artistsIdRelationshipsProfileArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -305,9 +223,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsRadioMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsRadioGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsRadioMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsRadioGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsRadioMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsRadioGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdRelationshipsRadioGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -329,9 +247,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsSimilarArtistsMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsSimilarArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsSimilarArtistsMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsSimilarArtistsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsSimilarArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsSimilarArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdRelationshipsSimilarArtistsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -368,9 +286,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsTracksMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsTracksGet(collapseBy: ArtistsAPITidal.CollapseBy_artistsIdRelationshipsTracksGet, id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsTracksMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsTracksGet(collapseBy: ArtistsAPITidal.CollapseBy_artistsIdRelationshipsTracksGet, id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsTracksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsTracksGetWithRequestBuilder(collapseBy: collapseBy.toArtistsAPIEnum(), id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdRelationshipsTracksGetWithRequestBuilder(collapseBy: collapseBy.toArtistsAPIEnum(), id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -380,9 +298,9 @@ public enum ArtistsAPITidal {
      
      - returns: ArtistsVideosMultiRelationshipDataDocument
      */
-	public static func artistsIdRelationshipsVideosGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsVideosMultiRelationshipDataDocument {
+	public static func artistsIdRelationshipsVideosGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistsVideosMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistsAPI.artistsIdRelationshipsVideosGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistsAPI.artistsIdRelationshipsVideosGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

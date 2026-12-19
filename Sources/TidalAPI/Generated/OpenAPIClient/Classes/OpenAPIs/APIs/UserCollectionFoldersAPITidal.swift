@@ -15,30 +15,13 @@ public enum UserCollectionFoldersAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userCollectionFoldersGet: String, CaseIterable {
-		case items = "items"
-		case owners = "owners"
-		case usercollection = "userCollection"
-
-		func toUserCollectionFoldersAPIEnum() -> UserCollectionFoldersAPI.IncludeLinkage_userCollectionFoldersGet {
-			switch self {
-			case .items: return .items
-			case .owners: return .owners
-			case .usercollection: return .usercollection
-			}
-		}
-	}
-
-	/**
      Get multiple userCollectionFolders.
      
      - returns: UserCollectionFoldersMultiResourceDataDocument
      */
-	public static func userCollectionFoldersGet(filterId: [String], include: [String]? = nil, includeLinkage: [UserCollectionFoldersAPITidal.IncludeLinkage_userCollectionFoldersGet]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersMultiResourceDataDocument {
+	public static func userCollectionFoldersGet(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionFoldersAPI.userCollectionFoldersGetWithRequestBuilder(filterId: filterId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserCollectionFoldersAPIEnum() }, replaceMedia: replaceMedia)
+			UserCollectionFoldersAPI.userCollectionFoldersGetWithRequestBuilder(filterId: filterId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -56,30 +39,13 @@ public enum UserCollectionFoldersAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userCollectionFoldersIdGet: String, CaseIterable {
-		case items = "items"
-		case owners = "owners"
-		case usercollection = "userCollection"
-
-		func toUserCollectionFoldersAPIEnum() -> UserCollectionFoldersAPI.IncludeLinkage_userCollectionFoldersIdGet {
-			switch self {
-			case .items: return .items
-			case .owners: return .owners
-			case .usercollection: return .usercollection
-			}
-		}
-	}
-
-	/**
      Get single userCollectionFolder.
      
      - returns: UserCollectionFoldersSingleResourceDataDocument
      */
-	public static func userCollectionFoldersIdGet(id: String, include: [String]? = nil, includeLinkage: [UserCollectionFoldersAPITidal.IncludeLinkage_userCollectionFoldersIdGet]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersSingleResourceDataDocument {
+	public static func userCollectionFoldersIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionFoldersAPI.userCollectionFoldersIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserCollectionFoldersAPIEnum() }, replaceMedia: replaceMedia)
+			UserCollectionFoldersAPI.userCollectionFoldersIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -136,9 +102,9 @@ public enum UserCollectionFoldersAPITidal {
      
      - returns: UserCollectionFoldersItemsMultiRelationshipDataDocument
      */
-	public static func userCollectionFoldersIdRelationshipsItemsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionFoldersAPITidal.Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionFoldersItemsMultiRelationshipDataDocument {
+	public static func userCollectionFoldersIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionFoldersAPITidal.Sort_userCollectionFoldersIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionFoldersItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionFoldersAPIEnum() })
+			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionFoldersAPIEnum() })
 		}
 	}
 
@@ -160,9 +126,9 @@ public enum UserCollectionFoldersAPITidal {
      
      - returns: UserCollectionFoldersOwnersMultiRelationshipDataDocument
      */
-	public static func userCollectionFoldersIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionFoldersOwnersMultiRelationshipDataDocument {
+	public static func userCollectionFoldersIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionFoldersOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -172,9 +138,9 @@ public enum UserCollectionFoldersAPITidal {
      
      - returns: UserCollectionFoldersUserCollectionSingleRelationshipDataDocument
      */
-	public static func userCollectionFoldersIdRelationshipsUserCollectionGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersUserCollectionSingleRelationshipDataDocument {
+	public static func userCollectionFoldersIdRelationshipsUserCollectionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserCollectionFoldersUserCollectionSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			UserCollectionFoldersAPI.userCollectionFoldersIdRelationshipsUserCollectionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

@@ -13,23 +13,15 @@ import AnyCodable
 internal class ClientsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_clientsGet: String, CaseIterable {
-        case certificates = "certificates"
-        case owners = "owners"
-    }
-
-    /**
      Get multiple clients.
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: certificates, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: certificates, owners (optional)
      - returns: ClientsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_clientsGet]? = nil) async throws -> ClientsMultiResourceDataDocument {
+    internal class func clientsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientsMultiResourceDataDocument {
         do {
             return try await clientsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -47,10 +39,10 @@ internal class ClientsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: certificates, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: certificates, owners (optional)
      - returns: RequestBuilder<ClientsMultiResourceDataDocument> 
      */
-    internal class func clientsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_clientsGet]? = nil) -> RequestBuilder<ClientsMultiResourceDataDocument> {
+    internal class func clientsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ClientsMultiResourceDataDocument> {
         let localVariablePath = "/clients"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -123,23 +115,15 @@ internal class ClientsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_clientsIdGet: String, CaseIterable {
-        case certificates = "certificates"
-        case owners = "owners"
-    }
-
-    /**
      Get single client.
      
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: certificates, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: certificates, owners (optional)
      - returns: ClientsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_clientsIdGet]? = nil) async throws -> ClientsSingleResourceDataDocument {
+    internal class func clientsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ClientsSingleResourceDataDocument {
         do {
             return try await clientsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -157,10 +141,10 @@ internal class ClientsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: certificates, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: certificates, owners (optional)
      - returns: RequestBuilder<ClientsSingleResourceDataDocument> 
      */
-    internal class func clientsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_clientsIdGet]? = nil) -> RequestBuilder<ClientsSingleResourceDataDocument> {
+    internal class func clientsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<ClientsSingleResourceDataDocument> {
         var localVariablePath = "/clients/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -242,13 +226,14 @@ internal class ClientsAPI {
      
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: certificates (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included certificates resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ClientsCertificatesMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientsIdRelationshipsCertificatesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsCertificatesMultiRelationshipDataDocument {
+    internal class func clientsIdRelationshipsCertificatesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsCertificatesMultiRelationshipDataDocument {
         do {
-            return try await clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -264,10 +249,11 @@ internal class ClientsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: certificates (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included certificates resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ClientsCertificatesMultiRelationshipDataDocument> 
      */
-    internal class func clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientsCertificatesMultiRelationshipDataDocument> {
+    internal class func clientsIdRelationshipsCertificatesGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientsCertificatesMultiRelationshipDataDocument> {
         var localVariablePath = "/clients/{id}/relationships/certificates"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -278,6 +264,7 @@ internal class ClientsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -297,13 +284,14 @@ internal class ClientsAPI {
      
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ClientsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func clientsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsOwnersMultiRelationshipDataDocument {
+    internal class func clientsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ClientsOwnersMultiRelationshipDataDocument {
         do {
-            return try await clientsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await clientsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -319,10 +307,11 @@ internal class ClientsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) OAuth client identifier 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ClientsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func clientsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientsOwnersMultiRelationshipDataDocument> {
+    internal class func clientsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ClientsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/clients/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -333,6 +322,7 @@ internal class ClientsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

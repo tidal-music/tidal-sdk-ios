@@ -42,30 +42,13 @@ public enum SquareItemsAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_squareItemsGet: String, CaseIterable {
-		case artworks = "artworks"
-		case owners = "owners"
-		case variations = "variations"
-
-		func toSquareItemsAPIEnum() -> SquareItemsAPI.IncludeLinkage_squareItemsGet {
-			switch self {
-			case .artworks: return .artworks
-			case .owners: return .owners
-			case .variations: return .variations
-			}
-		}
-	}
-
-	/**
      Get multiple squareItems.
      
      - returns: SquareItemsMultiResourceDataDocument
      */
-	public static func squareItemsGet(filterOwnersId: [String], filterOrigin: SquareItemsAPITidal.FilterOrigin_squareItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [SquareItemsAPITidal.IncludeLinkage_squareItemsGet]? = nil, pageCursor: String? = nil) async throws -> SquareItemsMultiResourceDataDocument {
+	public static func squareItemsGet(filterOwnersId: [String], filterOrigin: SquareItemsAPITidal.FilterOrigin_squareItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareItemsAPI.squareItemsGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterOrigin: filterOrigin?.toSquareItemsAPIEnum(), filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSquareItemsAPIEnum() }, pageCursor: pageCursor)
+			SquareItemsAPI.squareItemsGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterOrigin: filterOrigin?.toSquareItemsAPIEnum(), filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -83,30 +66,13 @@ public enum SquareItemsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_squareItemsIdGet: String, CaseIterable {
-		case artworks = "artworks"
-		case owners = "owners"
-		case variations = "variations"
-
-		func toSquareItemsAPIEnum() -> SquareItemsAPI.IncludeLinkage_squareItemsIdGet {
-			switch self {
-			case .artworks: return .artworks
-			case .owners: return .owners
-			case .variations: return .variations
-			}
-		}
-	}
-
-	/**
      Get single squareItem.
      
      - returns: SquareItemsSingleResourceDataDocument
      */
-	public static func squareItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [SquareItemsAPITidal.IncludeLinkage_squareItemsIdGet]? = nil) async throws -> SquareItemsSingleResourceDataDocument {
+	public static func squareItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareItemsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareItemsAPI.squareItemsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSquareItemsAPIEnum() })
+			SquareItemsAPI.squareItemsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -128,9 +94,9 @@ public enum SquareItemsAPITidal {
      
      - returns: SquareItemsArtworksMultiRelationshipDataDocument
      */
-	public static func squareItemsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsArtworksMultiRelationshipDataDocument {
+	public static func squareItemsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsArtworksMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareItemsAPI.squareItemsIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SquareItemsAPI.squareItemsIdRelationshipsArtworksGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -152,9 +118,9 @@ public enum SquareItemsAPITidal {
      
      - returns: SquareItemsOwnersMultiRelationshipDataDocument
      */
-	public static func squareItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsOwnersMultiRelationshipDataDocument {
+	public static func squareItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareItemsAPI.squareItemsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SquareItemsAPI.squareItemsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -164,9 +130,9 @@ public enum SquareItemsAPITidal {
      
      - returns: SquareItemsVariationsMultiRelationshipDataDocument
      */
-	public static func squareItemsIdRelationshipsVariationsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsVariationsMultiRelationshipDataDocument {
+	public static func squareItemsIdRelationshipsVariationsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsVariationsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareItemsAPI.squareItemsIdRelationshipsVariationsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SquareItemsAPI.squareItemsIdRelationshipsVariationsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

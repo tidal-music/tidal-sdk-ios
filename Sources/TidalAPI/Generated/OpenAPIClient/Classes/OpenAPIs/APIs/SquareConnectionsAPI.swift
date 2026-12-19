@@ -13,23 +13,15 @@ import AnyCodable
 internal class SquareConnectionsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_squareConnectionsIdGet: String, CaseIterable {
-        case selectedsite = "selectedSite"
-        case sites = "sites"
-    }
-
-    /**
      Get single squareConnection.
      
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: selectedSite, sites (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: selectedSite, sites (optional)
      - returns: SquareConnectionsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareConnectionsIdGet]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument {
+    internal class func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument {
         do {
             return try await squareConnectionsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -47,10 +39,10 @@ internal class SquareConnectionsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: selectedSite, sites (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: selectedSite, sites (optional)
      - returns: RequestBuilder<SquareConnectionsSingleResourceDataDocument> 
      */
-    internal class func squareConnectionsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareConnectionsIdGet]? = nil) -> RequestBuilder<SquareConnectionsSingleResourceDataDocument> {
+    internal class func squareConnectionsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<SquareConnectionsSingleResourceDataDocument> {
         var localVariablePath = "/squareConnections/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -80,12 +72,13 @@ internal class SquareConnectionsAPI {
      
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: selectedSite (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included selectedSite resources without related content. (optional)
      - returns: SquareConnectionsSelectedSiteSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument {
+    internal class func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument {
         do {
-            return try await squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: id, include: include).execute().body
+            return try await squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -101,9 +94,10 @@ internal class SquareConnectionsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: selectedSite (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included selectedSite resources without related content. (optional)
      - returns: RequestBuilder<SquareConnectionsSelectedSiteSingleRelationshipDataDocument> 
      */
-    internal class func squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: String, include: [String]? = nil) -> RequestBuilder<SquareConnectionsSelectedSiteSingleRelationshipDataDocument> {
+    internal class func squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<SquareConnectionsSelectedSiteSingleRelationshipDataDocument> {
         var localVariablePath = "/squareConnections/{id}/relationships/selectedSite"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -114,6 +108,7 @@ internal class SquareConnectionsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
         ])
 
         let localVariableNillableHeaders: [String: Any?] = [
@@ -184,13 +179,14 @@ internal class SquareConnectionsAPI {
      
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: sites (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included sites resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: SquareConnectionsSitesMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument {
+    internal class func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument {
         do {
-            return try await squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -206,10 +202,11 @@ internal class SquareConnectionsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: sites (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included sites resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<SquareConnectionsSitesMultiRelationshipDataDocument> 
      */
-    internal class func squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareConnectionsSitesMultiRelationshipDataDocument> {
+    internal class func squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<SquareConnectionsSitesMultiRelationshipDataDocument> {
         var localVariablePath = "/squareConnections/{id}/relationships/sites"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -220,6 +217,7 @@ internal class SquareConnectionsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

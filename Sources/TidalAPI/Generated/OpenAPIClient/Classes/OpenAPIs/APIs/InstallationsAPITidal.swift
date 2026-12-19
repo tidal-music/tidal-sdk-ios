@@ -15,55 +15,25 @@ public enum InstallationsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_installationsGet: String, CaseIterable {
-		case offlineinventory = "offlineInventory"
-		case owners = "owners"
-
-		func toInstallationsAPIEnum() -> InstallationsAPI.IncludeLinkage_installationsGet {
-			switch self {
-			case .offlineinventory: return .offlineinventory
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get multiple installations.
      
      - returns: InstallationsMultiResourceDataDocument
      */
-	public static func installationsGet(filterClientProvidedInstallationId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [InstallationsAPITidal.IncludeLinkage_installationsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsMultiResourceDataDocument {
+	public static func installationsGet(filterClientProvidedInstallationId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			InstallationsAPI.installationsGetWithRequestBuilder(filterClientProvidedInstallationId: filterClientProvidedInstallationId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toInstallationsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			InstallationsAPI.installationsGetWithRequestBuilder(filterClientProvidedInstallationId: filterClientProvidedInstallationId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
-
-	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_installationsIdGet: String, CaseIterable {
-		case offlineinventory = "offlineInventory"
-		case owners = "owners"
-
-		func toInstallationsAPIEnum() -> InstallationsAPI.IncludeLinkage_installationsIdGet {
-			switch self {
-			case .offlineinventory: return .offlineinventory
-			case .owners: return .owners
-			}
-		}
-	}
 
 	/**
      Get single installation.
      
      - returns: InstallationsSingleResourceDataDocument
      */
-	public static func installationsIdGet(id: String, include: [String]? = nil, includeLinkage: [InstallationsAPITidal.IncludeLinkage_installationsIdGet]? = nil, replaceMedia: String? = nil) async throws -> InstallationsSingleResourceDataDocument {
+	public static func installationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> InstallationsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			InstallationsAPI.installationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toInstallationsAPIEnum() }, replaceMedia: replaceMedia)
+			InstallationsAPI.installationsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -123,9 +93,9 @@ public enum InstallationsAPITidal {
      
      - returns: InstallationsOfflineInventoryMultiRelationshipDataDocument
      */
-	public static func installationsIdRelationshipsOfflineInventoryGet(filterType: [InstallationsAPITidal.FilterType_installationsIdRelationshipsOfflineInventoryGet], id: String, filterClientStorageState: [InstallationsAPITidal.FilterClientStorageState_installationsIdRelationshipsOfflineInventoryGet]? = nil, filterId: [String]? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsOfflineInventoryMultiRelationshipDataDocument {
+	public static func installationsIdRelationshipsOfflineInventoryGet(filterType: [InstallationsAPITidal.FilterType_installationsIdRelationshipsOfflineInventoryGet], id: String, filterClientStorageState: [InstallationsAPITidal.FilterClientStorageState_installationsIdRelationshipsOfflineInventoryGet]? = nil, filterId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> InstallationsOfflineInventoryMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			InstallationsAPI.installationsIdRelationshipsOfflineInventoryGetWithRequestBuilder(filterType: filterType.compactMap { $0.toInstallationsAPIEnum() }, id: id, filterClientStorageState: filterClientStorageState?.compactMap { $0.toInstallationsAPIEnum() }, filterId: filterId, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			InstallationsAPI.installationsIdRelationshipsOfflineInventoryGetWithRequestBuilder(filterType: filterType.compactMap { $0.toInstallationsAPIEnum() }, id: id, filterClientStorageState: filterClientStorageState?.compactMap { $0.toInstallationsAPIEnum() }, filterId: filterId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -147,9 +117,9 @@ public enum InstallationsAPITidal {
      
      - returns: InstallationsOwnersMultiRelationshipDataDocument
      */
-	public static func installationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> InstallationsOwnersMultiRelationshipDataDocument {
+	public static func installationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> InstallationsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			InstallationsAPI.installationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			InstallationsAPI.installationsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

@@ -15,26 +15,13 @@ public enum UserDiscoveryMixesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userDiscoveryMixesIdGet: String, CaseIterable {
-		case items = "items"
-
-		func toUserDiscoveryMixesAPIEnum() -> UserDiscoveryMixesAPI.IncludeLinkage_userDiscoveryMixesIdGet {
-			switch self {
-			case .items: return .items
-			}
-		}
-	}
-
-	/**
      Get single userDiscoveryMixe.
      
      - returns: UserDiscoveryMixesSingleResourceDataDocument
      */
-	public static func userDiscoveryMixesIdGet(id: String, include: [String]? = nil, includeLinkage: [UserDiscoveryMixesAPITidal.IncludeLinkage_userDiscoveryMixesIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserDiscoveryMixesSingleResourceDataDocument {
+	public static func userDiscoveryMixesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserDiscoveryMixesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDiscoveryMixesAPI.userDiscoveryMixesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserDiscoveryMixesAPIEnum() }, locale: locale, replaceMedia: replaceMedia)
+			UserDiscoveryMixesAPI.userDiscoveryMixesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum UserDiscoveryMixesAPITidal {
      
      - returns: UserDiscoveryMixesItemsMultiRelationshipDataDocument
      */
-	public static func userDiscoveryMixesIdRelationshipsItemsGet(id: String, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserDiscoveryMixesItemsMultiRelationshipDataDocument {
+	public static func userDiscoveryMixesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserDiscoveryMixesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDiscoveryMixesAPI.userDiscoveryMixesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserDiscoveryMixesAPI.userDiscoveryMixesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 }

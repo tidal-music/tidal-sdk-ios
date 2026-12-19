@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **squareConnectionsIdGet**
 ```swift
-    open class func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareConnectionsIdGet]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument
+    open class func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument
 ```
 
 Get single squareConnection.
@@ -27,7 +27,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square connection id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: selectedSite, sites (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: selectedSite, sites (optional)
 
 // Get single squareConnection.
 do {
@@ -44,7 +44,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: selectedSite, sites | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: selectedSite, sites | [optional] 
 
 ### Return type
 
@@ -63,7 +63,7 @@ Name | Type | Description  | Notes
 
 # **squareConnectionsIdRelationshipsSelectedSiteGet**
 ```swift
-    open class func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument
+    open class func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument
 ```
 
 Get selectedSite relationship (\"to-one\").
@@ -77,10 +77,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square connection id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: selectedSite (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included selectedSite resources without related content. (optional)
 
 // Get selectedSite relationship (\"to-one\").
 do {
-    let response = try await SquareConnectionsAPI.squareConnectionsIdRelationshipsSelectedSiteGet(id: id, include: include)
+    let response = try await SquareConnectionsAPI.squareConnectionsIdRelationshipsSelectedSiteGet(id: id, include: include, includeLinkage: includeLinkage)
     dump(response)
 } catch {
     print(error)
@@ -93,6 +94,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: selectedSite | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included selectedSite resources without related content. | [optional] 
 
 ### Return type
 
@@ -161,7 +163,7 @@ Name | Type | Description  | Notes
 
 # **squareConnectionsIdRelationshipsSitesGet**
 ```swift
-    open class func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument
+    open class func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument
 ```
 
 Get sites relationship (\"to-many\").
@@ -175,11 +177,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square connection id. Use `me` for the authenticated user's resource
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: sites (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included sites resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get sites relationship (\"to-many\").
 do {
-    let response = try await SquareConnectionsAPI.squareConnectionsIdRelationshipsSitesGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareConnectionsAPI.squareConnectionsIdRelationshipsSitesGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -192,6 +195,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square connection id. Use &#x60;me&#x60; for the authenticated user&#39;s resource | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: sites | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included sites resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

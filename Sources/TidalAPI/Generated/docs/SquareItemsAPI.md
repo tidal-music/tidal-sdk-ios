@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
 
 # **squareItemsGet**
 ```swift
-    open class func squareItemsGet(filterOwnersId: [String], filterOrigin: FilterOrigin_squareItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemsGet]? = nil, pageCursor: String? = nil) async throws -> SquareItemsMultiResourceDataDocument
+    open class func squareItemsGet(filterOwnersId: [String], filterOrigin: FilterOrigin_squareItemsGet? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsMultiResourceDataDocument
 ```
 
 Get multiple squareItems.
@@ -82,7 +82,7 @@ let filterOwnersId = ["inner_example"] // [String] | User id. Also accepts `me`.
 let filterOrigin = "filterOrigin_example" // String | Only items with this origin (e.g. `TIDAL`) (optional)
 let filterSelfMatchesQuery = "filterSelfMatchesQuery_example" // String | Word-prefix match on item titles, descriptions and abbreviations, and on variation names, SKUs and UPCs (e.g. `tee`) (optional)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, owners, variations (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, owners, variations (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get multiple squareItems.
@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
  **filterOrigin** | **String** | Only items with this origin (e.g. &#x60;TIDAL&#x60;) | [optional] 
  **filterSelfMatchesQuery** | **String** | Word-prefix match on item titles, descriptions and abbreviations, and on variation names, SKUs and UPCs (e.g. &#x60;tee&#x60;) | [optional] 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, owners, variations | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, owners, variations | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -170,7 +170,7 @@ Name | Type | Description  | Notes
 
 # **squareItemsIdGet**
 ```swift
-    open class func squareItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemsIdGet]? = nil) async throws -> SquareItemsSingleResourceDataDocument
+    open class func squareItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareItemsSingleResourceDataDocument
 ```
 
 Get single squareItem.
@@ -184,7 +184,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square item id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, owners, variations (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, owners, variations (optional)
 
 // Get single squareItem.
 do {
@@ -201,7 +201,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square item id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, owners, variations | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, owners, variations | [optional] 
 
 ### Return type
 
@@ -270,7 +270,7 @@ Name | Type | Description  | Notes
 
 # **squareItemsIdRelationshipsArtworksGet**
 ```swift
-    open class func squareItemsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsArtworksMultiRelationshipDataDocument
+    open class func squareItemsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsArtworksMultiRelationshipDataDocument
 ```
 
 Get artworks relationship (\"to-many\").
@@ -284,11 +284,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square item id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artworks resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get artworks relationship (\"to-many\").
 do {
-    let response = try await SquareItemsAPI.squareItemsIdRelationshipsArtworksGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemsAPI.squareItemsIdRelationshipsArtworksGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -301,6 +302,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square item id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artworks resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -370,7 +372,7 @@ Name | Type | Description  | Notes
 
 # **squareItemsIdRelationshipsOwnersGet**
 ```swift
-    open class func squareItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsOwnersMultiRelationshipDataDocument
+    open class func squareItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -384,11 +386,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square item id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await SquareItemsAPI.squareItemsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemsAPI.squareItemsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -401,6 +404,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square item id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -420,7 +424,7 @@ Name | Type | Description  | Notes
 
 # **squareItemsIdRelationshipsVariationsGet**
 ```swift
-    open class func squareItemsIdRelationshipsVariationsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsVariationsMultiRelationshipDataDocument
+    open class func squareItemsIdRelationshipsVariationsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemsVariationsMultiRelationshipDataDocument
 ```
 
 Get variations relationship (\"to-many\").
@@ -434,11 +438,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square item id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: variations (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included variations resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get variations relationship (\"to-many\").
 do {
-    let response = try await SquareItemsAPI.squareItemsIdRelationshipsVariationsGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemsAPI.squareItemsIdRelationshipsVariationsGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -451,6 +456,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square item id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: variations | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included variations resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

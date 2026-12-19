@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 # **commentsGet**
 ```swift
-    open class func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument
+    open class func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument
 ```
 
 Get multiple comments.
@@ -33,7 +33,7 @@ import OpenAPIClient
 
 let filterSubject = "filterSubject_example" // String | The immediate subject whose comments to return.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: author.albums (optional)
 let sort = ["sort_example"] // [String] | Values prefixed with \"-\" are sorted descending; values without it are sorted ascending. (optional)
@@ -53,7 +53,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterSubject** | **String** | The immediate subject whose comments to return. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums | [optional] 
  **sort** | [**[String]**](String.md) | Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. | [optional] 
@@ -123,7 +123,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdGet**
 ```swift
-    open class func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_commentsIdGet]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument
+    open class func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument
 ```
 
 Get single comment.
@@ -137,7 +137,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: author.albums (optional)
 
 // Get single comment.
@@ -155,7 +155,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: author, commentSummary, owners, reactionSummary, rootSubject, subject | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums | [optional] 
 
 ### Return type
@@ -225,7 +225,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsAuthorGet**
 ```swift
-    open class func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument
+    open class func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument
 ```
 
 Get author relationship (\"to-one\").
@@ -239,11 +239,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: author (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included author resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: author.albums (optional)
 
 // Get author relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsAuthorGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CommentsAPI.commentsIdRelationshipsAuthorGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -256,6 +257,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: author | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included author resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: author.albums | [optional] 
 
 ### Return type
@@ -275,7 +277,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsCommentSummaryGet**
 ```swift
-    open class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument
+    open class func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument
 ```
 
 Get commentSummary relationship (\"to-one\").
@@ -289,11 +291,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: commentSummary (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included commentSummary resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: commentSummary.subject.track (optional)
 
 // Get commentSummary relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsCommentSummaryGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CommentsAPI.commentsIdRelationshipsCommentSummaryGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -306,6 +309,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: commentSummary | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included commentSummary resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: commentSummary.subject.track | [optional] 
 
 ### Return type
@@ -325,7 +329,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsOwnersGet**
 ```swift
-    open class func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument
+    open class func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -339,11 +343,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await CommentsAPI.commentsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -356,6 +361,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -375,7 +381,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsReactionSummaryGet**
 ```swift
-    open class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument
+    open class func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument
 ```
 
 Get reactionSummary relationship (\"to-one\").
@@ -389,11 +395,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: reactionSummary (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included reactionSummary resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: reactionSummary.subject.track (optional)
 
 // Get reactionSummary relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsReactionSummaryGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CommentsAPI.commentsIdRelationshipsReactionSummaryGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -406,6 +413,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: reactionSummary | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included reactionSummary resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: reactionSummary.subject.track | [optional] 
 
 ### Return type
@@ -425,7 +433,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsRootSubjectGet**
 ```swift
-    open class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument
+    open class func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument
 ```
 
 Get rootSubject relationship (\"to-one\").
@@ -439,11 +447,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: rootSubject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included rootSubject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: rootSubject.track (optional)
 
 // Get rootSubject relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsRootSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CommentsAPI.commentsIdRelationshipsRootSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -456,6 +465,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: rootSubject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included rootSubject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: rootSubject.track | [optional] 
 
 ### Return type
@@ -475,7 +485,7 @@ Name | Type | Description  | Notes
 
 # **commentsIdRelationshipsSubjectGet**
 ```swift
-    open class func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument
+    open class func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument
 ```
 
 Get subject relationship (\"to-one\").
@@ -489,11 +499,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Comment Id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: subject (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included subject resources without related content. (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: subject.track (optional)
 
 // Get subject relationship (\"to-one\").
 do {
-    let response = try await CommentsAPI.commentsIdRelationshipsSubjectGet(id: id, include: include, replaceMedia: replaceMedia)
+    let response = try await CommentsAPI.commentsIdRelationshipsSubjectGet(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -506,6 +517,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Comment Id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: subject | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included subject resources without related content. | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject.track | [optional] 
 
 ### Return type

@@ -13,22 +13,15 @@ import AnyCodable
 internal class CatalogSubscriptionProductsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_catalogSubscriptionProductsGet: String, CaseIterable {
-        case priceconfigurations = "priceConfigurations"
-    }
-
-    /**
      Get multiple catalogSubscriptionProducts.
      
      - parameter countryCode: (query) Market whose catalog subscriptions are requested. 
      - parameter include: (query) Include related resources. Available relationships: priceConfigurations (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: priceConfigurations (optional)
      - returns: CatalogSubscriptionProductsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_catalogSubscriptionProductsGet]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument {
+    internal class func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument {
         do {
             return try await catalogSubscriptionProductsGetWithRequestBuilder(countryCode: countryCode, include: include, includeLinkage: includeLinkage).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -49,10 +42,10 @@ internal class CatalogSubscriptionProductsAPI {
        - name: Client_Credentials
      - parameter countryCode: (query) Market whose catalog subscriptions are requested. 
      - parameter include: (query) Include related resources. Available relationships: priceConfigurations (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: priceConfigurations (optional)
      - returns: RequestBuilder<CatalogSubscriptionProductsMultiResourceDataDocument> 
      */
-    internal class func catalogSubscriptionProductsGetWithRequestBuilder(countryCode: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_catalogSubscriptionProductsGet]? = nil) -> RequestBuilder<CatalogSubscriptionProductsMultiResourceDataDocument> {
+    internal class func catalogSubscriptionProductsGetWithRequestBuilder(countryCode: String, include: [String]? = nil, includeLinkage: [String]? = nil) -> RequestBuilder<CatalogSubscriptionProductsMultiResourceDataDocument> {
         let localVariablePath = "/catalogSubscriptionProducts"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil

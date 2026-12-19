@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdGet**
 ```swift
-    open class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemVariationsIdGet]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument
+    open class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument
 ```
 
 Get single squareItemVariation.
@@ -126,7 +126,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, owners (optional)
 
 // Get single squareItemVariation.
 do {
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, owners | [optional] 
 
 ### Return type
 
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdRelationshipsArtworksGet**
 ```swift
-    open class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument
+    open class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument
 ```
 
 Get artworks relationship (\"to-many\").
@@ -226,11 +226,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artworks resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get artworks relationship (\"to-many\").
 do {
-    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsArtworksGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsArtworksGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -243,6 +244,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artworks resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -312,7 +314,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdRelationshipsOwnersGet**
 ```swift
-    open class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument
+    open class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -326,11 +328,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -343,6 +346,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

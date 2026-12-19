@@ -19,9 +19,9 @@ public enum EditorialPromotionsAPITidal {
      
      - returns: EditorialPromotionsCoverArtMultiRelationshipDataDocument
      */
-	public static func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument {
+	public static func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			EditorialPromotionsAPI.editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			EditorialPromotionsAPI.editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -31,9 +31,9 @@ public enum EditorialPromotionsAPITidal {
      
      - returns: EditorialPromotionsSubjectSingleRelationshipDataDocument
      */
-	public static func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument {
+	public static func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			EditorialPromotionsAPI.editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			EditorialPromotionsAPI.editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 }
