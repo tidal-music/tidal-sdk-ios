@@ -170,9 +170,9 @@ public enum TracksAPITidal {
      
      - returns: TracksLyricsMultiRelationshipDataDocument
      */
-	public static func tracksIdRelationshipsLyricsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksLyricsMultiRelationshipDataDocument {
+	public static func tracksIdRelationshipsLyricsGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> TracksLyricsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TracksAPI.tracksIdRelationshipsLyricsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			TracksAPI.tracksIdRelationshipsLyricsGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
