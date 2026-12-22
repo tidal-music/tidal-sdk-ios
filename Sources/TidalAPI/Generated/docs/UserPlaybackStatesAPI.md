@@ -75,7 +75,7 @@ Name | Type | Description  | Notes
 
 Update single userPlaybackState.
 
-Updates existing userPlaybackState.
+Atomically applies active-player selection, then playback status.
 
 ### Example
 ```swift
@@ -84,7 +84,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | User playback session id. Use `me` for the authenticated user's resource
 let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
-let userPlaybackStatesUpdateOperationPayload = UserPlaybackStatesUpdateOperation_Payload(data: UserPlaybackStatesUpdateOperation_Payload_Data(attributes: UserPlaybackStatesUpdateOperation_Payload_Data_Attributes(playbackStatus: "playbackStatus_example"), id: "id_example", type: "type_example")) // UserPlaybackStatesUpdateOperationPayload |  (optional)
+let userPlaybackStatesUpdateOperationPayload = UserPlaybackStatesUpdateOperation_Payload(data: UserPlaybackStatesUpdateOperation_Payload_Data(attributes: UserPlaybackStatesUpdateOperation_Payload_Data_Attributes(playbackStatus: "playbackStatus_example"), id: "id_example", relationships: UserPlaybackStatesUpdateOperation_Payload_Data_Relationships(activePlayer: UserPlaybackStatesUpdateOperation_ActivePlayer(data: UserPlaybackStatesUpdateOperation_Player(id: "id_example", type: "type_example"))), type: "type_example")) // UserPlaybackStatesUpdateOperationPayload |  (optional)
 
 // Update single userPlaybackState.
 do {

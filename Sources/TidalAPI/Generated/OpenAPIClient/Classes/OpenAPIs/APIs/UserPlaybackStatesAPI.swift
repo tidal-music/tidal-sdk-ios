@@ -91,7 +91,7 @@ internal class UserPlaybackStatesAPI {
     /**
      Update single userPlaybackState.
      - PATCH /userPlaybackStates/{id}
-     - Updates existing userPlaybackState.
+     - Atomically applies active-player selection, then playback status.
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
