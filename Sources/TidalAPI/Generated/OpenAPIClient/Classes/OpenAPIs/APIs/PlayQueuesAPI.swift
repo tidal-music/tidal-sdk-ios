@@ -526,7 +526,7 @@ internal class PlayQueuesAPI {
     /**
      Update future relationship (\"to-many\").
      - PATCH /playQueues/{id}/relationships/future
-     - Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore. Preserves memberships and unselected entries' metadata and relative order. Empty data is rejected. Returns empty data and meta.revision as an acknowledgement.
+     - Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore, or to the back when meta is omitted. Preserves memberships and unselected entries' metadata and relative order. Empty data is rejected. Returns empty data and meta.revision as an acknowledgement.
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE

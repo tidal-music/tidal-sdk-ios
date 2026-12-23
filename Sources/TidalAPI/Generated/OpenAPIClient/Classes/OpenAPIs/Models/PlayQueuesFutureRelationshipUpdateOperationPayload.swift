@@ -14,11 +14,11 @@ public struct PlayQueuesFutureRelationshipUpdateOperationPayload: Codable, Hasha
 
     public static let dataRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
     public var data: [PlayQueuesFutureRelationshipUpdateOperationPayloadData]
-    public var meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta
+    public var meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta?
 
     public init(
         data: [PlayQueuesFutureRelationshipUpdateOperationPayloadData],
-        meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta
+        meta: PlayQueuesFutureRelationshipUpdateOperationPayloadMeta? = nil
     ) {
         self.data = data
         self.meta = meta
@@ -34,6 +34,6 @@ public struct PlayQueuesFutureRelationshipUpdateOperationPayload: Codable, Hasha
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(data, forKey: .data)
-        try container.encode(meta, forKey: .meta)
+        try container.encodeIfPresent(meta, forKey: .meta)
     }
 }

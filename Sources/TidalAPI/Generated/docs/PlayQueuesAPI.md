@@ -485,7 +485,7 @@ Name | Type | Description  | Notes
 
 Update future relationship (\"to-many\").
 
-Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore. Preserves memberships and unselected entries' metadata and relative order. Empty data is rejected. Returns empty data and meta.revision as an acknowledgement.
+Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore, or to the back when meta is omitted. Preserves memberships and unselected entries' metadata and relative order. Empty data is rejected. Returns empty data and meta.revision as an acknowledgement.
 
 ### Example
 ```swift
