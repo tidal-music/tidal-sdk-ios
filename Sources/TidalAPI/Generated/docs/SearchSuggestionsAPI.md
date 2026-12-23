@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **searchSuggestionsGet**
 ```swift
-    open class func searchSuggestionsGet(filterQuery: String, countryCode: String? = nil, explicitFilter: ExplicitFilter_searchSuggestionsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_searchSuggestionsGet]? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsMultiResourceDataDocument
+    open class func searchSuggestionsGet(filterQuery: String, countryCode: String? = nil, explicitFilter: ExplicitFilter_searchSuggestionsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsMultiResourceDataDocument
 ```
 
 Get search suggestions by query.
@@ -27,7 +27,7 @@ let filterQuery = "filterQuery_example" // String | Search query (e.g. `hello`)
 let countryCode = "countryCode_example" // String | ISO 3166-1 alpha-2 country code (optional)
 let explicitFilter = "explicitFilter_example" // String | Explicit filter. Valid values: INCLUDE or EXCLUDE (optional) (default to .include)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: directHits, history (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: directHits, history (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: directHits (optional)
 
 // Get search suggestions by query.
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
  **countryCode** | **String** | ISO 3166-1 alpha-2 country code | [optional] 
  **explicitFilter** | **String** | Explicit filter. Valid values: INCLUDE or EXCLUDE | [optional] [default to .include]
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: directHits, history | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: directHits, history | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: directHits | [optional] 
 
 ### Return type
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 
 # **searchSuggestionsIdRelationshipsDirectHitsGet**
 ```swift
-    open class func searchSuggestionsIdRelationshipsDirectHitsGet(id: String, countryCode: String? = nil, explicitFilter: ExplicitFilter_searchSuggestionsIdRelationshipsDirectHitsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsDirectHitsMultiRelationshipDataDocument
+    open class func searchSuggestionsIdRelationshipsDirectHitsGet(id: String, countryCode: String? = nil, explicitFilter: ExplicitFilter_searchSuggestionsIdRelationshipsDirectHitsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> SearchSuggestionsDirectHitsMultiRelationshipDataDocument
 ```
 
 Get directHits relationship (\"to-many\").
@@ -83,12 +83,13 @@ let id = "id_example" // String | An opaque search suggestions identifier
 let countryCode = "countryCode_example" // String | ISO 3166-1 alpha-2 country code (optional)
 let explicitFilter = "explicitFilter_example" // String | Explicit filter. Valid values: INCLUDE or EXCLUDE (optional) (default to .include)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: directHits (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included directHits resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 let replaceMedia = "replaceMedia_example" // String | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow `include` syntax. Example: directHits (optional)
 
 // Get directHits relationship (\"to-many\").
 do {
-    let response = try await SearchSuggestionsAPI.searchSuggestionsIdRelationshipsDirectHitsGet(id: id, countryCode: countryCode, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+    let response = try await SearchSuggestionsAPI.searchSuggestionsIdRelationshipsDirectHitsGet(id: id, countryCode: countryCode, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
     dump(response)
 } catch {
     print(error)
@@ -103,6 +104,7 @@ Name | Type | Description  | Notes
  **countryCode** | **String** | ISO 3166-1 alpha-2 country code | [optional] 
  **explicitFilter** | **String** | Explicit filter. Valid values: INCLUDE or EXCLUDE | [optional] [default to .include]
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: directHits | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included directHits resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
  **replaceMedia** | **String** | Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: directHits | [optional] 
 

@@ -17,13 +17,14 @@ internal class EditorialPromotionsAPI {
      
      - parameter id: (path) Editorial promotion id 
      - parameter include: (query) Include related resources. Available relationships: coverArt (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included coverArt resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: EditorialPromotionsCoverArtMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument {
+    internal class func editorialPromotionsIdRelationshipsCoverArtGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> EditorialPromotionsCoverArtMultiRelationshipDataDocument {
         do {
-            return try await editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -42,10 +43,11 @@ internal class EditorialPromotionsAPI {
        - name: Client_Credentials
      - parameter id: (path) Editorial promotion id 
      - parameter include: (query) Include related resources. Available relationships: coverArt (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included coverArt resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<EditorialPromotionsCoverArtMultiRelationshipDataDocument> 
      */
-    internal class func editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<EditorialPromotionsCoverArtMultiRelationshipDataDocument> {
+    internal class func editorialPromotionsIdRelationshipsCoverArtGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<EditorialPromotionsCoverArtMultiRelationshipDataDocument> {
         var localVariablePath = "/editorialPromotions/{id}/relationships/coverArt"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -56,6 +58,7 @@ internal class EditorialPromotionsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -75,13 +78,14 @@ internal class EditorialPromotionsAPI {
      
      - parameter id: (path) Editorial promotion id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: EditorialPromotionsSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument {
+    internal class func editorialPromotionsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> EditorialPromotionsSubjectSingleRelationshipDataDocument {
         do {
-            return try await editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -100,10 +104,11 @@ internal class EditorialPromotionsAPI {
        - name: Client_Credentials
      - parameter id: (path) Editorial promotion id 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<EditorialPromotionsSubjectSingleRelationshipDataDocument> 
      */
-    internal class func editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<EditorialPromotionsSubjectSingleRelationshipDataDocument> {
+    internal class func editorialPromotionsIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<EditorialPromotionsSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/editorialPromotions/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -114,6 +119,7 @@ internal class EditorialPromotionsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

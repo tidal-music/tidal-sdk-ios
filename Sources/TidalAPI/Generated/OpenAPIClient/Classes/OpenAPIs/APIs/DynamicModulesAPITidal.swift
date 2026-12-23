@@ -59,28 +59,13 @@ public enum DynamicModulesAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_dynamicModulesGet: String, CaseIterable {
-		case items = "items"
-		case seeditem = "seedItem"
-
-		func toDynamicModulesAPIEnum() -> DynamicModulesAPI.IncludeLinkage_dynamicModulesGet {
-			switch self {
-			case .items: return .items
-			case .seeditem: return .seeditem
-			}
-		}
-	}
-
-	/**
      Get multiple dynamicModules.
      
      - returns: DynamicModulesMultiResourceDataDocument
      */
-	public static func dynamicModulesGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesGet, filterId: [String], systemType: DynamicModulesAPITidal.SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [DynamicModulesAPITidal.IncludeLinkage_dynamicModulesGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesMultiResourceDataDocument {
+	public static func dynamicModulesGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesGet, filterId: [String], systemType: DynamicModulesAPITidal.SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicModulesAPI.dynamicModulesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), filterId: filterId, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toDynamicModulesAPIEnum() }, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicModulesAPI.dynamicModulesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), filterId: filterId, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -130,28 +115,13 @@ public enum DynamicModulesAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_dynamicModulesIdGet: String, CaseIterable {
-		case items = "items"
-		case seeditem = "seedItem"
-
-		func toDynamicModulesAPIEnum() -> DynamicModulesAPI.IncludeLinkage_dynamicModulesIdGet {
-			switch self {
-			case .items: return .items
-			case .seeditem: return .seeditem
-			}
-		}
-	}
-
-	/**
      Get single dynamicModule.
      
      - returns: DynamicModulesSingleResourceDataDocument
      */
-	public static func dynamicModulesIdGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [DynamicModulesAPITidal.IncludeLinkage_dynamicModulesIdGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSingleResourceDataDocument {
+	public static func dynamicModulesIdGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicModulesAPI.dynamicModulesIdGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toDynamicModulesAPIEnum() }, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicModulesAPI.dynamicModulesIdGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -205,9 +175,9 @@ public enum DynamicModulesAPITidal {
      
      - returns: DynamicModulesItemsMultiRelationshipDataDocument
      */
-	public static func dynamicModulesIdRelationshipsItemsGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesItemsMultiRelationshipDataDocument {
+	public static func dynamicModulesIdRelationshipsItemsGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicModulesAPI.dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicModulesAPI.dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -261,9 +231,9 @@ public enum DynamicModulesAPITidal {
      
      - returns: DynamicModulesSeedItemSingleRelationshipDataDocument
      */
-	public static func dynamicModulesIdRelationshipsSeedItemGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSeedItemSingleRelationshipDataDocument {
+	public static func dynamicModulesIdRelationshipsSeedItemGet(clientVersion: String, deviceType: DynamicModulesAPITidal.DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: DynamicModulesAPITidal.SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSeedItemSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			DynamicModulesAPI.dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
+			DynamicModulesAPI.dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType.toDynamicModulesAPIEnum(), id: id, systemType: systemType.toDynamicModulesAPIEnum(), countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia)
 		}
 	}
 }

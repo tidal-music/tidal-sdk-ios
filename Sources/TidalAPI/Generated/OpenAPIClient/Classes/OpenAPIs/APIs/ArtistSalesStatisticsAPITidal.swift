@@ -15,28 +15,13 @@ public enum ArtistSalesStatisticsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistSalesStatisticsGet: String, CaseIterable {
-		case artist = "artist"
-		case topsellers = "topSellers"
-
-		func toArtistSalesStatisticsAPIEnum() -> ArtistSalesStatisticsAPI.IncludeLinkage_artistSalesStatisticsGet {
-			switch self {
-			case .artist: return .artist
-			case .topsellers: return .topsellers
-			}
-		}
-	}
-
-	/**
      Get multiple artistSalesStatistics.
      
      - returns: ArtistSalesStatisticsMultiResourceDataDocument
      */
-	public static func artistSalesStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [ArtistSalesStatisticsAPITidal.IncludeLinkage_artistSalesStatisticsGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsMultiResourceDataDocument {
+	public static func artistSalesStatisticsGet(filterArtistId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistSalesStatisticsAPI.artistSalesStatisticsGetWithRequestBuilder(filterArtistId: filterArtistId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistSalesStatisticsAPIEnum() }, replaceMedia: replaceMedia)
+			ArtistSalesStatisticsAPI.artistSalesStatisticsGetWithRequestBuilder(filterArtistId: filterArtistId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -46,9 +31,9 @@ public enum ArtistSalesStatisticsAPITidal {
      
      - returns: ArtistSalesStatisticsArtistSingleRelationshipDataDocument
      */
-	public static func artistSalesStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsArtistSingleRelationshipDataDocument {
+	public static func artistSalesStatisticsIdRelationshipsArtistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsArtistSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistSalesStatisticsAPI.artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			ArtistSalesStatisticsAPI.artistSalesStatisticsIdRelationshipsArtistGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -58,9 +43,9 @@ public enum ArtistSalesStatisticsAPITidal {
      
      - returns: ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument
      */
-	public static func artistSalesStatisticsIdRelationshipsTopSellersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument {
+	public static func artistSalesStatisticsIdRelationshipsTopSellersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistSalesStatisticsTopSellersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistSalesStatisticsAPI.artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistSalesStatisticsAPI.artistSalesStatisticsIdRelationshipsTopSellersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 }

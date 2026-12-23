@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **catalogSubscriptionProductsGet**
 ```swift
-    open class func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_catalogSubscriptionProductsGet]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument
+    open class func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument
 ```
 
 Get multiple catalogSubscriptionProducts.
@@ -24,7 +24,7 @@ import OpenAPIClient
 
 let countryCode = "countryCode_example" // String | Market whose catalog subscriptions are requested.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: priceConfigurations (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: priceConfigurations (optional)
 
 // Get multiple catalogSubscriptionProducts.
 do {
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **countryCode** | **String** | Market whose catalog subscriptions are requested. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: priceConfigurations | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: priceConfigurations | [optional] 
 
 ### Return type
 

@@ -77,7 +77,7 @@ Deletes this variation by ID without a revision precondition, preserving its sib
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 
 // Delete single squareItemVariation.
 do {
@@ -93,7 +93,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
 
 ### Return type
 
@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdGet**
 ```swift
-    open class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_squareItemVariationsIdGet]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument
+    open class func squareItemVariationsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareItemVariationsSingleResourceDataDocument
 ```
 
 Get single squareItemVariation.
@@ -126,7 +126,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, owners (optional)
 
 // Get single squareItemVariation.
 do {
@@ -143,7 +143,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, owners | [optional] 
 
 ### Return type
 
@@ -175,7 +175,7 @@ Updates the variation's global name or its price and stock tracking at the selec
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsUpdateOperationPayload = SquareItemVariationsUpdateOperation_Payload(data: SquareItemVariationsUpdateOperation_Payload_Data(attributes: SquareItemVariationsUpdateOperation_Payload_Data_Attributes(name: "name_example", price: "price_example", stockTracked: false), id: "id_example", type: "type_example"), meta: SquareItemVariationsUpdateOperation_Payload_Meta(expectedRevision: 123)) // SquareItemVariationsUpdateOperationPayload |  (optional)
 
 // Update single squareItemVariation.
@@ -192,7 +192,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsUpdateOperationPayload** | [**SquareItemVariationsUpdateOperationPayload**](SquareItemVariationsUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdRelationshipsArtworksGet**
 ```swift
-    open class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument
+    open class func squareItemVariationsIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsArtworksMultiRelationshipDataDocument
 ```
 
 Get artworks relationship (\"to-many\").
@@ -226,11 +226,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artworks resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get artworks relationship (\"to-many\").
 do {
-    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsArtworksGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsArtworksGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -243,6 +244,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artworks resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -275,7 +277,7 @@ Replaces the variation's photos with the complete ordered list. Omitted photos a
 import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsArtworksRelationshipUpdateOperationPayload = SquareItemVariationsArtworksRelationshipUpdateOperation_Payload(data: [Artwork(id: "id_example", type: "type_example")], meta: SquareItemVariationsArtworksRelationshipUpdateOperation_Payload_meta(expectedRevision: 123, mode: "mode_example")) // SquareItemVariationsArtworksRelationshipUpdateOperationPayload |  (optional)
 
 // Update artworks relationship (\"to-many\").
@@ -292,7 +294,7 @@ do {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsArtworksRelationshipUpdateOperationPayload** | [**SquareItemVariationsArtworksRelationshipUpdateOperationPayload**](SquareItemVariationsArtworksRelationshipUpdateOperationPayload.md) |  | [optional] 
 
 ### Return type
@@ -312,7 +314,7 @@ Name | Type | Description  | Notes
 
 # **squareItemVariationsIdRelationshipsOwnersGet**
 ```swift
-    open class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument
+    open class func squareItemVariationsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareItemVariationsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -326,11 +328,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Square variation id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await SquareItemVariationsAPI.squareItemVariationsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -343,6 +346,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Square variation id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -374,7 +378,7 @@ Adds a fixed-price variation at the end of the item's display order, preserving 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned.
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned.
 let squareItemVariationsCreateOperationPayload = SquareItemVariationsCreateOperation_Payload(data: SquareItemVariationsCreateOperation_Payload_Data(attributes: SquareItemVariationsCreateOperation_Payload_Data_Attributes(name: "name_example", price: "price_example", stockTracked: false), relationships: SquareItemVariationsCreateOperation_Payload_Data_Relationships(items: SquareItemVariationsCreateOperation_Payload_Data_Relationships_Items(data: [Item(id: "id_example", type: "type_example")])), type: "type_example"), meta: SquareItemVariations_ExpectedItemRevision(expectedItemRevision: 123)) // SquareItemVariationsCreateOperationPayload |  (optional)
 
 // Create single squareItemVariation.
@@ -390,7 +394,7 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | 
  **squareItemVariationsCreateOperationPayload** | [**SquareItemVariationsCreateOperationPayload**](SquareItemVariationsCreateOperationPayload.md) |  | [optional] 
 
 ### Return type

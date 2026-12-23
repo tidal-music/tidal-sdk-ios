@@ -17,6 +17,7 @@ public struct UserPlaybackStatesUpdateOperationPayloadDataAttributes: Codable, H
         case paused = "PAUSED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
+    /** Requested playback status for the selected play queue and active player. */
     public var playbackStatus: PlaybackStatus?
 
     public init(

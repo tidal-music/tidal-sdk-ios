@@ -15,34 +15,13 @@ public enum FolderItemsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_folderItemsGet: String, CaseIterable {
-		case breadcrumb = "breadcrumb"
-		case owners = "owners"
-		case parent = "parent"
-		case sharingsummary = "sharingSummary"
-		case subject = "subject"
-
-		func toFolderItemsAPIEnum() -> FolderItemsAPI.IncludeLinkage_folderItemsGet {
-			switch self {
-			case .breadcrumb: return .breadcrumb
-			case .owners: return .owners
-			case .parent: return .parent
-			case .sharingsummary: return .sharingsummary
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple folderItems.
      
      - returns: FolderItemsMultiResourceDataDocument
      */
-	public static func folderItemsGet(filterParentId: String? = nil, filterParentIsRoot: String? = nil, filterParentOwnersId: String? = nil, filterSelfMatchesQuery: String? = nil, filterSubjectAlbumsPublished: String? = nil, filterSubjectOwnersId: String? = nil, filterSubjectOwnersIdNe: String? = nil, include: [String]? = nil, includeLinkage: [FolderItemsAPITidal.IncludeLinkage_folderItemsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsMultiResourceDataDocument {
+	public static func folderItemsGet(filterParentId: String? = nil, filterParentIsRoot: String? = nil, filterParentOwnersId: String? = nil, filterSelfMatchesQuery: String? = nil, filterSubjectAlbumsPublished: String? = nil, filterSubjectOwnersId: String? = nil, filterSubjectOwnersIdNe: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsGetWithRequestBuilder(filterParentId: filterParentId, filterParentIsRoot: filterParentIsRoot, filterParentOwnersId: filterParentOwnersId, filterSelfMatchesQuery: filterSelfMatchesQuery, filterSubjectAlbumsPublished: filterSubjectAlbumsPublished, filterSubjectOwnersId: filterSubjectOwnersId, filterSubjectOwnersIdNe: filterSubjectOwnersIdNe, include: include, includeLinkage: includeLinkage?.compactMap { $0.toFolderItemsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsGetWithRequestBuilder(filterParentId: filterParentId, filterParentIsRoot: filterParentIsRoot, filterParentOwnersId: filterParentOwnersId, filterSelfMatchesQuery: filterSelfMatchesQuery, filterSubjectAlbumsPublished: filterSubjectAlbumsPublished, filterSubjectOwnersId: filterSubjectOwnersId, filterSubjectOwnersIdNe: filterSubjectOwnersIdNe, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -60,34 +39,13 @@ public enum FolderItemsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_folderItemsIdGet: String, CaseIterable {
-		case breadcrumb = "breadcrumb"
-		case owners = "owners"
-		case parent = "parent"
-		case sharingsummary = "sharingSummary"
-		case subject = "subject"
-
-		func toFolderItemsAPIEnum() -> FolderItemsAPI.IncludeLinkage_folderItemsIdGet {
-			switch self {
-			case .breadcrumb: return .breadcrumb
-			case .owners: return .owners
-			case .parent: return .parent
-			case .sharingsummary: return .sharingsummary
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get single folderItem.
      
      - returns: FolderItemsSingleResourceDataDocument
      */
-	public static func folderItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [FolderItemsAPITidal.IncludeLinkage_folderItemsIdGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSingleResourceDataDocument {
+	public static func folderItemsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toFolderItemsAPIEnum() }, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -97,9 +55,9 @@ public enum FolderItemsAPITidal {
      
      - returns: FolderItemsBreadcrumbMultiRelationshipDataDocument
      */
-	public static func folderItemsIdRelationshipsBreadcrumbGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsBreadcrumbMultiRelationshipDataDocument {
+	public static func folderItemsIdRelationshipsBreadcrumbGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsBreadcrumbMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdRelationshipsBreadcrumbGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdRelationshipsBreadcrumbGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -109,9 +67,9 @@ public enum FolderItemsAPITidal {
      
      - returns: FolderItemsOwnersMultiRelationshipDataDocument
      */
-	public static func folderItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> FolderItemsOwnersMultiRelationshipDataDocument {
+	public static func folderItemsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, shareCode: String? = nil) async throws -> FolderItemsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, shareCode: shareCode)
 		}
 	}
 
@@ -121,9 +79,9 @@ public enum FolderItemsAPITidal {
      
      - returns: FolderItemsParentSingleRelationshipDataDocument
      */
-	public static func folderItemsIdRelationshipsParentGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsParentSingleRelationshipDataDocument {
+	public static func folderItemsIdRelationshipsParentGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsParentSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdRelationshipsParentGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdRelationshipsParentGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -145,9 +103,9 @@ public enum FolderItemsAPITidal {
      
      - returns: FolderItemsSharingSummarySingleRelationshipDataDocument
      */
-	public static func folderItemsIdRelationshipsSharingSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSharingSummarySingleRelationshipDataDocument {
+	public static func folderItemsIdRelationshipsSharingSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSharingSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdRelationshipsSharingSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdRelationshipsSharingSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -157,9 +115,9 @@ public enum FolderItemsAPITidal {
      
      - returns: FolderItemsSubjectSingleRelationshipDataDocument
      */
-	public static func folderItemsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSubjectSingleRelationshipDataDocument {
+	public static func folderItemsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> FolderItemsSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			FolderItemsAPI.folderItemsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			FolderItemsAPI.folderItemsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 

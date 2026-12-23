@@ -15,33 +15,6 @@ public enum PlaylistsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playlistsGet: String, CaseIterable {
-		case collaboratorprofiles = "collaboratorProfiles"
-		case collaborators = "collaborators"
-		case coverart = "coverArt"
-		case curators = "curators"
-		case items = "items"
-		case ownerprofiles = "ownerProfiles"
-		case owners = "owners"
-		case suggestedcoverarts = "suggestedCoverArts"
-
-		func toPlaylistsAPIEnum() -> PlaylistsAPI.IncludeLinkage_playlistsGet {
-			switch self {
-			case .collaboratorprofiles: return .collaboratorprofiles
-			case .collaborators: return .collaborators
-			case .coverart: return .coverart
-			case .curators: return .curators
-			case .items: return .items
-			case .ownerprofiles: return .ownerprofiles
-			case .owners: return .owners
-			case .suggestedcoverarts: return .suggestedcoverarts
-			}
-		}
-	}
-
-	/**
 	 * enum for parameter sort
 	 */
 	public enum Sort_playlistsGet: String, CaseIterable {
@@ -69,9 +42,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsMultiResourceDataDocument
      */
-	public static func playlistsGet(countryCode: String? = nil, filterCollaboratorsId: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [PlaylistsAPITidal.IncludeLinkage_playlistsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [PlaylistsAPITidal.Sort_playlistsGet]? = nil) async throws -> PlaylistsMultiResourceDataDocument {
+	public static func playlistsGet(countryCode: String? = nil, filterCollaboratorsId: [String]? = nil, filterId: [String]? = nil, filterOwnersId: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [PlaylistsAPITidal.Sort_playlistsGet]? = nil) async throws -> PlaylistsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsGetWithRequestBuilder(countryCode: countryCode, filterCollaboratorsId: filterCollaboratorsId, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlaylistsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toPlaylistsAPIEnum() })
+			PlaylistsAPI.playlistsGetWithRequestBuilder(countryCode: countryCode, filterCollaboratorsId: filterCollaboratorsId, filterId: filterId, filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toPlaylistsAPIEnum() })
 		}
 	}
 
@@ -89,40 +62,13 @@ public enum PlaylistsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_playlistsIdGet: String, CaseIterable {
-		case collaboratorprofiles = "collaboratorProfiles"
-		case collaborators = "collaborators"
-		case coverart = "coverArt"
-		case curators = "curators"
-		case items = "items"
-		case ownerprofiles = "ownerProfiles"
-		case owners = "owners"
-		case suggestedcoverarts = "suggestedCoverArts"
-
-		func toPlaylistsAPIEnum() -> PlaylistsAPI.IncludeLinkage_playlistsIdGet {
-			switch self {
-			case .collaboratorprofiles: return .collaboratorprofiles
-			case .collaborators: return .collaborators
-			case .coverart: return .coverart
-			case .curators: return .curators
-			case .items: return .items
-			case .ownerprofiles: return .ownerprofiles
-			case .owners: return .owners
-			case .suggestedcoverarts: return .suggestedcoverarts
-			}
-		}
-	}
-
-	/**
      Get single playlist.
      
      - returns: PlaylistsSingleResourceDataDocument
      */
-	public static func playlistsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [PlaylistsAPITidal.IncludeLinkage_playlistsIdGet]? = nil, replaceMedia: String? = nil) async throws -> PlaylistsSingleResourceDataDocument {
+	public static func playlistsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> PlaylistsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toPlaylistsAPIEnum() }, replaceMedia: replaceMedia)
+			PlaylistsAPI.playlistsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -156,9 +102,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsCollaboratorProfilesMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsCollaboratorProfilesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCollaboratorProfilesMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsCollaboratorProfilesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCollaboratorProfilesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsCollaboratorProfilesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsCollaboratorProfilesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -168,9 +114,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsCollaboratorsMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsCollaboratorsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCollaboratorsMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsCollaboratorsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCollaboratorsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsCollaboratorsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsCollaboratorsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -180,9 +126,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsCoverArtMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsCoverArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCoverArtMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsCoverArtGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsCoverArtMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsCoverArtGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -204,9 +150,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsCuratorsMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsCuratorsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistsCuratorsMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsCuratorsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> PlaylistsCuratorsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsCuratorsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			PlaylistsAPI.playlistsIdRelationshipsCuratorsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -263,9 +209,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsItemsMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsItemsGet(id: String, countryCode: String? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [PlaylistsAPITidal.Sort_playlistsIdRelationshipsItemsGet]? = nil) async throws -> PlaylistsItemsMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsItemsGet(id: String, countryCode: String? = nil, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [PlaylistsAPITidal.Sort_playlistsIdRelationshipsItemsGet]? = nil) async throws -> PlaylistsItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsItemsGetWithRequestBuilder(id: id, countryCode: countryCode, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toPlaylistsAPIEnum() })
+			PlaylistsAPI.playlistsIdRelationshipsItemsGetWithRequestBuilder(id: id, countryCode: countryCode, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toPlaylistsAPIEnum() })
 		}
 	}
 
@@ -299,9 +245,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsOwnerProfilesMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsOwnerProfilesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsOwnerProfilesMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsOwnerProfilesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsOwnerProfilesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsOwnerProfilesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsOwnerProfilesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -311,9 +257,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsOwnersMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsOwnersMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -323,9 +269,9 @@ public enum PlaylistsAPITidal {
      
      - returns: PlaylistsSuggestedCoverArtsMultiRelationshipDataDocument
      */
-	public static func playlistsIdRelationshipsSuggestedCoverArtsGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsSuggestedCoverArtsMultiRelationshipDataDocument {
+	public static func playlistsIdRelationshipsSuggestedCoverArtsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> PlaylistsSuggestedCoverArtsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			PlaylistsAPI.playlistsIdRelationshipsSuggestedCoverArtsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			PlaylistsAPI.playlistsIdRelationshipsSuggestedCoverArtsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

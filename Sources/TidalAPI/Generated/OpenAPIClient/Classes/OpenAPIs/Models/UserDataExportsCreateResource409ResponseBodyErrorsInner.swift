@@ -16,6 +16,7 @@ public struct UserDataExportsCreateResource409ResponseBodyErrorsInner: Codable, 
         case dataExportRequestedTooRecently = "DATA_EXPORT_REQUESTED_TOO_RECENTLY"
         case dataExportRequestInProgress = "DATA_EXPORT_REQUEST_IN_PROGRESS"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

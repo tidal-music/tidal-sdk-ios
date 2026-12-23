@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **artworkLibrariesGet**
 ```swift
-    open class func artworkLibrariesGet(filterName: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesGet]? = nil) async throws -> ArtworkLibrariesMultiResourceDataDocument
+    open class func artworkLibrariesGet(filterName: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesMultiResourceDataDocument
 ```
 
 Get multiple artworkLibraries.
@@ -26,7 +26,7 @@ import OpenAPIClient
 
 let filterName = ["inner_example"] // [String] | Library names (e.g. `album-defaults`)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, randomArtwork (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
 
 // Get multiple artworkLibraries.
 do {
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterName** | [**[String]**](String.md) | Library names (e.g. &#x60;album-defaults&#x60;) | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, randomArtwork | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork | [optional] 
 
 ### Return type
 
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 # **artworkLibrariesIdGet**
 ```swift
-    open class func artworkLibrariesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_artworkLibrariesIdGet]? = nil) async throws -> ArtworkLibrariesSingleResourceDataDocument
+    open class func artworkLibrariesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesSingleResourceDataDocument
 ```
 
 Get single artworkLibrarie.
@@ -76,7 +76,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Artwork library ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks, randomArtwork (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork (optional)
 
 // Get single artworkLibrarie.
 do {
@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Artwork library ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks, randomArtwork | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: artworks, randomArtwork | [optional] 
 
 ### Return type
 
@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 # **artworkLibrariesIdRelationshipsArtworksGet**
 ```swift
-    open class func artworkLibrariesIdRelationshipsArtworksGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworkLibrariesArtworksMultiRelationshipDataDocument
+    open class func artworkLibrariesIdRelationshipsArtworksGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtworkLibrariesArtworksMultiRelationshipDataDocument
 ```
 
 Get artworks relationship (\"to-many\").
@@ -126,11 +126,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Artwork library ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: artworks (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included artworks resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get artworks relationship (\"to-many\").
 do {
-    let response = try await ArtworkLibrariesAPI.artworkLibrariesIdRelationshipsArtworksGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await ArtworkLibrariesAPI.artworkLibrariesIdRelationshipsArtworksGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -143,6 +144,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Artwork library ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: artworks | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included artworks resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -162,7 +164,7 @@ Name | Type | Description  | Notes
 
 # **artworkLibrariesIdRelationshipsRandomArtworkGet**
 ```swift
-    open class func artworkLibrariesIdRelationshipsRandomArtworkGet(id: String, include: [String]? = nil) async throws -> ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument
+    open class func artworkLibrariesIdRelationshipsRandomArtworkGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> ArtworkLibrariesRandomArtworkSingleRelationshipDataDocument
 ```
 
 Get randomArtwork relationship (\"to-one\").
@@ -176,10 +178,11 @@ import OpenAPIClient
 
 let id = "id_example" // String | Artwork library ID
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: randomArtwork (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included randomArtwork resources without related content. (optional)
 
 // Get randomArtwork relationship (\"to-one\").
 do {
-    let response = try await ArtworkLibrariesAPI.artworkLibrariesIdRelationshipsRandomArtworkGet(id: id, include: include)
+    let response = try await ArtworkLibrariesAPI.artworkLibrariesIdRelationshipsRandomArtworkGet(id: id, include: include, includeLinkage: includeLinkage)
     dump(response)
 } catch {
     print(error)
@@ -192,6 +195,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Artwork library ID | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: randomArtwork | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included randomArtwork resources without related content. | [optional] 
 
 ### Return type
 

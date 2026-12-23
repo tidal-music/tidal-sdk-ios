@@ -13,25 +13,17 @@ import AnyCodable
 internal class UserCollectionVideosAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userCollectionVideosIdGet: String, CaseIterable {
-        case items = "items"
-        case owners = "owners"
-    }
-
-    /**
      Get single userCollectionVideo.
      
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: UserCollectionVideosSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionVideosIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionVideosIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionVideosSingleResourceDataDocument {
+    internal class func userCollectionVideosIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionVideosSingleResourceDataDocument {
         do {
             return try await userCollectionVideosIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -49,12 +41,12 @@ internal class UserCollectionVideosAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: items, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, owners (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: RequestBuilder<UserCollectionVideosSingleResourceDataDocument> 
      */
-    internal class func userCollectionVideosIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userCollectionVideosIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionVideosSingleResourceDataDocument> {
+    internal class func userCollectionVideosIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserCollectionVideosSingleResourceDataDocument> {
         var localVariablePath = "/userCollectionVideos/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -85,7 +77,7 @@ internal class UserCollectionVideosAPI {
      Delete from items relationship (\"to-many\").
      
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionVideosItemsRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: MutationResponseDocument
      */
@@ -107,7 +99,7 @@ internal class UserCollectionVideosAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionVideosItemsRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
@@ -153,6 +145,7 @@ internal class UserCollectionVideosAPI {
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter filterSelfMatchesQuery: (query) Filter videos by a free-text query matched against the video title and artist names. Internal clients only (e.g. &#x60;love&#x60;) (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
@@ -160,9 +153,9 @@ internal class UserCollectionVideosAPI {
      - returns: UserCollectionVideosItemsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionVideosIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionVideosIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionVideosItemsMultiRelationshipDataDocument {
+    internal class func userCollectionVideosIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionVideosIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionVideosItemsMultiRelationshipDataDocument {
         do {
-            return try await userCollectionVideosIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
+            return try await userCollectionVideosIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -179,13 +172,14 @@ internal class UserCollectionVideosAPI {
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter filterSelfMatchesQuery: (query) Filter videos by a free-text query matched against the video title and artist names. Internal clients only (e.g. &#x60;love&#x60;) (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - parameter sort: (query) Values prefixed with \&quot;-\&quot; are sorted descending; values without it are sorted ascending. (optional)
      - returns: RequestBuilder<UserCollectionVideosItemsMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionVideosIdRelationshipsItemsGetWithRequestBuilder(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionVideosIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionVideosItemsMultiRelationshipDataDocument> {
+    internal class func userCollectionVideosIdRelationshipsItemsGetWithRequestBuilder(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [Sort_userCollectionVideosIdRelationshipsItemsGet]? = nil) -> RequestBuilder<UserCollectionVideosItemsMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionVideos/{id}/relationships/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -197,6 +191,7 @@ internal class UserCollectionVideosAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "filter[self][matchesQuery]": (wrappedValue: filterSelfMatchesQuery?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "locale": (wrappedValue: locale?.encodeToJSON(), isExplode: true),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
@@ -218,7 +213,7 @@ internal class UserCollectionVideosAPI {
      Add to items relationship (\"to-many\").
      
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionVideosItemsRelationshipAddOperationPayload: (body)  (optional)
      - returns: UserCollectionVideosItemsAddMultiRelationshipDataDocument
      */
@@ -240,7 +235,7 @@ internal class UserCollectionVideosAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userCollectionVideosItemsRelationshipAddOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserCollectionVideosItemsAddMultiRelationshipDataDocument> 
      */
@@ -271,13 +266,14 @@ internal class UserCollectionVideosAPI {
      
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: UserCollectionVideosOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userCollectionVideosIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionVideosOwnersMultiRelationshipDataDocument {
+    internal class func userCollectionVideosIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionVideosOwnersMultiRelationshipDataDocument {
         do {
-            return try await userCollectionVideosIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await userCollectionVideosIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -293,10 +289,11 @@ internal class UserCollectionVideosAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User collection videos id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<UserCollectionVideosOwnersMultiRelationshipDataDocument> 
      */
-    internal class func userCollectionVideosIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionVideosOwnersMultiRelationshipDataDocument> {
+    internal class func userCollectionVideosIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<UserCollectionVideosOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/userCollectionVideos/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -307,6 +304,7 @@ internal class UserCollectionVideosAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 

@@ -15,51 +15,25 @@ public enum UserDataExportsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userDataExportsGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toUserDataExportsAPIEnum() -> UserDataExportsAPI.IncludeLinkage_userDataExportsGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get multiple userDataExports.
      
      - returns: UserDataExportsMultiResourceDataDocument
      */
-	public static func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [UserDataExportsAPITidal.IncludeLinkage_userDataExportsGet]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument {
+	public static func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDataExportsAPI.userDataExportsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserDataExportsAPIEnum() }, pageCursor: pageCursor)
+			UserDataExportsAPI.userDataExportsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
-
-	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userDataExportsIdGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toUserDataExportsAPIEnum() -> UserDataExportsAPI.IncludeLinkage_userDataExportsIdGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
 
 	/**
      Get single userDataExport.
      
      - returns: UserDataExportsSingleResourceDataDocument
      */
-	public static func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [UserDataExportsAPITidal.IncludeLinkage_userDataExportsIdGet]? = nil) async throws -> UserDataExportsSingleResourceDataDocument {
+	public static func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserDataExportsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDataExportsAPI.userDataExportsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserDataExportsAPIEnum() })
+			UserDataExportsAPI.userDataExportsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -69,9 +43,9 @@ public enum UserDataExportsAPITidal {
      
      - returns: UserDataExportsOwnersMultiRelationshipDataDocument
      */
-	public static func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument {
+	public static func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDataExportsAPI.userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			UserDataExportsAPI.userDataExportsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

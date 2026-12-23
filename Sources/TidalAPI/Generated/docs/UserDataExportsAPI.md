@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 # **userDataExportsGet**
 ```swift
-    open class func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsGet]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument
+    open class func userDataExportsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsMultiResourceDataDocument
 ```
 
 Get multiple userDataExports.
@@ -26,7 +26,7 @@ import OpenAPIClient
 
 let filterOwnersId = ["inner_example"] // [String] | The authenticated user; exports of other users are never listed. Also accepts `me`.
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: owners (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get multiple userDataExports.
@@ -44,7 +44,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterOwnersId** | [**[String]**](String.md) | The authenticated user; exports of other users are never listed. Also accepts &#x60;me&#x60;. | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: owners | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -64,7 +64,7 @@ Name | Type | Description  | Notes
 
 # **userDataExportsIdGet**
 ```swift
-    open class func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userDataExportsIdGet]? = nil) async throws -> UserDataExportsSingleResourceDataDocument
+    open class func userDataExportsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserDataExportsSingleResourceDataDocument
 ```
 
 Get single userDataExport.
@@ -78,7 +78,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | 
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: owners (optional)
 
 // Get single userDataExport.
 do {
@@ -95,7 +95,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: owners | [optional] 
 
 ### Return type
 
@@ -114,7 +114,7 @@ Name | Type | Description  | Notes
 
 # **userDataExportsIdRelationshipsOwnersGet**
 ```swift
-    open class func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument
+    open class func userDataExportsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserDataExportsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -128,11 +128,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | 
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await UserDataExportsAPI.userDataExportsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await UserDataExportsAPI.userDataExportsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -145,6 +146,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** |  | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type
@@ -176,7 +178,7 @@ Requests an export of the selected data types of the authenticated user's data, 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+let idempotencyKey = "idempotencyKey_example" // String | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
 let userDataExportsCreateOperationPayload = UserDataExportsCreateOperation_Payload(data: UserDataExportsCreateOperation_Payload_Data(attributes: UserDataExportsCreateOperation_Payload_Data_Attributes(dataTypes: ["dataTypes_example"]), type: "type_example"), meta: UserDataExportsCreateOperation_Payload_Meta(locale: "locale_example")) // UserDataExportsCreateOperationPayload |  (optional)
 
 // Create single userDataExport.
@@ -192,7 +194,7 @@ do {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. | [optional] 
+ **idempotencyKey** | **String** | Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. | [optional] 
  **userDataExportsCreateOperationPayload** | [**UserDataExportsCreateOperationPayload**](UserDataExportsCreateOperationPayload.md) |  | [optional] 
 
 ### Return type

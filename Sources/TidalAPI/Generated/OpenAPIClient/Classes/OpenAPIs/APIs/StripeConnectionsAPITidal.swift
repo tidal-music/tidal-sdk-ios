@@ -15,26 +15,13 @@ public enum StripeConnectionsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_stripeConnectionsGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toStripeConnectionsAPIEnum() -> StripeConnectionsAPI.IncludeLinkage_stripeConnectionsGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get multiple stripeConnections.
      
      - returns: StripeConnectionsMultiResourceDataDocument
      */
-	public static func stripeConnectionsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [StripeConnectionsAPITidal.IncludeLinkage_stripeConnectionsGet]? = nil) async throws -> StripeConnectionsMultiResourceDataDocument {
+	public static func stripeConnectionsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StripeConnectionsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			StripeConnectionsAPI.stripeConnectionsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toStripeConnectionsAPIEnum() })
+			StripeConnectionsAPI.stripeConnectionsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum StripeConnectionsAPITidal {
      
      - returns: StripeConnectionsOwnersMultiRelationshipDataDocument
      */
-	public static func stripeConnectionsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StripeConnectionsOwnersMultiRelationshipDataDocument {
+	public static func stripeConnectionsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StripeConnectionsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			StripeConnectionsAPI.stripeConnectionsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			StripeConnectionsAPI.stripeConnectionsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

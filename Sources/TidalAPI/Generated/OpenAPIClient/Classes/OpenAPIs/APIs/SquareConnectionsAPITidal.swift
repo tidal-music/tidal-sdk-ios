@@ -15,28 +15,13 @@ public enum SquareConnectionsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_squareConnectionsIdGet: String, CaseIterable {
-		case selectedsite = "selectedSite"
-		case sites = "sites"
-
-		func toSquareConnectionsAPIEnum() -> SquareConnectionsAPI.IncludeLinkage_squareConnectionsIdGet {
-			switch self {
-			case .selectedsite: return .selectedsite
-			case .sites: return .sites
-			}
-		}
-	}
-
-	/**
      Get single squareConnection.
      
      - returns: SquareConnectionsSingleResourceDataDocument
      */
-	public static func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [SquareConnectionsAPITidal.IncludeLinkage_squareConnectionsIdGet]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument {
+	public static func squareConnectionsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareConnectionsAPI.squareConnectionsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toSquareConnectionsAPIEnum() })
+			SquareConnectionsAPI.squareConnectionsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -46,9 +31,9 @@ public enum SquareConnectionsAPITidal {
      
      - returns: SquareConnectionsSelectedSiteSingleRelationshipDataDocument
      */
-	public static func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument {
+	public static func squareConnectionsIdRelationshipsSelectedSiteGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> SquareConnectionsSelectedSiteSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareConnectionsAPI.squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: id, include: include)
+			SquareConnectionsAPI.squareConnectionsIdRelationshipsSelectedSiteGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -70,9 +55,9 @@ public enum SquareConnectionsAPITidal {
      
      - returns: SquareConnectionsSitesMultiRelationshipDataDocument
      */
-	public static func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument {
+	public static func squareConnectionsIdRelationshipsSitesGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> SquareConnectionsSitesMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			SquareConnectionsAPI.squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			SquareConnectionsAPI.squareConnectionsIdRelationshipsSitesGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

@@ -17,11 +17,11 @@ public struct PlayQueuesFutureRelationshipUpdateOperationPayloadMeta: Codable, H
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     /** Relationship mutation mode. INCREMENTAL updates selected existing entries without adding or removing memberships; REPLACE_ALL replaces the complete membership and its order where applicable. Omission defaults to INCREMENTAL. */
-    public var mode: Mode? = .incremental
+    public var mode: Mode = .incremental
     public var positionBefore: String
 
     public init(
-        mode: Mode? = .incremental,
+        mode: Mode = .incremental,
         positionBefore: String
     ) {
         self.mode = mode
@@ -37,7 +37,7 @@ public struct PlayQueuesFutureRelationshipUpdateOperationPayloadMeta: Codable, H
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encodeIfPresent(mode, forKey: .mode)
+        try container.encode(mode, forKey: .mode)
         try container.encode(positionBefore, forKey: .positionBefore)
     }
 }

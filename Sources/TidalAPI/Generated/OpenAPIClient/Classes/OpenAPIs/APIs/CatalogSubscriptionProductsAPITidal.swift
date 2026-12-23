@@ -15,26 +15,13 @@ public enum CatalogSubscriptionProductsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_catalogSubscriptionProductsGet: String, CaseIterable {
-		case priceconfigurations = "priceConfigurations"
-
-		func toCatalogSubscriptionProductsAPIEnum() -> CatalogSubscriptionProductsAPI.IncludeLinkage_catalogSubscriptionProductsGet {
-			switch self {
-			case .priceconfigurations: return .priceconfigurations
-			}
-		}
-	}
-
-	/**
      Get multiple catalogSubscriptionProducts.
      
      - returns: CatalogSubscriptionProductsMultiResourceDataDocument
      */
-	public static func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [CatalogSubscriptionProductsAPITidal.IncludeLinkage_catalogSubscriptionProductsGet]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument {
+	public static func catalogSubscriptionProductsGet(countryCode: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> CatalogSubscriptionProductsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			CatalogSubscriptionProductsAPI.catalogSubscriptionProductsGetWithRequestBuilder(countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toCatalogSubscriptionProductsAPIEnum() })
+			CatalogSubscriptionProductsAPI.catalogSubscriptionProductsGetWithRequestBuilder(countryCode: countryCode, include: include, includeLinkage: includeLinkage)
 		}
 	}
 

@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **externalLinks** | [ExternalLink] | Album links external to TIDAL API | [optional] 
 **mediaTags** | **[String]** |  | 
 **numberOfItems** | **Int** | Number of items in album | 
+**numberOfTrackItems** | **Int** | Total number of tracks in the album, independent of the entries returned by the items relationship. | 
+**numberOfVideoItems** | **Int** | Total number of videos in the album, independent of the entries returned by the items relationship. | 
 **numberOfVolumes** | **Int** | Number of volumes | 
 **popularity** | **Double** | Popularity (0.0 - 1.0) | 
 **published** | **Bool** | Whether the album is published and available to everyone. Present only for uploaded albums. | [optional] 

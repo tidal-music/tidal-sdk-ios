@@ -12,10 +12,10 @@ import AnyCodable
 
 public struct UserRecommendationBlocksTracksAddMultiDataRelationshipWithResponse409ResponseBody: Codable, Hashable {
 
-    public var errors: [UserRecommendationBlocksArtistsAddMultiDataRelationshipWithResponse409ResponseBodyErrorsInner]
+    public var errors: [AlbumsArtistsUpdateMultiDataRelationship409ResponseBodyErrorsInner]
 
     public init(
-        errors: [UserRecommendationBlocksArtistsAddMultiDataRelationshipWithResponse409ResponseBodyErrorsInner]
+        errors: [AlbumsArtistsUpdateMultiDataRelationship409ResponseBodyErrorsInner]
     ) {
         self.errors = errors
     }

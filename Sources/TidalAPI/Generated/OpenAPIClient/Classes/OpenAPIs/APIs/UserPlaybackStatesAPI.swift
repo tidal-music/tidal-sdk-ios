@@ -13,26 +13,16 @@ import AnyCodable
 internal class UserPlaybackStatesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_userPlaybackStatesIdGet: String, CaseIterable {
-        case activeplayer = "activePlayer"
-        case availableplayers = "availablePlayers"
-        case changeeventstream = "changeEventStream"
-        case playqueue = "playQueue"
-    }
-
-    /**
      Get single userPlaybackState.
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: activePlayer, availablePlayers, changeEventStream, playQueue (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: activePlayer, availablePlayers, changeEventStream, playQueue (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: activePlayer.offlineInventory (optional)
      - returns: UserPlaybackStatesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userPlaybackStatesIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userPlaybackStatesIdGet]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesSingleResourceDataDocument {
+    internal class func userPlaybackStatesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesSingleResourceDataDocument {
         do {
             return try await userPlaybackStatesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -50,11 +40,11 @@ internal class UserPlaybackStatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: activePlayer, availablePlayers, changeEventStream, playQueue (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: activePlayer, availablePlayers, changeEventStream, playQueue (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: activePlayer.offlineInventory (optional)
      - returns: RequestBuilder<UserPlaybackStatesSingleResourceDataDocument> 
      */
-    internal class func userPlaybackStatesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_userPlaybackStatesIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesSingleResourceDataDocument> {
+    internal class func userPlaybackStatesIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesSingleResourceDataDocument> {
         var localVariablePath = "/userPlaybackStates/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -84,7 +74,7 @@ internal class UserPlaybackStatesAPI {
      Update single userPlaybackState.
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesUpdateOperationPayload: (body)  (optional)
      - returns: UserPlaybackStatesUpdateSingleResourceDataDocument
      */
@@ -101,12 +91,12 @@ internal class UserPlaybackStatesAPI {
     /**
      Update single userPlaybackState.
      - PATCH /userPlaybackStates/{id}
-     - Updates existing userPlaybackState.
+     - Atomically applies active-player selection, then playback status.
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserPlaybackStatesUpdateSingleResourceDataDocument> 
      */
@@ -137,13 +127,14 @@ internal class UserPlaybackStatesAPI {
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: activePlayer (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included activePlayer resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: activePlayer.offlineInventory (optional)
      - returns: UserPlaybackStatesActivePlayerSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userPlaybackStatesIdRelationshipsActivePlayerGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesActivePlayerSingleRelationshipDataDocument {
+    internal class func userPlaybackStatesIdRelationshipsActivePlayerGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesActivePlayerSingleRelationshipDataDocument {
         do {
-            return try await userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -159,10 +150,11 @@ internal class UserPlaybackStatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: activePlayer (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included activePlayer resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: activePlayer.offlineInventory (optional)
      - returns: RequestBuilder<UserPlaybackStatesActivePlayerSingleRelationshipDataDocument> 
      */
-    internal class func userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesActivePlayerSingleRelationshipDataDocument> {
+    internal class func userPlaybackStatesIdRelationshipsActivePlayerGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesActivePlayerSingleRelationshipDataDocument> {
         var localVariablePath = "/userPlaybackStates/{id}/relationships/activePlayer"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -173,6 +165,7 @@ internal class UserPlaybackStatesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -191,7 +184,7 @@ internal class UserPlaybackStatesAPI {
      Update activePlayer relationship (\"to-one\").
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesActivePlayerRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: UserPlaybackStatesActivePlayerUpdateSingleRelationshipDataDocument
      */
@@ -213,7 +206,7 @@ internal class UserPlaybackStatesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesActivePlayerRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserPlaybackStatesActivePlayerUpdateSingleRelationshipDataDocument> 
      */
@@ -243,7 +236,7 @@ internal class UserPlaybackStatesAPI {
      Delete from availablePlayers relationship (\"to-many\").
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesAvailablePlayersRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: MutationResponseDocument
      */
@@ -265,7 +258,7 @@ internal class UserPlaybackStatesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesAvailablePlayersRelationshipRemoveOperationPayload: (body)  (optional)
      - returns: RequestBuilder<MutationResponseDocument> 
      */
@@ -296,14 +289,15 @@ internal class UserPlaybackStatesAPI {
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: availablePlayers (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included availablePlayers resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: availablePlayers.offlineInventory (optional)
      - returns: UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userPlaybackStatesIdRelationshipsAvailablePlayersGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument {
+    internal class func userPlaybackStatesIdRelationshipsAvailablePlayersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument {
         do {
-            return try await userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
+            return try await userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -319,11 +313,12 @@ internal class UserPlaybackStatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: availablePlayers (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included availablePlayers resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: availablePlayers.offlineInventory (optional)
      - returns: RequestBuilder<UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument> 
      */
-    internal class func userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument> {
+    internal class func userPlaybackStatesIdRelationshipsAvailablePlayersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesAvailablePlayersMultiRelationshipDataDocument> {
         var localVariablePath = "/userPlaybackStates/{id}/relationships/availablePlayers"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -334,6 +329,7 @@ internal class UserPlaybackStatesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
@@ -353,7 +349,7 @@ internal class UserPlaybackStatesAPI {
      Add to availablePlayers relationship (\"to-many\").
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesAvailablePlayersRelationshipAddOperationPayload: (body)  (optional)
      - returns: UserPlaybackStatesAvailablePlayersAddMultiRelationshipDataDocument
      */
@@ -375,7 +371,7 @@ internal class UserPlaybackStatesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesAvailablePlayersRelationshipAddOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserPlaybackStatesAvailablePlayersAddMultiRelationshipDataDocument> 
      */
@@ -458,13 +454,14 @@ internal class UserPlaybackStatesAPI {
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: playQueue (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playQueue resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playQueue.current (optional)
      - returns: UserPlaybackStatesPlayQueueSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func userPlaybackStatesIdRelationshipsPlayQueueGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesPlayQueueSingleRelationshipDataDocument {
+    internal class func userPlaybackStatesIdRelationshipsPlayQueueGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> UserPlaybackStatesPlayQueueSingleRelationshipDataDocument {
         do {
-            return try await userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -480,10 +477,11 @@ internal class UserPlaybackStatesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
      - parameter include: (query) Include related resources. Available relationships: playQueue (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playQueue resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playQueue.current (optional)
      - returns: RequestBuilder<UserPlaybackStatesPlayQueueSingleRelationshipDataDocument> 
      */
-    internal class func userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesPlayQueueSingleRelationshipDataDocument> {
+    internal class func userPlaybackStatesIdRelationshipsPlayQueueGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<UserPlaybackStatesPlayQueueSingleRelationshipDataDocument> {
         var localVariablePath = "/userPlaybackStates/{id}/relationships/playQueue"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -494,6 +492,7 @@ internal class UserPlaybackStatesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -512,7 +511,7 @@ internal class UserPlaybackStatesAPI {
      Update playQueue relationship (\"to-one\").
      
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesPlayQueueRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: UserPlaybackStatesPlayQueueUpdateSingleRelationshipDataDocument
      */
@@ -534,7 +533,7 @@ internal class UserPlaybackStatesAPI {
        - type: oauth2
        - name: Authorization_Code_PKCE
      - parameter id: (path) User playback session id. Use &#x60;me&#x60; for the authenticated user&#39;s resource 
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter userPlaybackStatesPlayQueueRelationshipUpdateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<UserPlaybackStatesPlayQueueUpdateSingleRelationshipDataDocument> 
      */

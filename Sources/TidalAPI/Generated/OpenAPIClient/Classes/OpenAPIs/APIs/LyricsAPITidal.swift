@@ -27,28 +27,13 @@ public enum LyricsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_lyricsIdGet: String, CaseIterable {
-		case owners = "owners"
-		case track = "track"
-
-		func toLyricsAPIEnum() -> LyricsAPI.IncludeLinkage_lyricsIdGet {
-			switch self {
-			case .owners: return .owners
-			case .track: return .track
-			}
-		}
-	}
-
-	/**
      Get single lyric.
      
      - returns: LyricsSingleResourceDataDocument
      */
-	public static func lyricsIdGet(id: String, include: [String]? = nil, includeLinkage: [LyricsAPITidal.IncludeLinkage_lyricsIdGet]? = nil, replaceMedia: String? = nil) async throws -> LyricsSingleResourceDataDocument {
+	public static func lyricsIdGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> LyricsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			LyricsAPI.lyricsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toLyricsAPIEnum() }, replaceMedia: replaceMedia)
+			LyricsAPI.lyricsIdGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -70,9 +55,9 @@ public enum LyricsAPITidal {
      
      - returns: LyricsOwnersMultiRelationshipDataDocument
      */
-	public static func lyricsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> LyricsOwnersMultiRelationshipDataDocument {
+	public static func lyricsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> LyricsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			LyricsAPI.lyricsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			LyricsAPI.lyricsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -82,9 +67,9 @@ public enum LyricsAPITidal {
      
      - returns: LyricsTrackSingleRelationshipDataDocument
      */
-	public static func lyricsIdRelationshipsTrackGet(id: String, countryCode: String? = nil, include: [String]? = nil, replaceMedia: String? = nil) async throws -> LyricsTrackSingleRelationshipDataDocument {
+	public static func lyricsIdRelationshipsTrackGet(id: String, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> LyricsTrackSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			LyricsAPI.lyricsIdRelationshipsTrackGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, replaceMedia: replaceMedia)
+			LyricsAPI.lyricsIdRelationshipsTrackGetWithRequestBuilder(id: id, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

@@ -13,25 +13,16 @@ import AnyCodable
 internal class ContentClaimsAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_contentClaimsGet: String, CaseIterable {
-        case claimedresource = "claimedResource"
-        case claimingartist = "claimingArtist"
-        case owners = "owners"
-    }
-
-    /**
      Get multiple contentClaims.
      
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: claimedResource, claimingArtist, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: claimedResource, claimingArtist, owners (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: ContentClaimsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func contentClaimsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_contentClaimsGet]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsMultiResourceDataDocument {
+    internal class func contentClaimsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsMultiResourceDataDocument {
         do {
             return try await contentClaimsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -49,11 +40,11 @@ internal class ContentClaimsAPI {
        - name: Authorization_Code_PKCE
      - parameter filterOwnersId: (query) User id. Also accepts &#x60;me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: claimedResource, claimingArtist, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: claimedResource, claimingArtist, owners (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: RequestBuilder<ContentClaimsMultiResourceDataDocument> 
      */
-    internal class func contentClaimsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_contentClaimsGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsMultiResourceDataDocument> {
+    internal class func contentClaimsGetWithRequestBuilder(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsMultiResourceDataDocument> {
         let localVariablePath = "/contentClaims"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -78,25 +69,16 @@ internal class ContentClaimsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_contentClaimsIdGet: String, CaseIterable {
-        case claimedresource = "claimedResource"
-        case claimingartist = "claimingArtist"
-        case owners = "owners"
-    }
-
-    /**
      Get single contentClaim.
      
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimedResource, claimingArtist, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: claimedResource, claimingArtist, owners (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: ContentClaimsSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func contentClaimsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_contentClaimsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsSingleResourceDataDocument {
+    internal class func contentClaimsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsSingleResourceDataDocument {
         do {
             return try await contentClaimsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -114,11 +96,11 @@ internal class ContentClaimsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimedResource, claimingArtist, owners (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: claimedResource, claimingArtist, owners (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: RequestBuilder<ContentClaimsSingleResourceDataDocument> 
      */
-    internal class func contentClaimsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_contentClaimsIdGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsSingleResourceDataDocument> {
+    internal class func contentClaimsIdGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsSingleResourceDataDocument> {
         var localVariablePath = "/contentClaims/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -149,13 +131,14 @@ internal class ContentClaimsAPI {
      
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimedResource (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included claimedResource resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: ContentClaimsClaimedResourceSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func contentClaimsIdRelationshipsClaimedResourceGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsClaimedResourceSingleRelationshipDataDocument {
+    internal class func contentClaimsIdRelationshipsClaimedResourceGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsClaimedResourceSingleRelationshipDataDocument {
         do {
-            return try await contentClaimsIdRelationshipsClaimedResourceGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await contentClaimsIdRelationshipsClaimedResourceGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -171,10 +154,11 @@ internal class ContentClaimsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimedResource (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included claimedResource resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimedResource (optional)
      - returns: RequestBuilder<ContentClaimsClaimedResourceSingleRelationshipDataDocument> 
      */
-    internal class func contentClaimsIdRelationshipsClaimedResourceGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsClaimedResourceSingleRelationshipDataDocument> {
+    internal class func contentClaimsIdRelationshipsClaimedResourceGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsClaimedResourceSingleRelationshipDataDocument> {
         var localVariablePath = "/contentClaims/{id}/relationships/claimedResource"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -185,6 +169,7 @@ internal class ContentClaimsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -204,13 +189,14 @@ internal class ContentClaimsAPI {
      
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimingArtist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included claimingArtist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimingArtist.albums (optional)
      - returns: ContentClaimsClaimingArtistSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func contentClaimsIdRelationshipsClaimingArtistGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsClaimingArtistSingleRelationshipDataDocument {
+    internal class func contentClaimsIdRelationshipsClaimingArtistGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ContentClaimsClaimingArtistSingleRelationshipDataDocument {
         do {
-            return try await contentClaimsIdRelationshipsClaimingArtistGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await contentClaimsIdRelationshipsClaimingArtistGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -226,10 +212,11 @@ internal class ContentClaimsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: claimingArtist (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included claimingArtist resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: claimingArtist.albums (optional)
      - returns: RequestBuilder<ContentClaimsClaimingArtistSingleRelationshipDataDocument> 
      */
-    internal class func contentClaimsIdRelationshipsClaimingArtistGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsClaimingArtistSingleRelationshipDataDocument> {
+    internal class func contentClaimsIdRelationshipsClaimingArtistGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<ContentClaimsClaimingArtistSingleRelationshipDataDocument> {
         var localVariablePath = "/contentClaims/{id}/relationships/claimingArtist"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -240,6 +227,7 @@ internal class ContentClaimsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 
@@ -259,13 +247,14 @@ internal class ContentClaimsAPI {
      
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: ContentClaimsOwnersMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func contentClaimsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ContentClaimsOwnersMultiRelationshipDataDocument {
+    internal class func contentClaimsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ContentClaimsOwnersMultiRelationshipDataDocument {
         do {
-            return try await contentClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor).execute().body
+            return try await contentClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -281,10 +270,11 @@ internal class ContentClaimsAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Content claim id 
      - parameter include: (query) Include related resources. Available relationships: owners (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included owners resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - returns: RequestBuilder<ContentClaimsOwnersMultiRelationshipDataDocument> 
      */
-    internal class func contentClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ContentClaimsOwnersMultiRelationshipDataDocument> {
+    internal class func contentClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) -> RequestBuilder<ContentClaimsOwnersMultiRelationshipDataDocument> {
         var localVariablePath = "/contentClaims/{id}/relationships/owners"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -295,6 +285,7 @@ internal class ContentClaimsAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
         ])
 
@@ -312,7 +303,7 @@ internal class ContentClaimsAPI {
     /**
      Create single contentClaim.
      
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter contentClaimsCreateOperationPayload: (body)  (optional)
      - returns: ContentClaimsCreateSingleResourceDataDocument
      */
@@ -333,7 +324,7 @@ internal class ContentClaimsAPI {
      - OAuth:
        - type: oauth2
        - name: Authorization_Code_PKCE
-     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 422 error is returned. (optional)
+     - parameter idempotencyKey: (header) Unique idempotency key for safe retry of mutation requests. If the same caller repeats a key with the same method, path, query and payload, the original response is replayed. If the request differs, a 409 error is returned. (optional)
      - parameter contentClaimsCreateOperationPayload: (body)  (optional)
      - returns: RequestBuilder<ContentClaimsCreateSingleResourceDataDocument> 
      */

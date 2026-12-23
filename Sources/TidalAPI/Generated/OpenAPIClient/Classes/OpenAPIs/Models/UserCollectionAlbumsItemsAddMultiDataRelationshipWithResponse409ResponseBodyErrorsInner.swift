@@ -15,7 +15,8 @@ public struct UserCollectionAlbumsItemsAddMultiDataRelationshipWithResponse409Re
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case duplicateItemsInCollection = "DUPLICATE_ITEMS_IN_COLLECTION"
         case idempotentRequestInProgress = "IDEMPOTENT_REQUEST_IN_PROGRESS"
-        case tooManyItemsInCollection = "TOO_MANY_ITEMS_IN_COLLECTION"
+        case idempotentRequestPayloadMismatch = "IDEMPOTENT_REQUEST_PAYLOAD_MISMATCH"
+        case quotaExceeded = "QUOTA_EXCEEDED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public var code: Code

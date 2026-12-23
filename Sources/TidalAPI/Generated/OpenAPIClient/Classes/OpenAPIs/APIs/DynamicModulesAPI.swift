@@ -36,14 +36,6 @@ internal class DynamicModulesAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_dynamicModulesGet: String, CaseIterable {
-        case items = "items"
-        case seeditem = "seedItem"
-    }
-
-    /**
      Get multiple dynamicModules.
      
      - parameter clientVersion: (query) Client version number 
@@ -52,14 +44,14 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items, seedItem (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, seedItem (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: DynamicModulesMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dynamicModulesGet(clientVersion: String, deviceType: DeviceType_dynamicModulesGet, filterId: [String], systemType: SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dynamicModulesGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesMultiResourceDataDocument {
+    internal class func dynamicModulesGet(clientVersion: String, deviceType: DeviceType_dynamicModulesGet, filterId: [String], systemType: SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesMultiResourceDataDocument {
         do {
             return try await dynamicModulesGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, filterId: filterId, systemType: systemType, countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -84,13 +76,13 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items, seedItem (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, seedItem (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: RequestBuilder<DynamicModulesMultiResourceDataDocument> 
      */
-    internal class func dynamicModulesGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesGet, filterId: [String], systemType: SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dynamicModulesGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesMultiResourceDataDocument> {
+    internal class func dynamicModulesGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesGet, filterId: [String], systemType: SystemType_dynamicModulesGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesMultiResourceDataDocument> {
         let localVariablePath = "/dynamicModules"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -144,14 +136,6 @@ internal class DynamicModulesAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_dynamicModulesIdGet: String, CaseIterable {
-        case items = "items"
-        case seeditem = "seedItem"
-    }
-
-    /**
      Get single dynamicModule.
      
      - parameter clientVersion: (query) Client version number 
@@ -160,14 +144,14 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items, seedItem (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, seedItem (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: DynamicModulesSingleResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dynamicModulesIdGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdGet, id: String, systemType: SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dynamicModulesIdGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSingleResourceDataDocument {
+    internal class func dynamicModulesIdGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdGet, id: String, systemType: SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSingleResourceDataDocument {
         do {
             return try await dynamicModulesIdGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, id: id, systemType: systemType, countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -192,13 +176,13 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items, seedItem (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: items, seedItem (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: RequestBuilder<DynamicModulesSingleResourceDataDocument> 
      */
-    internal class func dynamicModulesIdGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdGet, id: String, systemType: SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_dynamicModulesIdGet]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesSingleResourceDataDocument> {
+    internal class func dynamicModulesIdGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdGet, id: String, systemType: SystemType_dynamicModulesIdGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesSingleResourceDataDocument> {
         var localVariablePath = "/dynamicModules/{id}"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -262,6 +246,7 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
@@ -269,9 +254,9 @@ internal class DynamicModulesAPI {
      - returns: DynamicModulesItemsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dynamicModulesIdRelationshipsItemsGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesItemsMultiRelationshipDataDocument {
+    internal class func dynamicModulesIdRelationshipsItemsGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesItemsMultiRelationshipDataDocument {
         do {
-            return try await dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, id: id, systemType: systemType, countryCode: countryCode, include: include, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
+            return try await dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, id: id, systemType: systemType, countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -294,13 +279,14 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: items (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included items resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: items (optional)
      - returns: RequestBuilder<DynamicModulesItemsMultiRelationshipDataDocument> 
      */
-    internal class func dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesItemsMultiRelationshipDataDocument> {
+    internal class func dynamicModulesIdRelationshipsItemsGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsItemsGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsItemsGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesItemsMultiRelationshipDataDocument> {
         var localVariablePath = "/dynamicModules/{id}/relationships/items"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -315,6 +301,7 @@ internal class DynamicModulesAPI {
             "systemType": (wrappedValue: systemType.encodeToJSON(), isExplode: true),
             "countryCode": (wrappedValue: countryCode?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "locale": (wrappedValue: locale?.encodeToJSON(), isExplode: true),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "refreshSeed": (wrappedValue: refreshSeed?.encodeToJSON(), isExplode: true),
@@ -364,15 +351,16 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: seedItem (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included seedItem resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: seedItem (optional)
      - returns: DynamicModulesSeedItemSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func dynamicModulesIdRelationshipsSeedItemGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSeedItemSingleRelationshipDataDocument {
+    internal class func dynamicModulesIdRelationshipsSeedItemGet(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) async throws -> DynamicModulesSeedItemSingleRelationshipDataDocument {
         do {
-            return try await dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, id: id, systemType: systemType, countryCode: countryCode, include: include, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
+            return try await dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: clientVersion, deviceType: deviceType, id: id, systemType: systemType, countryCode: countryCode, include: include, includeLinkage: includeLinkage, locale: locale, refreshSeed: refreshSeed, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -395,12 +383,13 @@ internal class DynamicModulesAPI {
      - parameter systemType: (query) The system type of the device making the request 
      - parameter countryCode: (query) ISO 3166-1 alpha-2 country code (optional)
      - parameter include: (query) Include related resources. Available relationships: seedItem (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included seedItem resources without related content. (optional)
      - parameter locale: (query) BCP 47 locale (e.g., en-US, nb-NO, pt-BR). Defaults to en-US if not provided or unsupported. (optional, default to "en-US")
      - parameter refreshSeed: (query) Stable seed used to keep dynamic page and module results consistent across a client session. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: seedItem (optional)
      - returns: RequestBuilder<DynamicModulesSeedItemSingleRelationshipDataDocument> 
      */
-    internal class func dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesSeedItemSingleRelationshipDataDocument> {
+    internal class func dynamicModulesIdRelationshipsSeedItemGetWithRequestBuilder(clientVersion: String, deviceType: DeviceType_dynamicModulesIdRelationshipsSeedItemGet, id: String, systemType: SystemType_dynamicModulesIdRelationshipsSeedItemGet, countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, refreshSeed: String? = nil, replaceMedia: String? = nil) -> RequestBuilder<DynamicModulesSeedItemSingleRelationshipDataDocument> {
         var localVariablePath = "/dynamicModules/{id}/relationships/seedItem"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -415,6 +404,7 @@ internal class DynamicModulesAPI {
             "systemType": (wrappedValue: systemType.encodeToJSON(), isExplode: true),
             "countryCode": (wrappedValue: countryCode?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "locale": (wrappedValue: locale?.encodeToJSON(), isExplode: true),
             "refreshSeed": (wrappedValue: refreshSeed?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),

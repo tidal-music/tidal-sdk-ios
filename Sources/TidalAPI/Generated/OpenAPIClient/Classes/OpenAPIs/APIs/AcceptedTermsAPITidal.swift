@@ -34,28 +34,13 @@ public enum AcceptedTermsAPITidal {
 	}
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_acceptedTermsGet: String, CaseIterable {
-		case owners = "owners"
-		case terms = "terms"
-
-		func toAcceptedTermsAPIEnum() -> AcceptedTermsAPI.IncludeLinkage_acceptedTermsGet {
-			switch self {
-			case .owners: return .owners
-			case .terms: return .terms
-			}
-		}
-	}
-
-	/**
      Get multiple acceptedTerms.
      
      - returns: AcceptedTermsMultiResourceDataDocument
      */
-	public static func acceptedTermsGet(filterOwnersId: [String], filterTermsTermsType: [AcceptedTermsAPITidal.FilterTermsTermsType_acceptedTermsGet], filterTermsIsLatestVersion: [String]? = nil, include: [String]? = nil, includeLinkage: [AcceptedTermsAPITidal.IncludeLinkage_acceptedTermsGet]? = nil) async throws -> AcceptedTermsMultiResourceDataDocument {
+	public static func acceptedTermsGet(filterOwnersId: [String], filterTermsTermsType: [AcceptedTermsAPITidal.FilterTermsTermsType_acceptedTermsGet], filterTermsIsLatestVersion: [String]? = nil, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> AcceptedTermsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			AcceptedTermsAPI.acceptedTermsGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterTermsTermsType: filterTermsTermsType.compactMap { $0.toAcceptedTermsAPIEnum() }, filterTermsIsLatestVersion: filterTermsIsLatestVersion, include: include, includeLinkage: includeLinkage?.compactMap { $0.toAcceptedTermsAPIEnum() })
+			AcceptedTermsAPI.acceptedTermsGetWithRequestBuilder(filterOwnersId: filterOwnersId, filterTermsTermsType: filterTermsTermsType.compactMap { $0.toAcceptedTermsAPIEnum() }, filterTermsIsLatestVersion: filterTermsIsLatestVersion, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -65,9 +50,9 @@ public enum AcceptedTermsAPITidal {
      
      - returns: AcceptedTermsOwnersMultiRelationshipDataDocument
      */
-	public static func acceptedTermsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> AcceptedTermsOwnersMultiRelationshipDataDocument {
+	public static func acceptedTermsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> AcceptedTermsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			AcceptedTermsAPI.acceptedTermsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			AcceptedTermsAPI.acceptedTermsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

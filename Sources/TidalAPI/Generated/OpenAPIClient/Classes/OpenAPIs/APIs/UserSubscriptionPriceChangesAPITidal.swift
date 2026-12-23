@@ -15,26 +15,13 @@ public enum UserSubscriptionPriceChangesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userSubscriptionPriceChangesGet: String, CaseIterable {
-		case decision = "decision"
-
-		func toUserSubscriptionPriceChangesAPIEnum() -> UserSubscriptionPriceChangesAPI.IncludeLinkage_userSubscriptionPriceChangesGet {
-			switch self {
-			case .decision: return .decision
-			}
-		}
-	}
-
-	/**
      Get multiple userSubscriptionPriceChanges.
      
      - returns: UserSubscriptionPriceChangesMultiResourceDataDocument
      */
-	public static func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [UserSubscriptionPriceChangesAPITidal.IncludeLinkage_userSubscriptionPriceChangesGet]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument {
+	public static func userSubscriptionPriceChangesGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserSubscriptionPriceChangesAPIEnum() })
+			UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum UserSubscriptionPriceChangesAPITidal {
      
      - returns: UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument
      */
-	public static func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument {
+	public static func userSubscriptionPriceChangesIdRelationshipsDecisionGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> UserSubscriptionPriceChangesDecisionSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: id, include: include)
+			UserSubscriptionPriceChangesAPI.userSubscriptionPriceChangesIdRelationshipsDecisionGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 }

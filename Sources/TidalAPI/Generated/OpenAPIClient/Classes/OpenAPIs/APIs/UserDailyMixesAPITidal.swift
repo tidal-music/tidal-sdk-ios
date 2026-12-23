@@ -15,26 +15,13 @@ public enum UserDailyMixesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userDailyMixesIdGet: String, CaseIterable {
-		case items = "items"
-
-		func toUserDailyMixesAPIEnum() -> UserDailyMixesAPI.IncludeLinkage_userDailyMixesIdGet {
-			switch self {
-			case .items: return .items
-			}
-		}
-	}
-
-	/**
      Get single userDailyMixe.
      
      - returns: UserDailyMixesSingleResourceDataDocument
      */
-	public static func userDailyMixesIdGet(id: String, include: [String]? = nil, includeLinkage: [UserDailyMixesAPITidal.IncludeLinkage_userDailyMixesIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserDailyMixesSingleResourceDataDocument {
+	public static func userDailyMixesIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserDailyMixesSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDailyMixesAPI.userDailyMixesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserDailyMixesAPIEnum() }, locale: locale, replaceMedia: replaceMedia)
+			UserDailyMixesAPI.userDailyMixesIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum UserDailyMixesAPITidal {
      
      - returns: UserDailyMixesItemsMultiRelationshipDataDocument
      */
-	public static func userDailyMixesIdRelationshipsItemsGet(id: String, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserDailyMixesItemsMultiRelationshipDataDocument {
+	public static func userDailyMixesIdRelationshipsItemsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> UserDailyMixesItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserDailyMixesAPI.userDailyMixesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			UserDailyMixesAPI.userDailyMixesIdRelationshipsItemsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 }

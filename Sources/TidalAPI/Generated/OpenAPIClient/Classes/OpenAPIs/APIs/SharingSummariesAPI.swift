@@ -13,23 +13,16 @@ import AnyCodable
 internal class SharingSummariesAPI {
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_sharingSummariesGet: String, CaseIterable {
-        case subject = "subject"
-    }
-
-    /**
      Get multiple sharingSummaries.
      
      - parameter filterSubject: (query) Filter by subject. Also accepts &#x60;folders:me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: SharingSummariesMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func sharingSummariesGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_sharingSummariesGet]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesMultiResourceDataDocument {
+    internal class func sharingSummariesGet(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesMultiResourceDataDocument {
         do {
             return try await sharingSummariesGetWithRequestBuilder(filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -47,11 +40,11 @@ internal class SharingSummariesAPI {
        - name: Authorization_Code_PKCE
      - parameter filterSubject: (query) Filter by subject. Also accepts &#x60;folders:me&#x60;. 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: subject (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<SharingSummariesMultiResourceDataDocument> 
      */
-    internal class func sharingSummariesGetWithRequestBuilder(filterSubject: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_sharingSummariesGet]? = nil, replaceMedia: String? = nil) -> RequestBuilder<SharingSummariesMultiResourceDataDocument> {
+    internal class func sharingSummariesGetWithRequestBuilder(filterSubject: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<SharingSummariesMultiResourceDataDocument> {
         let localVariablePath = "/sharingSummaries"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -80,13 +73,14 @@ internal class SharingSummariesAPI {
      
      - parameter id: (path) Opaque sharing summary ID 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: SharingSummariesSubjectSingleRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func sharingSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesSubjectSingleRelationshipDataDocument {
+    internal class func sharingSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> SharingSummariesSubjectSingleRelationshipDataDocument {
         do {
-            return try await sharingSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia).execute().body
+            return try await sharingSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -102,10 +96,11 @@ internal class SharingSummariesAPI {
        - name: Authorization_Code_PKCE
      - parameter id: (path) Opaque sharing summary ID 
      - parameter include: (query) Include related resources. Available relationships: subject (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included subject resources without related content. (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: subject (optional)
      - returns: RequestBuilder<SharingSummariesSubjectSingleRelationshipDataDocument> 
      */
-    internal class func sharingSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<SharingSummariesSubjectSingleRelationshipDataDocument> {
+    internal class func sharingSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) -> RequestBuilder<SharingSummariesSubjectSingleRelationshipDataDocument> {
         var localVariablePath = "/sharingSummaries/{id}/relationships/subject"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -116,6 +111,7 @@ internal class SharingSummariesAPI {
         var localVariableUrlComponents = URLComponents(string: localVariableURLString)
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
         ])
 

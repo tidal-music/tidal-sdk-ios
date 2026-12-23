@@ -33,18 +33,6 @@ internal class SearchResultsAPI {
     }
 
     /**
-     * enum for parameter includeLinkage
-     */
-    public enum IncludeLinkage_searchResultsGet: String, CaseIterable {
-        case albums = "albums"
-        case artists = "artists"
-        case playlists = "playlists"
-        case tophits = "topHits"
-        case tracks = "tracks"
-        case videos = "videos"
-    }
-
-    /**
      * enum for parameter systemType
      */
     public enum SystemType_searchResultsGet: String, CaseIterable {
@@ -64,13 +52,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: albums, artists, playlists, topHits, tracks, videos (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: albums, artists, playlists, topHits, tracks, videos (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsMultiResourceDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsGet(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsGet? = nil, explicitFilter: ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_searchResultsGet]? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsGet? = nil) async throws -> SearchResultsMultiResourceDataDocument {
+    internal class func searchResultsGet(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsGet? = nil, explicitFilter: ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsGet? = nil) async throws -> SearchResultsMultiResourceDataDocument {
         do {
             return try await searchResultsGetWithRequestBuilder(filterQuery: filterQuery, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
@@ -95,12 +83,12 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: albums, artists, playlists, topHits, tracks, videos (optional)
-     - parameter includeLinkage: (query) Comma-separated direct relationships to return as linkage only, without related content. (optional)
+     - parameter includeLinkage: (query) Return relationship linkage without related content. Available direct relationships: albums, artists, playlists, topHits, tracks, videos (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsMultiResourceDataDocument> 
      */
-    internal class func searchResultsGetWithRequestBuilder(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsGet? = nil, explicitFilter: ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [IncludeLinkage_searchResultsGet]? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsGet? = nil) -> RequestBuilder<SearchResultsMultiResourceDataDocument> {
+    internal class func searchResultsGetWithRequestBuilder(filterQuery: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsGet? = nil, explicitFilter: ExplicitFilter_searchResultsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsGet? = nil) -> RequestBuilder<SearchResultsMultiResourceDataDocument> {
         let localVariablePath = "/searchResults"
         let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
         let localVariableParameters: [String: Any]? = nil
@@ -169,15 +157,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: albums (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included albums resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsAlbumsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsAlbumsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) async throws -> SearchResultsAlbumsMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsAlbumsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) async throws -> SearchResultsAlbumsMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -200,12 +189,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: albums (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included albums resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsAlbumsMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) -> RequestBuilder<SearchResultsAlbumsMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsAlbumsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsAlbumsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsAlbumsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsAlbumsGet? = nil) -> RequestBuilder<SearchResultsAlbumsMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/albums"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -220,6 +210,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),
@@ -276,15 +267,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: artists (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artists resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artists.albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsArtistsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsArtistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsArtistsGet? = nil) async throws -> SearchResultsArtistsMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsArtistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsArtistsGet? = nil) async throws -> SearchResultsArtistsMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -307,12 +299,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: artists (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included artists resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: artists.albums (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsArtistsMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsArtistsGet? = nil) -> RequestBuilder<SearchResultsArtistsMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsArtistsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsArtistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsArtistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsArtistsGet? = nil) -> RequestBuilder<SearchResultsArtistsMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/artists"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -327,6 +320,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),
@@ -383,15 +377,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: playlists (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playlists resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playlists.items (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsPlaylistsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsPlaylistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) async throws -> SearchResultsPlaylistsMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsPlaylistsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) async throws -> SearchResultsPlaylistsMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -414,12 +409,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: playlists (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included playlists resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: playlists.items (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsPlaylistsMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) -> RequestBuilder<SearchResultsPlaylistsMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsPlaylistsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsPlaylistsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsPlaylistsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsPlaylistsGet? = nil) -> RequestBuilder<SearchResultsPlaylistsMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/playlists"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -434,6 +430,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),
@@ -490,15 +487,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: topHits (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included topHits resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: topHits (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsTopHitsMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsTopHitsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) async throws -> SearchResultsTopHitsMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsTopHitsGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) async throws -> SearchResultsTopHitsMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -521,12 +519,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: topHits (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included topHits resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: topHits (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsTopHitsMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) -> RequestBuilder<SearchResultsTopHitsMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsTopHitsGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTopHitsGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTopHitsGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTopHitsGet? = nil) -> RequestBuilder<SearchResultsTopHitsMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/topHits"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -541,6 +540,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),
@@ -597,15 +597,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: tracks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included tracks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: tracks (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsTracksMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsTracksGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTracksGet? = nil) async throws -> SearchResultsTracksMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsTracksGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTracksGet? = nil) async throws -> SearchResultsTracksMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -628,12 +629,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: tracks (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included tracks resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: tracks (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsTracksMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTracksGet? = nil) -> RequestBuilder<SearchResultsTracksMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsTracksGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsTracksGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsTracksGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsTracksGet? = nil) -> RequestBuilder<SearchResultsTracksMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/tracks"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -648,6 +650,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),
@@ -704,15 +707,16 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: videos (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included videos resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: videos (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: SearchResultsVideosMultiRelationshipDataDocument
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    internal class func searchResultsIdRelationshipsVideosGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsVideosGet? = nil) async throws -> SearchResultsVideosMultiRelationshipDataDocument {
+    internal class func searchResultsIdRelationshipsVideosGet(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsVideosGet? = nil) async throws -> SearchResultsVideosMultiRelationshipDataDocument {
         do {
-            return try await searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
+            return try await searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: id, clientVersion: clientVersion, countryCode: countryCode, deviceType: deviceType, explicitFilter: explicitFilter, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, systemType: systemType).execute().body
         } catch let httpError as HTTPErrorResponse {
             throw ErrorResponse.fromHTTPError(httpError)
         }
@@ -735,12 +739,13 @@ internal class SearchResultsAPI {
      - parameter deviceType: (query) The type of device making the request (optional)
      - parameter explicitFilter: (query) Explicit filter. Valid values: INCLUDE or EXCLUDE (optional, default to .include)
      - parameter include: (query) Include related resources. Available relationships: videos (optional)
+     - parameter includeLinkage: (query) Return nested relationship linkage on included videos resources without related content. (optional)
      - parameter pageCursor: (query) Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
      - parameter replaceMedia: (query) Applies context-dependent replacements to media resource identifiers in selected relationships without changing stored data. Paths are comma-separated and follow &#x60;include&#x60; syntax. Example: videos (optional)
      - parameter systemType: (query) The system type of the device making the request (optional)
      - returns: RequestBuilder<SearchResultsVideosMultiRelationshipDataDocument> 
      */
-    internal class func searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsVideosGet? = nil) -> RequestBuilder<SearchResultsVideosMultiRelationshipDataDocument> {
+    internal class func searchResultsIdRelationshipsVideosGetWithRequestBuilder(id: String, clientVersion: String? = nil, countryCode: String? = nil, deviceType: DeviceType_searchResultsIdRelationshipsVideosGet? = nil, explicitFilter: ExplicitFilter_searchResultsIdRelationshipsVideosGet? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, systemType: SystemType_searchResultsIdRelationshipsVideosGet? = nil) -> RequestBuilder<SearchResultsVideosMultiRelationshipDataDocument> {
         var localVariablePath = "/searchResults/{id}/relationships/videos"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -755,6 +760,7 @@ internal class SearchResultsAPI {
             "deviceType": (wrappedValue: deviceType?.encodeToJSON(), isExplode: true),
             "explicitFilter": (wrappedValue: explicitFilter?.encodeToJSON(), isExplode: true),
             "include": (wrappedValue: include?.encodeToJSON(), isExplode: true),
+            "includeLinkage": (wrappedValue: includeLinkage?.encodeToJSON(), isExplode: false),
             "page[cursor]": (wrappedValue: pageCursor?.encodeToJSON(), isExplode: true),
             "replaceMedia": (wrappedValue: replaceMedia?.encodeToJSON(), isExplode: true),
             "systemType": (wrappedValue: systemType?.encodeToJSON(), isExplode: true),

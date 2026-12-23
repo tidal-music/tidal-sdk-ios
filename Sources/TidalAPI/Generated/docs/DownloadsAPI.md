@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 # **downloadsGet**
 ```swift
-    open class func downloadsGet(filterId: [String], include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsGet]? = nil) async throws -> DownloadsMultiResourceDataDocument
+    open class func downloadsGet(filterId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> DownloadsMultiResourceDataDocument
 ```
 
 Get multiple downloads.
@@ -25,7 +25,7 @@ import OpenAPIClient
 
 let filterId = ["inner_example"] // [String] | Download id (e.g. `VFJBQ0tTOjEyMzQ1`)
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: owners (optional)
 
 // Get multiple downloads.
 do {
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **filterId** | [**[String]**](String.md) | Download id (e.g. &#x60;VFJBQ0tTOjEyMzQ1&#x60;) | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: owners | [optional] 
 
 ### Return type
 
@@ -61,7 +61,7 @@ Name | Type | Description  | Notes
 
 # **downloadsIdGet**
 ```swift
-    open class func downloadsIdGet(id: String, include: [String]? = nil, includeLinkage: [IncludeLinkage_downloadsIdGet]? = nil) async throws -> DownloadsSingleResourceDataDocument
+    open class func downloadsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> DownloadsSingleResourceDataDocument
 ```
 
 Get single download.
@@ -75,7 +75,7 @@ import OpenAPIClient
 
 let id = "id_example" // String | Download id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
-let includeLinkage = ["includeLinkage_example"] // [String] | Comma-separated direct relationships to return as linkage only, without related content. (optional)
+let includeLinkage = ["inner_example"] // [String] | Return relationship linkage without related content. Available direct relationships: owners (optional)
 
 // Get single download.
 do {
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Download id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
- **includeLinkage** | [**[String]**](String.md) | Comma-separated direct relationships to return as linkage only, without related content. | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return relationship linkage without related content. Available direct relationships: owners | [optional] 
 
 ### Return type
 
@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
 
 # **downloadsIdRelationshipsOwnersGet**
 ```swift
-    open class func downloadsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> DownloadsOwnersMultiRelationshipDataDocument
+    open class func downloadsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> DownloadsOwnersMultiRelationshipDataDocument
 ```
 
 Get owners relationship (\"to-many\").
@@ -125,11 +125,12 @@ import OpenAPIClient
 
 let id = "id_example" // String | Download id
 let include = ["inner_example"] // [String] | Include related resources. Available relationships: owners (optional)
+let includeLinkage = ["inner_example"] // [String] | Return nested relationship linkage on included owners resources without related content. (optional)
 let pageCursor = "pageCursor_example" // String | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified (optional)
 
 // Get owners relationship (\"to-many\").
 do {
-    let response = try await DownloadsAPI.downloadsIdRelationshipsOwnersGet(id: id, include: include, pageCursor: pageCursor)
+    let response = try await DownloadsAPI.downloadsIdRelationshipsOwnersGet(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
     dump(response)
 } catch {
     print(error)
@@ -142,6 +143,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String** | Download id | 
  **include** | [**[String]**](String.md) | Include related resources. Available relationships: owners | [optional] 
+ **includeLinkage** | [**[String]**](String.md) | Return nested relationship linkage on included owners resources without related content. | [optional] 
  **pageCursor** | **String** | Server-generated cursor value pointing a certain page of items. Optional, targets first page if not specified | [optional] 
 
 ### Return type

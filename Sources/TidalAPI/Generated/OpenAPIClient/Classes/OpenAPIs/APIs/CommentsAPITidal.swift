@@ -15,29 +15,6 @@ public enum CommentsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_commentsGet: String, CaseIterable {
-		case author = "author"
-		case commentsummary = "commentSummary"
-		case owners = "owners"
-		case reactionsummary = "reactionSummary"
-		case rootsubject = "rootSubject"
-		case subject = "subject"
-
-		func toCommentsAPIEnum() -> CommentsAPI.IncludeLinkage_commentsGet {
-			switch self {
-			case .author: return .author
-			case .commentsummary: return .commentsummary
-			case .owners: return .owners
-			case .reactionsummary: return .reactionsummary
-			case .rootsubject: return .rootsubject
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
 	 * enum for parameter sort
 	 */
 	public enum Sort_commentsGet: String, CaseIterable {
@@ -57,9 +34,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsMultiResourceDataDocument
      */
-	public static func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [CommentsAPITidal.IncludeLinkage_commentsGet]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [CommentsAPITidal.Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument {
+	public static func commentsGet(filterSubject: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [CommentsAPITidal.Sort_commentsGet]? = nil) async throws -> CommentsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsGetWithRequestBuilder(filterSubject: filterSubject, include: include, includeLinkage: includeLinkage?.compactMap { $0.toCommentsAPIEnum() }, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toCommentsAPIEnum() })
+			CommentsAPI.commentsGetWithRequestBuilder(filterSubject: filterSubject, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toCommentsAPIEnum() })
 		}
 	}
 
@@ -77,36 +54,13 @@ public enum CommentsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_commentsIdGet: String, CaseIterable {
-		case author = "author"
-		case commentsummary = "commentSummary"
-		case owners = "owners"
-		case reactionsummary = "reactionSummary"
-		case rootsubject = "rootSubject"
-		case subject = "subject"
-
-		func toCommentsAPIEnum() -> CommentsAPI.IncludeLinkage_commentsIdGet {
-			switch self {
-			case .author: return .author
-			case .commentsummary: return .commentsummary
-			case .owners: return .owners
-			case .reactionsummary: return .reactionsummary
-			case .rootsubject: return .rootsubject
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get single comment.
      
      - returns: CommentsSingleResourceDataDocument
      */
-	public static func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [CommentsAPITidal.IncludeLinkage_commentsIdGet]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument {
+	public static func commentsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toCommentsAPIEnum() }, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -128,9 +82,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsAuthorSingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsAuthorGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsAuthorSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdRelationshipsAuthorGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -140,9 +94,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsCommentSummarySingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsCommentSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsCommentSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdRelationshipsCommentSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -152,9 +106,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsOwnersMultiRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument {
+	public static func commentsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> CommentsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			CommentsAPI.commentsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -164,9 +118,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsReactionSummarySingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsReactionSummaryGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsReactionSummarySingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdRelationshipsReactionSummaryGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -176,9 +130,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsRootSubjectSingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsRootSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsRootSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdRelationshipsRootSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -188,9 +142,9 @@ public enum CommentsAPITidal {
      
      - returns: CommentsSubjectSingleRelationshipDataDocument
      */
-	public static func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument {
+	public static func commentsIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> CommentsSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentsAPI.commentsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia)
+			CommentsAPI.commentsIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 

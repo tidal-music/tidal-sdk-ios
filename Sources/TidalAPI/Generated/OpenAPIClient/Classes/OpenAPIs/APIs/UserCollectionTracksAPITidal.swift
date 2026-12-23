@@ -15,28 +15,13 @@ public enum UserCollectionTracksAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_userCollectionTracksIdGet: String, CaseIterable {
-		case items = "items"
-		case owners = "owners"
-
-		func toUserCollectionTracksAPIEnum() -> UserCollectionTracksAPI.IncludeLinkage_userCollectionTracksIdGet {
-			switch self {
-			case .items: return .items
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single userCollectionTrack.
      
      - returns: UserCollectionTracksSingleResourceDataDocument
      */
-	public static func userCollectionTracksIdGet(id: String, include: [String]? = nil, includeLinkage: [UserCollectionTracksAPITidal.IncludeLinkage_userCollectionTracksIdGet]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionTracksSingleResourceDataDocument {
+	public static func userCollectionTracksIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, replaceMedia: String? = nil) async throws -> UserCollectionTracksSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionTracksAPI.userCollectionTracksIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toUserCollectionTracksAPIEnum() }, locale: locale, replaceMedia: replaceMedia)
+			UserCollectionTracksAPI.userCollectionTracksIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, locale: locale, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -89,9 +74,9 @@ public enum UserCollectionTracksAPITidal {
      
      - returns: UserCollectionTracksItemsMultiRelationshipDataDocument
      */
-	public static func userCollectionTracksIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionTracksAPITidal.Sort_userCollectionTracksIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionTracksItemsMultiRelationshipDataDocument {
+	public static func userCollectionTracksIdRelationshipsItemsGet(id: String, filterSelfMatchesQuery: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, locale: String? = nil, pageCursor: String? = nil, replaceMedia: String? = nil, sort: [UserCollectionTracksAPITidal.Sort_userCollectionTracksIdRelationshipsItemsGet]? = nil) async throws -> UserCollectionTracksItemsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionTracksAPI.userCollectionTracksIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionTracksAPIEnum() })
+			UserCollectionTracksAPI.userCollectionTracksIdRelationshipsItemsGetWithRequestBuilder(id: id, filterSelfMatchesQuery: filterSelfMatchesQuery, include: include, includeLinkage: includeLinkage, locale: locale, pageCursor: pageCursor, replaceMedia: replaceMedia, sort: sort?.compactMap { $0.toUserCollectionTracksAPIEnum() })
 		}
 	}
 
@@ -113,9 +98,9 @@ public enum UserCollectionTracksAPITidal {
      
      - returns: UserCollectionTracksOwnersMultiRelationshipDataDocument
      */
-	public static func userCollectionTracksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionTracksOwnersMultiRelationshipDataDocument {
+	public static func userCollectionTracksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> UserCollectionTracksOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			UserCollectionTracksAPI.userCollectionTracksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			UserCollectionTracksAPI.userCollectionTracksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 }

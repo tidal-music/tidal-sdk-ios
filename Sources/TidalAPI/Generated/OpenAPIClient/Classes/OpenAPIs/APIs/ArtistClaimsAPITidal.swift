@@ -15,30 +15,13 @@ public enum ArtistClaimsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistClaimsGet: String, CaseIterable {
-		case acceptedartists = "acceptedArtists"
-		case owners = "owners"
-		case recommendedartists = "recommendedArtists"
-
-		func toArtistClaimsAPIEnum() -> ArtistClaimsAPI.IncludeLinkage_artistClaimsGet {
-			switch self {
-			case .acceptedartists: return .acceptedartists
-			case .owners: return .owners
-			case .recommendedartists: return .recommendedartists
-			}
-		}
-	}
-
-	/**
      Get multiple artistClaims.
      
      - returns: ArtistClaimsMultiResourceDataDocument
      */
-	public static func artistClaimsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [ArtistClaimsAPITidal.IncludeLinkage_artistClaimsGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsMultiResourceDataDocument {
+	public static func artistClaimsGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistClaimsAPI.artistClaimsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistClaimsAPIEnum() }, replaceMedia: replaceMedia)
+			ArtistClaimsAPI.artistClaimsGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -56,30 +39,13 @@ public enum ArtistClaimsAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_artistClaimsIdGet: String, CaseIterable {
-		case acceptedartists = "acceptedArtists"
-		case owners = "owners"
-		case recommendedartists = "recommendedArtists"
-
-		func toArtistClaimsAPIEnum() -> ArtistClaimsAPI.IncludeLinkage_artistClaimsIdGet {
-			switch self {
-			case .acceptedartists: return .acceptedartists
-			case .owners: return .owners
-			case .recommendedartists: return .recommendedartists
-			}
-		}
-	}
-
-	/**
      Get single artistClaim.
      
      - returns: ArtistClaimsSingleResourceDataDocument
      */
-	public static func artistClaimsIdGet(id: String, include: [String]? = nil, includeLinkage: [ArtistClaimsAPITidal.IncludeLinkage_artistClaimsIdGet]? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsSingleResourceDataDocument {
+	public static func artistClaimsIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistClaimsAPI.artistClaimsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toArtistClaimsAPIEnum() }, replaceMedia: replaceMedia)
+			ArtistClaimsAPI.artistClaimsIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -101,9 +67,9 @@ public enum ArtistClaimsAPITidal {
      
      - returns: ArtistClaimsAcceptedArtistsMultiRelationshipDataDocument
      */
-	public static func artistClaimsIdRelationshipsAcceptedArtistsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsAcceptedArtistsMultiRelationshipDataDocument {
+	public static func artistClaimsIdRelationshipsAcceptedArtistsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsAcceptedArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistClaimsAPI.artistClaimsIdRelationshipsAcceptedArtistsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistClaimsAPI.artistClaimsIdRelationshipsAcceptedArtistsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 
@@ -125,9 +91,9 @@ public enum ArtistClaimsAPITidal {
      
      - returns: ArtistClaimsOwnersMultiRelationshipDataDocument
      */
-	public static func artistClaimsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistClaimsOwnersMultiRelationshipDataDocument {
+	public static func artistClaimsIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> ArtistClaimsOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistClaimsAPI.artistClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			ArtistClaimsAPI.artistClaimsIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 
@@ -137,9 +103,9 @@ public enum ArtistClaimsAPITidal {
      
      - returns: ArtistClaimsRecommendedArtistsMultiRelationshipDataDocument
      */
-	public static func artistClaimsIdRelationshipsRecommendedArtistsGet(id: String, include: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsRecommendedArtistsMultiRelationshipDataDocument {
+	public static func artistClaimsIdRelationshipsRecommendedArtistsGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil, replaceMedia: String? = nil) async throws -> ArtistClaimsRecommendedArtistsMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			ArtistClaimsAPI.artistClaimsIdRelationshipsRecommendedArtistsGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor, replaceMedia: replaceMedia)
+			ArtistClaimsAPI.artistClaimsIdRelationshipsRecommendedArtistsGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor, replaceMedia: replaceMedia)
 		}
 	}
 

@@ -15,26 +15,13 @@ public enum TemporaryUserTokensAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_temporaryUserTokensIdGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toTemporaryUserTokensAPIEnum() -> TemporaryUserTokensAPI.IncludeLinkage_temporaryUserTokensIdGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get single temporaryUserToken.
      
      - returns: TemporaryUserTokensSingleResourceDataDocument
      */
-	public static func temporaryUserTokensIdGet(id: String, include: [String]? = nil, includeLinkage: [TemporaryUserTokensAPITidal.IncludeLinkage_temporaryUserTokensIdGet]? = nil) async throws -> TemporaryUserTokensSingleResourceDataDocument {
+	public static func temporaryUserTokensIdGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> TemporaryUserTokensSingleResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			TemporaryUserTokensAPI.temporaryUserTokensIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage?.compactMap { $0.toTemporaryUserTokensAPIEnum() })
+			TemporaryUserTokensAPI.temporaryUserTokensIdGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum TemporaryUserTokensAPITidal {
      
      - returns: TemporaryUserTokensOwnersMultiRelationshipDataDocument
      */
-	public static func temporaryUserTokensIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> TemporaryUserTokensOwnersMultiRelationshipDataDocument {
+	public static func temporaryUserTokensIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> TemporaryUserTokensOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			TemporaryUserTokensAPI.temporaryUserTokensIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			TemporaryUserTokensAPI.temporaryUserTokensIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 

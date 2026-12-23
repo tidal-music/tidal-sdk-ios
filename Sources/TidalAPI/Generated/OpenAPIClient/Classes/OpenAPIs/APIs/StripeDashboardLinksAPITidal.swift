@@ -15,26 +15,13 @@ public enum StripeDashboardLinksAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_stripeDashboardLinksGet: String, CaseIterable {
-		case owners = "owners"
-
-		func toStripeDashboardLinksAPIEnum() -> StripeDashboardLinksAPI.IncludeLinkage_stripeDashboardLinksGet {
-			switch self {
-			case .owners: return .owners
-			}
-		}
-	}
-
-	/**
      Get multiple stripeDashboardLinks.
      
      - returns: StripeDashboardLinksMultiResourceDataDocument
      */
-	public static func stripeDashboardLinksGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [StripeDashboardLinksAPITidal.IncludeLinkage_stripeDashboardLinksGet]? = nil) async throws -> StripeDashboardLinksMultiResourceDataDocument {
+	public static func stripeDashboardLinksGet(filterOwnersId: [String], include: [String]? = nil, includeLinkage: [String]? = nil) async throws -> StripeDashboardLinksMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			StripeDashboardLinksAPI.stripeDashboardLinksGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage?.compactMap { $0.toStripeDashboardLinksAPIEnum() })
+			StripeDashboardLinksAPI.stripeDashboardLinksGetWithRequestBuilder(filterOwnersId: filterOwnersId, include: include, includeLinkage: includeLinkage)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum StripeDashboardLinksAPITidal {
      
      - returns: StripeDashboardLinksOwnersMultiRelationshipDataDocument
      */
-	public static func stripeDashboardLinksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, pageCursor: String? = nil) async throws -> StripeDashboardLinksOwnersMultiRelationshipDataDocument {
+	public static func stripeDashboardLinksIdRelationshipsOwnersGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, pageCursor: String? = nil) async throws -> StripeDashboardLinksOwnersMultiRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			StripeDashboardLinksAPI.stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, pageCursor: pageCursor)
+			StripeDashboardLinksAPI.stripeDashboardLinksIdRelationshipsOwnersGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, pageCursor: pageCursor)
 		}
 	}
 }

@@ -15,26 +15,13 @@ public enum CommentSummariesAPITidal {
 
 
 	/**
-	 * enum for parameter includeLinkage
-	 */
-	public enum IncludeLinkage_commentSummariesGet: String, CaseIterable {
-		case subject = "subject"
-
-		func toCommentSummariesAPIEnum() -> CommentSummariesAPI.IncludeLinkage_commentSummariesGet {
-			switch self {
-			case .subject: return .subject
-			}
-		}
-	}
-
-	/**
      Get multiple commentSummaries.
      
      - returns: CommentSummariesMultiResourceDataDocument
      */
-	public static func commentSummariesGet(filterSubject: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [CommentSummariesAPITidal.IncludeLinkage_commentSummariesGet]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> CommentSummariesMultiResourceDataDocument {
+	public static func commentSummariesGet(filterSubject: [String], countryCode: String? = nil, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> CommentSummariesMultiResourceDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentSummariesAPI.commentSummariesGetWithRequestBuilder(filterSubject: filterSubject, countryCode: countryCode, include: include, includeLinkage: includeLinkage?.compactMap { $0.toCommentSummariesAPIEnum() }, replaceMedia: replaceMedia, shareCode: shareCode)
+			CommentSummariesAPI.commentSummariesGetWithRequestBuilder(filterSubject: filterSubject, countryCode: countryCode, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 
@@ -44,9 +31,9 @@ public enum CommentSummariesAPITidal {
      
      - returns: CommentSummariesSubjectSingleRelationshipDataDocument
      */
-	public static func commentSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> CommentSummariesSubjectSingleRelationshipDataDocument {
+	public static func commentSummariesIdRelationshipsSubjectGet(id: String, include: [String]? = nil, includeLinkage: [String]? = nil, replaceMedia: String? = nil, shareCode: String? = nil) async throws -> CommentSummariesSubjectSingleRelationshipDataDocument {
 		return try await RequestHelper.createRequest {
-			CommentSummariesAPI.commentSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, replaceMedia: replaceMedia, shareCode: shareCode)
+			CommentSummariesAPI.commentSummariesIdRelationshipsSubjectGetWithRequestBuilder(id: id, include: include, includeLinkage: includeLinkage, replaceMedia: replaceMedia, shareCode: shareCode)
 		}
 	}
 }
